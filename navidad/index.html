@@ -651,10 +651,12 @@
     .map-stage { position: relative; }
 
     /* Puntos de interés sobre el plano */
-    .hotspots { position: absolute; inset: 0; pointer-events: none; overflow: hidden; border-radius: 8px; }
+    .hotspots { position: absolute; inset: 0; z-index: 3; pointer-events: none; overflow: hidden; border-radius: 8px; }
 
     .hotspot { position: absolute; left: 0; top: 0; width: 0; height: 0; }
     .hotspot[hidden] { display: none; }
+    /* La tarjeta abierta queda por delante de los puntos de los otros artículos */
+    .hotspot.is-open { z-index: 2; }
 
     .hs-dot {
       position: absolute;
@@ -845,7 +847,7 @@
       .hs-link { min-height: 25px; margin-top: 7px; padding: 0 11px; font-size: 11px; }
       .hs-dot { left: -10px; top: -10px; width: 20px; height: 20px; }
       .map { border-radius: 6px; }
-      .map-controls { right: 16px; bottom: 16px; }
+      .map-controls { left: 16px; bottom: 16px; right: auto; top: auto; }
     }
 
     .lang-code { display: none; font-size: 14px; font-weight: 600; text-transform: uppercase; }
@@ -1757,7 +1759,7 @@
         // Puntos de interés con enlace al blog (el catalán usa el enlace en español)
         hotspots: [
           {
-            x: 330, y: 850, place: 'above-right', cta: 'readMore',   // la playa
+            x: 420, y: 760, place: 'below-right', cta: 'readMore',   // la playa
             url: {
               es: 'https://www.recordrentacar.com/blog/escapada-a-valencia-y-la-costa-del-azahar-playas-la-albufera-y-arrozales-en-coche/',
               en: 'https://www.recordrentacar.com/blog/en/valencia-and-the-costa-del-azahar-getaway-beaches-la-albufera-and-rice-fields-by-car/',
@@ -3508,7 +3510,7 @@
         // Puntos de interés con enlace al blog (el catalán usa el enlace en español)
         hotspots: [
           {
-            x: 1750, y: 1000, place: 'above-left', cta: 'readMore',   // el mar, junto al puerto
+            x: 1640, y: 985, place: 'above-left', cta: 'readMore',   // el mar, junto al puerto
             url: {
               es: 'https://www.recordrentacar.com/blog/como-es-el-mar-en-alicante-las-playas-mas-bonitas-y-a-que-distancia-estan-de-la-ciudad/',
               en: 'https://www.recordrentacar.com/blog/en/what-is-the-sea-like-in-alicante/',
@@ -3765,7 +3767,7 @@
             }
           },
           {
-            x: 300, y: 795, place: 'above-right', cta: 'readMore',   // la carretera junto a la ría
+            x: 430, y: 815, place: 'above-right', cta: 'readMore',   // la carretera junto a la ría
             url: {
               es: 'https://www.recordrentacar.com/blog/ruta-3-dias-coche-bilbao/',
               en: 'https://www.recordrentacar.com/blog/en/3-day-route-by-car-through-bilbao/',
@@ -4046,7 +4048,7 @@
         speed = L / 14;           // recorre la carretera en ~14 s
         trailMax = L * 0.45;      // largo del hilo
         carK = cfg.carScale || 1.25 * k;
-        tw = cfg.thread || 7 * k;
+        tw = (cfg.thread || 7 * k) * (mobile.matches ? 1.4 : 1);
         wave = cfg.wave || 9 * k;
         styleThread();
         s = 0; dir = 1; trail = []; odo = 0; cam = null;
@@ -4113,6 +4115,13 @@
         relabel();
       }
 
+      // En móvil, tocar el plano fuera de una tarjeta cierra la tarjeta abierta
+      // (así ningún punto queda tapado mucho tiempo)
+      document.getElementById('map').addEventListener('click', function () {
+        if (!mobile.matches) return;
+        spots.forEach(function (o) { o.el.classList.remove('is-open'); o.dot.setAttribute('aria-expanded', 'false'); });
+      });
+
       /* Coloca los puntos sobre la foto (siguen al plano también con zoom en móvil) */
       function placeHotspots() {
         if (!spots.length) return;
@@ -4128,10 +4137,23 @@
           sp.el.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)';
           var card = sp.el.firstChild;
           // En escritorio cada tarjeta va en su lado fijo para que no se pisen;
-          // en móvil (con zoom) se colocan donde quepan
+          // en móvil se abre hacia donde haya más sitio
+          var cw = card.offsetWidth, chh = card.offsetHeight;
+          var Wl = box.width, Hl = box.height;
           var place = !mobile.matches && sp.cfg.place;
-          sp.el.classList.toggle('below', place ? place.indexOf('below') === 0 : y < card.offsetHeight + 12);
-          sp.el.classList.toggle('right', place ? /right$/.test(place) : x < card.offsetWidth + 30);
+          var below = place ? place.indexOf('below') === 0 : (Hl - y) > y;
+          var right = place ? /right$/.test(place) : (Wl - x) > x;
+          sp.el.classList.toggle('below', below);
+          sp.el.classList.toggle('right', right);
+          // Posición de la tarjeta y ajuste para que nunca se salga del plano
+          var left = right ? x + 22 : x - 22 - cw;
+          var top = below ? y + 4 : y - 4 - chh;
+          left = Math.max(4, Math.min(Wl - cw - 4, left));
+          top = Math.max(4, Math.min(Hl - chh - 4, top));
+          card.style.left = (left - x).toFixed(1) + 'px';
+          card.style.top = (top - y).toFixed(1) + 'px';
+          card.style.right = 'auto';
+          card.style.bottom = 'auto';
         });
       }
 
@@ -4176,7 +4198,9 @@
         var travel = dir > 0 ? deg : deg + 180;
         var flip = Math.cos(travel * Math.PI / 180) < 0;
         var rot = flip ? travel - 180 : travel;
-        car.setAttribute('transform', 'translate(' + p.x + ' ' + (p.y + bump).toFixed(2) + ') rotate(' + rot.toFixed(2) + ') scale(' + (flip ? -carK : carK) + ' ' + carK + ')');
+        // En móvil el plano se ve más pequeño, así que el coche se agranda un poco
+        var ck = carK * (mobile.matches ? 1.5 : 1);
+        car.setAttribute('transform', 'translate(' + p.x + ' ' + (p.y + bump).toFixed(2) + ') rotate(' + rot.toFixed(2) + ') scale(' + (flip ? -ck : ck) + ' ' + ck + ')');
         var lastP = trail[trail.length - 1];
         if (!lastP || Math.hypot(p.x - lastP.x, p.y - lastP.y) > 4 * k) {
           if (lastP) odo += Math.hypot(p.x - lastP.x, p.y - lastP.y);
@@ -4252,11 +4276,11 @@
         raf = requestAnimationFrame(frame);
       }
 
+      /* Se ve siempre el plano entero (también en móvil), para que los tres
+         puntos de los artículos estén siempre visibles */
       function camera() {
-        if (!mobile.matches) {
-          if (cam) { cam = null; svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); }
-          return;
-        }
+        if (cam) { cam = null; svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); }
+        return;
         var vw = Math.min(W, 1000 * k), vh = Math.min(H, vw);
         var p = at(s);
         var tx = Math.max(0, Math.min(W - vw, p.x - vw / 2));
