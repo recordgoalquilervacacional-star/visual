@@ -317,15 +317,12 @@ input { font-family: inherit; }
 }
 
 .login-card {
-  position: relative;
-  z-index: 2;
   width: 100%;
   max-width: 420px;
   background: #fff;
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-pop);
   padding: 40px 36px;
-  margin: 24px;
 }
 .login-card h2 {
   text-align: center;
@@ -903,6 +900,295 @@ table.data-table tr:hover td { background: #fafafa; }
   color: var(--text-muted);
 }
 
+.muted-sm { color: var(--text-muted); font-size: 12.5px; }
+
+/* ---------------------------------------------------------
+   Login screen — source tabs & Partners Hub banner
+   --------------------------------------------------------- */
+.login-stack {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 460px;
+  margin: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.login-source-tabs {
+  display: flex;
+  gap: 10px;
+}
+.btn-pill-source {
+  background: var(--red);
+  opacity: .92;
+}
+.btn-pill-source.is-active {
+  opacity: 1;
+  box-shadow: 0 0 0 3px rgba(255,255,255,.55);
+}
+
+.hub-banner {
+  position: relative;
+  width: 100%;
+  background: #fff;
+  border-radius: var(--radius-lg);
+  border-left: 5px solid var(--red);
+  box-shadow: var(--shadow-pop);
+  padding: 22px 26px;
+}
+.hub-banner-close { position: absolute; top: 12px; right: 12px; }
+.hub-banner-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+  padding-right: 30px;
+}
+.hub-banner-icon {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: var(--red-tint);
+  color: var(--red);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.hub-banner-head h3 { margin: 0; font-size: 16px; font-weight: 800; }
+.hub-banner p { margin: 0 0 10px; font-size: 13.5px; color: var(--text); line-height: 1.5; }
+.hub-banner-req-intro { color: var(--text); }
+.hub-banner-list {
+  background: var(--bg-muted);
+  border-radius: var(--radius-md);
+  margin: 0 0 16px;
+  padding: 12px 16px 12px 32px;
+  font-size: 13.5px;
+}
+.hub-banner-list li { margin-bottom: 4px; }
+.hub-banner-list li::marker { color: var(--red); }
+
+.search-not-found {
+  color: var(--red);
+  font-size: 13px;
+  text-align: center;
+  margin: -6px 0 14px;
+  line-height: 1.45;
+}
+
+/* ---------------------------------------------------------
+   Status badge variants
+   --------------------------------------------------------- */
+.badge-amber { background: #FFF2DB; color: #B5790B; }
+.badge-gray { background: var(--bg-muted); color: var(--text-muted); }
+
+.status-pill--warning { background: #FFF2DB; color: #B5790B; }
+.status-pill--neutral { background: var(--bg-muted); color: var(--text-muted); }
+
+/* ---------------------------------------------------------
+   Detail head extras (Ver XML button)
+   --------------------------------------------------------- */
+.detail-head-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* ---------------------------------------------------------
+   Alert boxes (note / warning / error)
+   --------------------------------------------------------- */
+.alert-box {
+  border-radius: var(--radius-md);
+  padding: 14px 18px;
+  margin: 14px 0;
+  font-size: 13px;
+}
+.alert-box p { margin: 4px 0 0; line-height: 1.5; }
+.alert-note {
+  background: var(--bg-muted);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+.alert-note--compact { display: flex; flex-direction: column; }
+.alert-note strong { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; }
+.alert-warning {
+  background: #FFF8E6;
+  border: 1px solid #F3DDA0;
+  color: #6B4E00;
+}
+.alert-warning-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #B5790B;
+}
+.alert-warning-head strong { font-size: 12.5px; letter-spacing: .3px; }
+.alert-warning-time { margin-left: auto; font-size: 12px; color: #8a6a1a; }
+.alert-error {
+  background: var(--red-tint);
+  border: 1px solid #F3BBBB;
+  color: var(--red-darker);
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+.alert-error strong { font-size: 13px; }
+.alert-error p { color: var(--red-darker); }
+
+/* ---------------------------------------------------------
+   Inline date/time editor
+   --------------------------------------------------------- */
+.edit-dates-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--red);
+  text-decoration: none;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.info-box--edit { background: #fff; border: 1.5px solid var(--border); }
+.edit-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.edit-row .date-part { font-weight: 700; font-size: 14px; }
+.time-select {
+  border: 1px solid var(--input-border);
+  border-radius: 6px;
+  padding: 5px 6px;
+  font-size: 13px;
+  font-weight: 700;
+  background: #fff;
+}
+.icon-confirm, .icon-cancel {
+  width: 24px; height: 24px;
+  border-radius: 6px;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.icon-confirm { background: var(--red); color: #fff; }
+.icon-cancel { background: var(--bg-muted); color: var(--text-muted); }
+
+.btn-save {
+  background: var(--green);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-pill);
+  padding: 10px 26px;
+  font-weight: 700;
+  font-size: 14px;
+  margin: 6px 0 4px;
+}
+.btn-save:hover { opacity: .92; }
+
+/* ---------------------------------------------------------
+   Cargos (reserva tab) — nuevo esquema prepago/mostrador
+   --------------------------------------------------------- */
+.row-total--muted { align-items: flex-start; }
+.charge-sub { font-weight: 400; font-size: 12px; color: var(--text-muted); }
+.charge-box .row-total + .row-total { margin-top: 10px; padding-top: 10px; border-top: 1px dashed rgba(228,33,43,.18); border-bottom: none; }
+
+/* ---------------------------------------------------------
+   Complementos (contrato tab)
+   --------------------------------------------------------- */
+.complement-box {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+.complement-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 16px;
+  font-size: 13.5px;
+  border-bottom: 1px solid var(--border);
+}
+.complement-row:last-child { border-bottom: none; }
+.complement-row span { color: var(--text-muted); text-align: right; }
+.subtable-title--sm { font-size: 13px; }
+
+/* ---------------------------------------------------------
+   Daños tab
+   --------------------------------------------------------- */
+.danos-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.chip-green { border-color: var(--green); color: var(--green); background: var(--green-bg); }
+.chip-red { border-color: var(--red); color: var(--red); background: var(--red-tint); }
+.danos-empty {
+  text-align: center;
+  padding: 40px 16px;
+}
+.danos-empty h4 { margin: 0 0 8px; font-size: 17px; }
+.danos-empty p { margin: 0; color: var(--text-muted); font-size: 13.5px; max-width: 480px; margin: 0 auto; }
+
+/* ---------------------------------------------------------
+   Ver XML modals
+   --------------------------------------------------------- */
+.modal-xml { max-width: 760px; text-align: left; padding: 40px 24px 24px; }
+.xml-table th, .xml-table td { white-space: nowrap; }
+.icon-eye-btn {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  border: none;
+  background: var(--red-tint);
+  color: var(--red);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.modal-xml-detail { max-width: 640px; text-align: left; padding: 30px; }
+.xml-detail-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 800;
+  font-size: 14px;
+  letter-spacing: .3px;
+  margin-bottom: 18px;
+}
+.xml-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.field-ro label { display: block; font-size: 11px; color: var(--text-muted); margin-bottom: 4px; }
+.field-ro input {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+  font-size: 13px;
+  font-weight: 700;
+  background: var(--bg-muted);
+}
+.xml-label { display: block; font-size: 12px; font-weight: 700; margin: 10px 0 6px; }
+.xml-textarea {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 12px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11.5px;
+  color: var(--text);
+  background: var(--bg-muted);
+  resize: vertical;
+  margin-bottom: 4px;
+}
+
+.toast-center { text-align: center; font-weight: 600; }
+
 /* =========================================================
    MOBILE  (<= 768px)
    ========================================================= */
@@ -927,10 +1213,15 @@ table.data-table tr:hover td { background: #fafafa; }
   .page-body.tight { padding: 22px 16px; }
 
   .card { padding: 24px 18px; border-radius: 20px; }
-  .login-card { padding: 28px 20px; margin: 16px; border-radius: 20px; }
-  .login-card h2 { font-size: 18px; }
 
-  .hero-login { min-height: 720px; align-items: flex-start; padding-top: 40px; }
+  .hero-login { min-height: 760px; align-items: flex-start; padding-top: 32px; }
+  .login-stack { margin: 16px; gap: 12px; }
+  .login-source-tabs { width: 100%; }
+  .login-source-tabs .btn { flex: 1; padding: 12px 10px; font-size: 13px; }
+  .hub-banner { padding: 18px 18px 18px 20px; }
+  .hub-banner-head h3 { font-size: 14.5px; }
+  .login-card { padding: 28px 20px; border-radius: 20px; }
+  .login-card h2 { font-size: 18px; }
 
   .search-card h2 { font-size: 18px; }
 
@@ -964,6 +1255,13 @@ table.data-table tr:hover td { background: #fafafa; }
   .modal-terms .terms-head, .modal-terms .terms-body, .modal-terms .terms-foot { padding-left: 20px; padding-right: 20px; }
 
   .results-card .card-head { padding: 18px; }
+
+  .detail-head-right { width: 100%; justify-content: space-between; }
+  .danos-head { flex-direction: column; align-items: flex-start; }
+  .xml-detail-grid { grid-template-columns: 1fr 1fr; }
+  .modal-xml-detail, .modal-xml { padding: 24px 18px; max-width: 92vw; }
+  .alert-warning-head { flex-wrap: wrap; }
+  .alert-warning-time { margin-left: 0; }
 }
 
 @media (max-width: 420px) {

@@ -18,6 +18,19 @@ const APP_DATA = {
 
   supportEmail: 'partners@recordrentacar.com',
 
+  partnersHub: {
+    title: 'Te damos la bienvenida a Partners Hub',
+    intro: 'Hemos creado <strong>Partners Hub</strong>, la nueva plataforma para consultar y gestionar tus reservas de Record go.',
+    requirementsIntro: 'Para acceder necesitarás <strong>nuevas credenciales</strong>. Escribe al equipo de Partnership a <a href="#" class="link-red" onclick="return false;">partnership@recordrentacar.com</a> indicando:',
+    requirements: [
+      'Nombre y apellidos',
+      'Empresa / agencia',
+      'Código de cliente o de agente (si lo tienes)',
+      'Email y teléfono de contacto'
+    ],
+    ctaLabel: 'Solicitar credenciales'
+  },
+
   bookings: [
     {
       id: '0',
@@ -28,54 +41,75 @@ const APP_DATA = {
       cliente: 'Jose Carlos De Aguiar Caldeira',
       recogidaFecha: '06-01-2025 | 17:00',
       devolucionFecha: '08-01-2025 | 17:00',
+      recogidaRaw: { date: '06-01-2025', h: 17, m: 0 },
+      devolucionRaw: { date: '08-01-2025', h: 17, m: 0 },
       delegacionRecogida: 'Tenerife Sur (TFS)',
       delegacionDevolucion: 'Tenerife Sur (TFS)',
       acriss: 'MBMH',
       sellCode: 'BKG-PP',
-      totalAlquiler: '108,38 €',
-      extras: ['Asiento elevador de respaldo alto - 1', 'Asistencia en carretera premium'],
       nVuelo: 'IB3742',
+      cargosReserva: {
+        prepagadoBroker: '15,00 €',
+        mostradorTotal: '45,00 €',
+        mostradorDetalle: 'Asiento elevador de respaldo alto - 1'
+      },
+      xml: [
+        {
+          bookingId: '2301', status: 'OK', fecha: '06-01-2025 09:12:30',
+          request: '{"partnerUser":"booking","country":"ES","sellCode":"BKG-PP","partnerBookingCode":"548876941-1","bookingDate":"2025-01-06T09:12:28","pickupBranch":"TFS","dropoffBranch":"TFS","pickupDateTime":"2025-01-06T17:00:00","dropoffDateTime":"2025-01-08T17:00:00","customer":{"name":"JOSE CARLOS","surname":"DE AGUIAR CALDEIRA","email":"jc.aguiar@example.com"},"acrissCode":"MBMH"}',
+          response: '{"status":{"idStatus":200,"detailedStatus":"OK"},"numVoucher":"RR 4RBQ","COUNTRY_ID":"ES"}'
+        }
+      ],
       contrato: {
-        numero: 'CON-TFS-998234',
         status: 'Cumplida',
-        matriculaEntregada: '1234-ABC',
-        categoriaReservada: 'MBMH',
-        categoriaEntregada: 'MBMH',
-        kmEntrega: '12.450 km',
-        kmDevolucion: '13.120 km',
-        depositoEntrega: '8/8 octavos (Completo)',
-        depositoDevolucion: '7/8 octavos',
+        sellCode: 'BKG-PP',
         fechaPrevistaRecogida: '06-01-2025 | 17:00',
-        fechaRealRecogida: '06-01-2025 | 16:50',
         fechaPrevistaDevolucion: '08-01-2025 | 17:00',
+        fechaRealRecogida: '06-01-2025 | 16:50',
         fechaRealDevolucion: '08-01-2025 | 17:10',
         titular: 'Jose Carlos De Aguiar Caldeira',
         conductor: 'Jose Carlos De Aguiar Caldeira',
         conductorAdicional: '—',
-        totalMostrador: '45,00 €',
-        cargosMostrador: [
-          { concepto: 'Combustible extra / Diferencia octavos', importe: '15,00 €' },
-          { concepto: 'Asiento elevador de respaldo alto', importe: '30,00 €' }
+        categoriaReservada: 'MBMH',
+        categoriaEntregada: 'MBMH',
+        matriculaEntregada: '1234-ABC',
+        kmEntrega: '12.450 km',
+        kmDevolucion: '13.120 km',
+        depositoEntrega: '8/8 octavos (Completo)',
+        depositoDevolucion: '7/8 octavos',
+        vehiculosAsociados: false,
+        complementosIncluidos: [
+          { concepto: 'GO EASY', subtitulo: 'Producto básico' },
+          { concepto: 'SERVICIO', subtitulo: 'Asistencia en carretera básica' },
+          { concepto: 'COBERTURA', subtitulo: 'Cobertura Básica' }
+        ],
+        anadidoMostrador: [
+          { concepto: 'EXTRAS', subtitulo: 'Asiento elevador de respaldo alto', unidDias: '1', dto: '0.00', precio: '30,00 €', total: '30,00 €' },
+          { concepto: 'TARIFAS/CARGOS ADICIONALES', subtitulo: 'Combustible extra / Diferencia octavos', unidDias: '1', dto: '0.00', precio: '15,00 €', total: '15,00 €' }
         ]
       },
       cargos: {
         cargos: [
           { fecha: '06-01-2025 17:00:00', payment: '2037922843', tipo: 'Hold', importe: '600,00 €' },
-          { fecha: '08-01-2025 17:00:00', payment: '2034201804', tipo: 'Sale', importe: '123,71 €' }
+          { fecha: '08-01-2025 17:00:00', payment: '2034201804', tipo: 'Sale', importe: '45,00 €' }
         ],
         devoluciones: [
           { fecha: '06-01-2025 17:00:00', payment: '2037922843', tipo: 'Unblock', importe: '-600,00 €' },
-          { fecha: '08-01-2025 17:00:00', payment: '2034201804', tipo: 'Sale', importe: '-12,00 €' }
+          { fecha: '09-01-2025 10:00:00', payment: '2034201804', tipo: 'Refund', importe: '-12,00 €' }
         ]
       },
       facturas: [
         { fecha: '06-01-2025 17:00:00', factura: '6978', concepto: 'Upgrade', importe: '123,71 €' },
         { fecha: '08-01-2025 17:00:00', factura: '5698', concepto: 'Asiento elevador', importe: '12,00 €' }
       ],
-      anexos: [
-        { fecha: '06-01-2025 17:00:00', doc: 'CON-TFS-998234', label: 'Contrato Principal', viaVerde: true },
-        { fecha: '08-01-2025 17:00:00', doc: 'ANX-TFS-998234-01', label: 'Anexo de Condiciones y Daños Previos', viaVerde: true }
-      ]
+      danos: { sinIncidencias: true },
+      anexos: {
+        viaVerde: true,
+        items: [
+          { fecha: '06-01-2025 17:00:00', doc: 'CON-TFS-998234', label: 'Contrato Principal' },
+          { fecha: '08-01-2025 17:00:00', doc: 'ANX-TFS-998234-01', label: 'Anexo de Condiciones y Daños Previos' }
+        ]
+      }
     },
     {
       id: '1',
@@ -86,53 +120,173 @@ const APP_DATA = {
       cliente: 'Darius Valeckas',
       recogidaFecha: '06-01-2025 | 17:00',
       devolucionFecha: '08-01-2025 | 17:00',
+      recogidaRaw: { date: '06-01-2025', h: 17, m: 0 },
+      devolucionRaw: { date: '08-01-2025', h: 17, m: 0 },
       delegacionRecogida: 'Lanzarote (ACE)',
       delegacionDevolucion: 'Lanzarote (ACE)',
       acriss: 'CDMR',
       sellCode: 'BKG-PP',
-      totalAlquiler: '96,20 €',
-      extras: ['Conductor adicional', 'Silla infantil (0-1 años)'],
       nVuelo: 'FR8821',
+      cargosReserva: {
+        prepagadoBroker: '0,00 €',
+        mostradorTotal: '38,00 €',
+        mostradorDetalle: 'Conductor adicional + Silla infantil (0-1 años)'
+      },
+      xml: [
+        {
+          bookingId: '2302', status: 'OK', fecha: '06-01-2025 08:40:11',
+          request: '{"partnerUser":"booking","country":"ES","sellCode":"BKG-PP","partnerBookingCode":"548876941-1","bookingDate":"2025-01-06T08:40:09","pickupBranch":"ACE","dropoffBranch":"ACE","pickupDateTime":"2025-01-06T17:00:00","dropoffDateTime":"2025-01-08T17:00:00","customer":{"name":"DARIUS","surname":"VALECKAS","email":"d.valeckas@example.com"},"acrissCode":"CDMR"}',
+          response: '{"status":{"idStatus":200,"detailedStatus":"OK"},"numVoucher":"RR 7KXQ","COUNTRY_ID":"ES"}'
+        },
+        {
+          bookingId: '2302', status: 'ERROR', fecha: '06-01-2025 08:39:52',
+          request: '{"partnerUser":"booking","country":"ES","sellCode":"BKG-PP","partnerBookingCode":"548876941-1","pickupDateTime":"2025-01-06T17:00:00","dropoffDateTime":"2025-01-08T17:00:00","customer":{"name":"DARIUS","surname":"VALECKAS"}}',
+          response: '{"status":{"idStatus":422,"detailedStatus":"MISSING_ACRISS_CODE"}}'
+        }
+      ],
       contrato: {
-        numero: 'CON-ACE-771190',
         status: 'Cumplida',
-        matriculaEntregada: '5678-XYZ',
-        categoriaReservada: 'CDMR',
-        categoriaEntregada: 'CDMR',
-        kmEntrega: '8.320 km',
-        kmDevolucion: '8.910 km',
-        depositoEntrega: '8/8 octavos (Completo)',
-        depositoDevolucion: '8/8 octavos (Completo)',
+        sellCode: 'BKG-PP',
         fechaPrevistaRecogida: '06-01-2025 | 17:00',
-        fechaRealRecogida: '06-01-2025 | 17:05',
         fechaPrevistaDevolucion: '08-01-2025 | 17:00',
+        fechaRealRecogida: '06-01-2025 | 17:05',
         fechaRealDevolucion: '08-01-2025 | 16:45',
         titular: 'Darius Valeckas',
         conductor: 'Darius Valeckas',
         conductorAdicional: 'Ingrida Valeckiene',
-        totalMostrador: '30,00 €',
-        cargosMostrador: [
-          { concepto: 'Conductor adicional', importe: '30,00 €' }
+        categoriaReservada: 'CDMR',
+        categoriaEntregada: 'CDMR',
+        matriculaEntregada: '5678-XYZ',
+        kmEntrega: '8.320 km',
+        kmDevolucion: '8.910 km',
+        depositoEntrega: '8/8 octavos (Completo)',
+        depositoDevolucion: '8/8 octavos (Completo)',
+        vehiculosAsociados: true,
+        complementosIncluidos: [
+          { concepto: 'GO EASY', subtitulo: 'Producto básico' },
+          { concepto: 'COBERTURA', subtitulo: 'Cobertura Básica' }
+        ],
+        anadidoMostrador: [
+          { concepto: 'EXTRAS', subtitulo: 'Conductor adicional', unidDias: '1', dto: '0.00', precio: '30,00 €', total: '30,00 €' },
+          { concepto: 'EXTRAS', subtitulo: 'Silla infantil (0-1 años)', unidDias: '1', dto: '0.00', precio: '8,00 €', total: '8,00 €' }
         ]
       },
       cargos: {
         cargos: [
           { fecha: '06-01-2025 17:00:00', payment: '2037811902', tipo: 'Hold', importe: '400,00 €' },
-          { fecha: '08-01-2025 17:00:00', payment: '2034556123', tipo: 'Sale', importe: '96,20 €' }
+          { fecha: '08-01-2025 17:00:00', payment: '2034556123', tipo: 'Sale', importe: '38,00 €' }
         ],
         devoluciones: [
           { fecha: '06-01-2025 17:00:00', payment: '2037811902', tipo: 'Unblock', importe: '-400,00 €' },
-          { fecha: '08-01-2025 17:00:00', payment: '2034556123', tipo: 'Sale', importe: '-8,00 €' }
+          { fecha: '09-01-2025 09:30:00', payment: '2034556123', tipo: 'Refund', importe: '-8,00 €' }
         ]
       },
       facturas: [
         { fecha: '06-01-2025 17:00:00', factura: '6979', concepto: 'Alquiler + cobertura', importe: '96,20 €' },
         { fecha: '08-01-2025 17:00:00', factura: '5699', concepto: 'Conductor adicional', importe: '8,00 €' }
       ],
-      anexos: [
-        { fecha: '06-01-2025 17:00:00', doc: 'CON-ACE-771190', label: 'Contrato Principal', viaVerde: true },
-        { fecha: '08-01-2025 17:00:00', doc: 'ANX-ACE-771190-01', label: 'Anexo de Condiciones y Daños Previos', viaVerde: false }
-      ]
+      danos: {
+        sinIncidencias: false,
+        detalle: {
+          fechaSolicitud: '08-01-2025 17:45:00',
+          fechaTasacion: '09-01-2025 10:15:00',
+          documento: 'Tasación',
+          matricula: '5678-XYZ',
+          importe: '86,40 €'
+        }
+      },
+      anexos: {
+        viaVerde: true,
+        items: [
+          { fecha: '06-01-2025 17:00:00', doc: 'CON-ACE-771190', label: 'Contrato Principal' },
+          { fecha: '08-01-2025 17:00:00', doc: 'ANX-ACE-771190-01', label: 'Anexo de Condiciones y Daños Previos' },
+          { fecha: '09-01-2025 10:20:00', doc: 'ANX-ACE-771190-02', label: 'Anexo de Tasación de Daños' }
+        ]
+      }
+    },
+    {
+      id: '2',
+      referencia: '902234110-1',
+      reservaBroker: '871122039-1',
+      reservaId: 'RR 4RBQ',
+      estado: 'No Show',
+      cliente: 'Bartosz Krawczyz',
+      recogidaFecha: '03-06-2026 | 20:00',
+      devolucionFecha: '08-06-2026 | 16:00',
+      recogidaRaw: { date: '03-06-2026', h: 20, m: 0 },
+      devolucionRaw: { date: '08-06-2026', h: 16, m: 0 },
+      delegacionRecogida: 'Milán Bérgamo (BGY)',
+      delegacionDevolucion: 'Milán Bérgamo (BGY)',
+      acriss: 'MBMH',
+      sellCode: 'BKG-PP',
+      nVuelo: 'xxxx',
+      noShow: {
+        fecha: '03-06-2026 20:45 hs',
+        texto: 'El cliente se presentó en el mostrador a las 20:30 hs pero rehusó aceptar el vehículo asignado debido a desacuerdo con la fianza exigida por tarjeta de crédito según las condiciones de la reserva. Se le ofrecieron alternativas pero no aceptó y abandonó la delegación. Se marca la reserva como No Show.'
+      },
+      cargosReserva: {
+        prepagadoBroker: '15,00 €',
+        mostradorTotal: '100,00 €',
+        mostradorDetalle: 'One way 100€'
+      },
+      xml: [
+        {
+          bookingId: '2303', status: 'OK', fecha: '01/06/2026 17:02:51',
+          request: '{"partnerUser":"booking","country":"IT","sellCode":"BKG-PP","partnerBookingCode":"871122039-1","bookingDate":"2026-06-01T17:02:50","pickupBranch":"BGY","dropoffBranch":"BGY","pickupDateTime":"2026-06-03T20:00:00","dropoffDateTime":"2026-06-08T16:00:00","customer":{"name":"BARTOSZ","surname":"KRAWCZYZ","email":"b.krawczyz@email.com"},"acrissCode":"MBMH","productAssociatedComplements":[{"code":"ONEWAY","amount":100.00}],"bookingTotalAmount":115.00,"amountPayed":15.00}',
+          response: '{"status":{"idStatus":200,"detailedStatus":"OK"},"numVoucher":"RR 4RBQ","COUNTRY_ID":"IT"}'
+        },
+        {
+          bookingId: '2303', status: 'ERROR', fecha: '02/06/2026 10:14:05',
+          request: '{"partnerUser":"booking","country":"IT","sellCode":"BKG-PP","partnerBookingCode":"871122039-1","pickupDateTime":"2026-06-03T20:00:00","dropoffDateTime":"2026-06-08T16:00:00","customer":{"name":"BARTOSZ","surname":"KRAWCZYZ"}}',
+          response: '{"status":{"idStatus":409,"detailedStatus":"DUPLICATE_BOOKING_CODE"}}'
+        }
+      ],
+      contrato: {
+        status: 'No Show',
+        sellCode: 'BKG-PP',
+        fechaPrevistaRecogida: '03-06-2026 | 20:00',
+        fechaPrevistaDevolucion: '08-06-2026 | 16:00',
+        fechaRealRecogida: '—',
+        fechaRealDevolucion: '—',
+        titular: 'Bartosz Krawczyz',
+        conductor: 'Bartosz Krawczyz',
+        conductorAdicional: '—',
+        categoriaReservada: 'MBMH',
+        categoriaEntregada: '—',
+        matriculaEntregada: '—',
+        kmEntrega: '—',
+        kmDevolucion: '—',
+        depositoEntrega: '—',
+        depositoDevolucion: '—',
+        vehiculosAsociados: false,
+        complementosIncluidos: [
+          { concepto: 'GO EASY', subtitulo: 'Producto básico' },
+          { concepto: 'SERVICIO', subtitulo: 'Asistencia en carretera básica' },
+          { concepto: 'COBERTURA', subtitulo: 'Cobertura Básica' }
+        ],
+        anadidoMostrador: [
+          { concepto: 'TARIFAS/CARGOS ADICIONALES', subtitulo: 'Cargo por no presentación (No Show)', unidDias: '1', dto: '0.00', precio: '100,00 €', total: '100,00 €' }
+        ]
+      },
+      cargos: {
+        cargos: [
+          { fecha: '01-06-2026 17:02:51', payment: '2041009812', tipo: 'Hold', importe: '115,00 €' },
+          { fecha: '03-06-2026 20:45:00', payment: '2041009812', tipo: 'Sale', importe: '100,00 €' }
+        ],
+        devoluciones: [
+          { fecha: '03-06-2026 20:45:00', payment: '2041009812', tipo: 'Unblock', importe: '-15,00 €' }
+        ]
+      },
+      facturas: [
+        { fecha: '03-06-2026 20:45:00', factura: '7102', concepto: 'Cargo No Show', importe: '100,00 €' }
+      ],
+      danos: { sinIncidencias: true },
+      anexos: {
+        viaVerde: false,
+        items: [
+          { fecha: '03-06-2026 20:45:00', doc: 'NOS-BGY-110239', label: 'Informe de No Show' }
+        ]
+      }
     }
   ],
 
@@ -154,4 +308,12 @@ const APP_DATA = {
 
 function findBooking(id) {
   return APP_DATA.bookings.find(function (b) { return b.id === id; }) || null;
+}
+
+function findBookingsByQuery(query) {
+  var q = String(query || '').trim();
+  if (!q) return [];
+  return APP_DATA.bookings.filter(function (b) {
+    return b.referencia === q || b.reservaBroker === q;
+  });
 }
