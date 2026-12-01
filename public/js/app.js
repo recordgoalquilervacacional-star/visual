@@ -9,6 +9,18 @@ import { renderCustomize } from './views/customize.js';
 const app = document.getElementById('app');
 export const state = { user: null, config: null, leaveGuard: null };
 
+// En la versión de un solo archivo (STANDALONE) se navega por hash (#/ruta) para funcionar con file://.
+const HASH = !!window.BO_STANDALONE;
+const currentPath = () => (HASH ? location.hash.slice(1) : location.pathname) || '/';
+const setPath = (path, replace) => {
+  if (HASH) {
+    const url = `#${path}`;
+    if (replace) history.replaceState({}, '', url); else history.pushState({}, '', url);
+  } else {
+    history[replace ? 'replaceState' : 'pushState']({}, '', path);
+  }
+};
+
 export const can = (area) => !!state.user && ACCESS[area].includes(state.user.role);
 
 // ------------------------------------------------------------------ Router
@@ -32,20 +44,20 @@ const routes = [
 ];
 
 export function navigate(path, { replace = false } = {}) {
-  if (path === location.pathname) return;
+  if (path === currentPath()) return;
   if (state.leaveGuard && !state.leaveGuard()) return;
-  history[replace ? 'replaceState' : 'pushState']({}, '', path);
+  setPath(path, replace);
   render();
 }
 
 function redirect(path) {
-  history.replaceState({}, '', path);
+  setPath(path, true);
   render();
 }
 
 window.addEventListener('popstate', () => {
   if (state.leaveGuard && !state.leaveGuard()) {
-    history.pushState({}, '', state.currentPath);
+    setPath(state.currentPath, false);
     return;
   }
   render();
@@ -95,7 +107,7 @@ function shell() {
     state.user = null;
     state.config = null;
     state.leaveGuard = null;
-    history.replaceState({}, '', '/');
+    setPath('/', true);
     render();
   });
   app.querySelector('[data-menu]').addEventListener('click', () => document.body.classList.toggle('nav-open'));
@@ -152,7 +164,7 @@ export async function render() {
   }
 
   shell();
-  const path = location.pathname.replace(/\/+$/, '') || '/';
+  const path = currentPath().replace(/\/+$/, '') || '/';
   state.currentPath = path;
   app.querySelector('[data-user-btn]').textContent = state.user.email;
   app.querySelector('[data-user-email]').textContent = state.user.email;

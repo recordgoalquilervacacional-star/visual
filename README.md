@@ -56,3 +56,9 @@ public/   SPA sin compilación: vistas, vistas previas y estilos
 ```
 
 Para añadir un texto configurable nuevo basta con declararlo en `shared/schema.js`: el formulario, la validación y la API pública lo incluyen automáticamente.
+
+## Versión en un solo archivo HTML
+
+`dist/backoffice-microsite.html` contiene todo el BackOffice en un único archivo que se abre con doble clic, sin servidor. Los datos (usuarios, textos e imágenes) se guardan en el `localStorage` de ese navegador, así que no se comparten con otros equipos: úsalo para revisar el diseño o hacer demos. Acceso inicial: `admin@recordrentacar.com` / `admin1234`.
+
+Para regenerarlo tras cambiar el código: `npm run build:html`.

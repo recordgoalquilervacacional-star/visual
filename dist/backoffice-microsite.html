@@ -1,0 +1,783 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BackOffice Microsite</title>
+  <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiNkMjJlMzIiLz48dGV4dCB4PSI4IiB5PSI0NCIgZm9udC1mYW1pbHk9IkFyaWFsIEJsYWNrLCBBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjkwMCIgZm9udC1zaXplPSIzNCIgZmlsbD0iI2ZmZiI+UmU8L3RleHQ+PGNpcmNsZSBjeD0iNDUiIGN5PSI1MSIgcj0iMy4yIiBmaWxsPSIjZmZmIi8+PC9zdmc+Cg==" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+:root {
+  --red: #d22e32;
+  --red-dark: #b8252a;
+  --red-soft: #fdeced;
+  --dark: #2f2b2c;
+  --dark-2: #474344;
+  --bg: #f3f3f3;
+  --card: #ffffff;
+  --text: #2b2b2b;
+  --muted: #8b8b8b;
+  --border: #c4c4c4;
+  --line: #9d9d9d;
+  --blue: #3a8dc5;
+  --green: #6cc04a;
+  --yellow: #f5c842;
+  --grey-btn: #6f6f6f;
+  --radius: 16px;
+  --header-h: 64px;
+  --sidebar-w: 220px;
+  --shadow: 0 2px 10px rgba(0, 0, 0, .10);
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  font-family: 'Roboto', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: var(--text);
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { background: var(--bg); font-size: 14px; line-height: 1.4; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: inherit; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+/* ---------------------------------------------------------------- Header */
+.topbar {
+  position: fixed; inset: 0 0 auto 0; height: var(--header-h); z-index: 30;
+  background: var(--red); color: #fff;
+  display: flex; align-items: center; justify-content: space-between; padding: 0 40px 0 36px;
+}
+.brand { display: flex; align-items: center; gap: 14px; text-decoration: none; color: #fff; }
+.brand svg { width: 40px; height: 30px; }
+.brand span { font-size: 22px; font-weight: 400; letter-spacing: .1px; }
+.menu-btn { display: none; background: none; border: 0; color: #fff; padding: 8px; margin-right: 4px; }
+.menu-btn svg { width: 22px; height: 22px; }
+.user-menu { position: relative; }
+.user-btn { background: none; border: 0; color: #fff; font-size: 15px; padding: 8px 0; }
+.user-dropdown {
+  position: absolute; right: -16px; top: calc(100% + 10px); width: 230px;
+  background: #fff; color: var(--text); border-radius: 14px; box-shadow: 0 6px 24px rgba(0, 0, 0, .16);
+  overflow: hidden; animation: pop .16s var(--ease);
+}
+.user-dropdown .who { padding: 14px 20px 12px; border-bottom: 1px solid var(--line); }
+.user-dropdown .who small { display: block; color: var(--muted); font-size: 12px; }
+.user-dropdown .who strong { display: block; font-size: 14px; word-break: break-all; }
+.user-dropdown .logout {
+  display: flex; align-items: center; gap: 10px; width: 100%; padding: 12px 20px;
+  border: 0; background: none; color: var(--red); font-weight: 700; text-align: left;
+}
+.user-dropdown .logout:hover { background: var(--red-soft); }
+.user-dropdown .logout svg { width: 18px; height: 18px; }
+
+/* ---------------------------------------------------------------- Sidebar */
+.sidebar {
+  position: fixed; top: var(--header-h); bottom: 0; left: 0; width: var(--sidebar-w); z-index: 20;
+  background: var(--dark); color: #fff; padding-top: 16px; overflow-y: auto;
+}
+.nav-item {
+  position: relative; display: flex; align-items: center; gap: 12px;
+  padding: 0 28px; height: 42px; color: #fff; text-decoration: none; font-size: 17px;
+}
+.nav-item svg { width: 22px; height: 22px; flex: none; }
+.nav-item + .nav-item, .nav-sub + .nav-item { margin-top: 8px; }
+.nav-item:hover { background: rgba(255, 255, 255, .06); }
+.nav-item.active { background: var(--red); }
+.nav-item.active::after {
+  content: ''; position: absolute; right: 0; top: 50%; transform: translateY(-50%);
+  border: 8px solid transparent; border-right-color: var(--bg);
+}
+.nav-sub { background: var(--dark-2); padding: 10px 0; }
+.nav-sub a {
+  display: block; padding: 7px 28px; color: #fff; text-decoration: none; font-size: 15px;
+}
+.nav-sub a:hover { background: rgba(255, 255, 255, .06); }
+.nav-sub a.active { font-weight: 700; }
+
+/* ---------------------------------------------------------------- Main */
+.main { margin-left: var(--sidebar-w); padding-top: var(--header-h); min-height: 100vh; }
+.page-head {
+  display: flex; align-items: center; gap: 24px; flex-wrap: wrap;
+  padding: 26px 48px 24px; border-bottom: 1px solid var(--line);
+}
+.page-head h1 { margin: 0; font-size: 22px; font-weight: 700; }
+.page-body { padding: 24px 48px 64px; }
+
+.watermark { display: grid; place-items: center; min-height: calc(100vh - var(--header-h)); }
+.watermark svg { width: min(400px, 60%); height: auto; }
+
+/* ---------------------------------------------------------------- Buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  border-radius: 999px; border: 1.5px solid transparent; font-weight: 700; text-decoration: none;
+  padding: 0 28px; height: 40px; font-size: 15px; white-space: nowrap;
+  transition: background-color .15s var(--ease), border-color .15s var(--ease), color .15s var(--ease);
+}
+.btn-primary { background: var(--red); color: #fff; }
+.btn-primary:hover { background: var(--red-dark); }
+.btn-primary:disabled { opacity: .6; cursor: default; }
+.btn-outline-red { background: transparent; color: var(--red); border-color: var(--red); height: 36px; padding: 0 16px; font-size: 14px; }
+.btn-outline-red:hover { background: var(--red-soft); }
+.btn-outline { background: #fff; color: var(--text); border-color: var(--text); }
+.btn-outline:hover { background: #f6f6f6; }
+.btn-wide { min-width: 210px; }
+
+.chip {
+  display: inline-flex; align-items: center; justify-content: center; height: 24px; padding: 0 18px;
+  border-radius: 999px; border: 0; font-size: 13px; font-weight: 700; color: #fff; text-decoration: none;
+}
+.chip-blue { background: var(--blue); }
+.chip-blue:hover { background: #2f7ab0; }
+.chip-red { background: var(--red); }
+.chip-red:hover { background: var(--red-dark); }
+.chip-grey { background: var(--grey-btn); }
+.chip-ghost { background: #fff; color: var(--red); border: 1px solid var(--red); }
+
+/* Pestañas tipo píldora (sección) */
+.pill-tabs { display: flex; gap: 18px; flex-wrap: wrap; margin-bottom: 36px; }
+.pill-tab {
+  display: inline-flex; align-items: center; height: 42px; padding: 0 22px; border-radius: 999px;
+  border: 1.5px solid var(--border); color: #a5a5a5; text-decoration: none; font-size: 15px; background: transparent;
+}
+.pill-tab:hover { color: var(--text); border-color: var(--line); }
+.pill-tab.active { border-color: var(--red); color: var(--red); font-weight: 700; }
+
+/* Pestañas subrayadas (ver reserva) */
+.line-tabs {
+  display: flex; justify-content: space-between; gap: 8px; overflow-x: auto;
+  background: #fff; border-radius: 12px; padding: 0 32px; margin-bottom: 28px;
+}
+.line-tab {
+  position: relative; padding: 16px 8px; white-space: nowrap; text-decoration: none; color: var(--text); font-size: 15px;
+}
+.line-tab.active { color: var(--red); font-weight: 700; }
+.line-tab.active::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 4px; height: 3px; border-radius: 3px; background: var(--red);
+}
+
+/* ---------------------------------------------------------------- Cards */
+.card { background: var(--card); border-radius: var(--radius); padding: 28px 30px 32px; }
+.card + .card, .stack > * + * { margin-top: 32px; }
+.card-title { margin: 0 0 20px; font-size: 20px; font-weight: 700; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.card-title.red { color: var(--red); font-weight: 500; }
+.card.sub { background: #f4f4f4; padding: 22px 24px 24px; }
+.card.sub .card-title { font-size: 16px; color: var(--red); font-weight: 700; margin-bottom: 14px; }
+.card.sub.off .fields { opacity: .55; }
+
+.side-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: stretch; }
+
+/* Filtros colapsables */
+.collapse-head {
+  display: flex; align-items: center; justify-content: space-between; width: 100%;
+  background: none; border: 0; padding: 0; color: var(--red); font-size: 20px; font-weight: 500;
+}
+.collapse-head svg { width: 24px; height: 24px; transition: transform .2s var(--ease); }
+.collapse-head[aria-expanded="true"] svg { transform: rotate(180deg); }
+.collapse-body { border-top: 1px solid var(--line); margin-top: 18px; padding-top: 22px; }
+.card.compact { padding: 18px 28px; }
+
+/* ---------------------------------------------------------------- Forms */
+.fields { display: grid; gap: 18px 32px; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); }
+.field { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.field.span-2 { grid-column: span 2; }
+.field.span-3, .field.span-all { grid-column: 1 / -1; }
+.field.half > .control, .field.half > input { max-width: calc((100% - 64px) / 3); }
+.field > label, .field-label { font-weight: 700; font-size: 15px; }
+.field .hint { color: var(--muted); font-size: 13px; }
+.field .err { color: var(--red); font-size: 13px; }
+.input, .select, .textarea {
+  width: 100%; height: 40px; padding: 0 16px; border: 1px solid var(--border); border-radius: 10px; background: #fff;
+  transition: border-color .15s var(--ease);
+}
+.input:hover, .select:hover, .textarea:hover { border-color: var(--line); }
+.input:focus, .select:focus, .textarea:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(58, 141, 197, .15); }
+.input[disabled] { background: #e4e4e4; border-color: #cfcfcf; color: #777; }
+.input.invalid, .select.invalid { border-color: var(--red); }
+.textarea { height: auto; min-height: 84px; padding: 10px 16px; resize: vertical; line-height: 1.45; }
+.select {
+  appearance: none; padding-right: 44px;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23222' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 16px center / 18px;
+}
+.form-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 360px)); gap: 22px 56px; }
+.form-actions { margin-top: 32px; display: flex; gap: 16px; }
+.form-error { color: var(--red); margin-top: 16px; }
+
+.field-heading { grid-column: 1 / -1; color: var(--red); font-size: 17px; margin: 10px 0 -4px; font-weight: 400; }
+.card.sub .field-heading { color: var(--text); font-weight: 700; font-size: 15px; margin: 4px 0 -10px; }
+.field-divider { grid-column: 1 / -1; border: 0; border-top: 1px solid var(--line); margin: 6px 0 0; }
+
+.box-group { grid-column: 1 / -1; }
+.box-group > .field-label { display: block; margin-bottom: 12px; }
+.box {
+  display: grid; grid-template-columns: repeat(var(--gcols, 4), minmax(0, 1fr)); gap: 16px 22px;
+  background: #f4f4f4; border: 1px solid var(--border); border-radius: 14px; padding: 22px 30px 28px; max-width: 1000px;
+}
+.box .field > label { font-weight: 500; color: #777; }
+.with-dot { display: flex; align-items: center; gap: 12px; }
+.dot { width: 14px; height: 14px; border-radius: 50%; flex: none; }
+.dot-open { background: var(--blue); }
+.dot-canceled { background: var(--red); }
+.dot-noshow { background: var(--yellow); }
+.dot-closed { background: var(--green); }
+
+/* Selector de idioma */
+.lang-toggle { display: flex; gap: 8px; grid-column: 1 / -1; margin: 2px 0 4px; }
+.lang-btn {
+  display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px;
+  border-radius: 999px; border: 1.5px solid var(--line); background: #fff; color: #555; font-weight: 700; font-size: 13px;
+}
+.lang-btn svg { width: 16px; height: 16px; border-radius: 50%; }
+.lang-btn.active { background: var(--red-soft); border-color: var(--red); color: var(--red); }
+
+/* Subida de imágenes */
+.upload {
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+  height: 92px; border: 1.5px dashed #b9b9b9; border-radius: 12px; background: #f1f1f1; color: #666; overflow: hidden;
+  width: 100%; padding: 0;
+}
+.upload:hover { border-color: var(--line); background: #ececec; }
+.upload svg { width: 22px; height: 22px; color: #777; }
+.upload img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.upload .upload-over {
+  position: absolute; inset: auto 8px 8px auto; background: rgba(0, 0, 0, .6); color: #fff; border-radius: 999px;
+  font-size: 12px; padding: 3px 10px;
+}
+.upload-actions { display: flex; gap: 12px; font-size: 12px; }
+.link-btn { background: none; border: 0; padding: 0; text-decoration: underline; color: #555; font-size: 12px; }
+.link-btn:hover { color: var(--red); }
+
+.svg-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.svg-row .field-label { font-size: 15px; }
+.svg-row.light .field-label { font-weight: 400; }
+.svg-chip {
+  display: inline-flex; align-items: center; gap: 6px; background: var(--red-soft); color: var(--red); border: 0;
+  border-radius: 999px; height: 24px; padding: 0 12px; font-size: 12px; font-weight: 700;
+}
+.svg-chip:hover { background: #fbdadb; }
+.svg-preview { width: 22px; height: 22px; object-fit: contain; }
+
+.active-toggle { display: inline-flex; align-items: center; gap: 8px; background: none; border: 0; color: var(--text); font-weight: 700; font-size: 15px; }
+.active-toggle .tick {
+  width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; border: 1.5px solid var(--line); background: #fff;
+}
+.active-toggle[aria-pressed="true"] .tick { background: var(--red); border-color: var(--red); }
+.active-toggle .tick svg { width: 12px; height: 12px; color: #fff; }
+
+.page-actions { display: flex; justify-content: flex-end; gap: 32px; margin-top: 48px; }
+.page-actions.center { justify-content: center; }
+
+/* ---------------------------------------------------------------- Tables */
+.table-wrap { overflow-x: auto; }
+.table { width: 100%; border-collapse: collapse; }
+.table th { text-align: left; font-weight: 700; padding: 12px 4px 14px; border-bottom: 1px solid var(--line); font-size: 15px; white-space: nowrap; }
+.table td { padding: 17px 4px; font-size: 15px; white-space: nowrap; }
+.table .actions { display: flex; gap: 12px; }
+.table tr.empty td { text-align: center; color: var(--muted); padding: 40px 0; white-space: normal; }
+
+/* ---------------------------------------------------------------- Preview */
+.preview-card { display: flex; flex-direction: column; }
+.preview-head { display: flex; align-items: center; justify-content: space-between; margin: 0 0 28px; padding: 4px 22px 0; }
+.preview-head h2 { margin: 0; font-size: 20px; font-weight: 700; }
+.preview-head svg { width: 28px; height: 28px; }
+.stage {
+  flex: 1; background: #f2f2f2; border-radius: 18px; padding: 40px 24px; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 24px; min-height: 380px; overflow: hidden; position: relative;
+}
+.stage.photo { background-size: cover; background-position: center; padding: 40px 20px; }
+.stage.photo.dim::before { content: ''; position: absolute; inset: 0; background: rgba(40, 40, 40, .55); }
+.stage > * { position: relative; }
+
+.pv { font-family: 'Roboto', system-ui, sans-serif; color: #2b2b2b; }
+.pv-card { background: #fff; border-radius: 14px; box-shadow: var(--shadow); }
+.pv-btn {
+  display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: 999px; background: var(--red);
+  color: #fff; font-weight: 700; padding: 8px 26px; font-size: 13px;
+}
+.pv-btn.sm { padding: 4px 12px; font-size: 10px; white-space: nowrap; }
+.pv-input { border: 1px solid var(--border); border-radius: 999px; padding: 8px 16px; color: #aaa; font-size: 12px; text-align: left; }
+
+.pv-login { width: min(330px, 100%); padding: 32px 30px 22px; text-align: center; }
+.pv-login h3 { margin: 0 0 20px; font-size: 17px; font-weight: 500; }
+.pv-login .pv-input { margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+.pv-login .pv-input svg { width: 16px; height: 16px; color: #bbb; }
+.pv-check { display: flex; align-items: center; gap: 6px; font-size: 11px; margin: 0 0 12px 44px; }
+.pv-check i { width: 11px; height: 11px; border: 1px solid var(--red); border-radius: 2px; display: grid; place-items: center; }
+.pv-check i svg { width: 9px; height: 9px; color: var(--red); }
+.pv-login .pv-btn { padding: 9px 34px; margin-bottom: 10px; }
+.pv-link { font-size: 10px; text-decoration: underline; color: #555; }
+.pv-welcome { width: min(360px, 100%); padding: 22px 24px; text-align: left; }
+.pv-welcome h4 { margin: 8px 0 6px; font-size: 15px; }
+.pv-welcome p { margin: 0 0 8px; font-size: 12px; line-height: 1.45; }
+.pv-welcome ul { margin: 0 0 12px; padding-left: 18px; font-size: 12px; }
+.pv-welcome .pv-note { display: flex; gap: 8px; align-items: center; background: #f4f4f4; border-radius: 10px; padding: 8px 10px; font-size: 12px; }
+.pv-welcome .pv-ico { width: 30px; height: 30px; object-fit: contain; }
+.pv-tag { font-size: 10px; color: #999; text-transform: uppercase; letter-spacing: .5px; }
+
+.pv-modal { width: min(420px, 100%); padding: 40px 34px 30px; text-align: center; position: relative; }
+.pv-modal .x { position: absolute; top: 18px; right: 22px; color: var(--red); width: 18px; height: 18px; }
+.pv-modal .lock { width: 48px; height: 48px; border-radius: 50%; background: var(--red-soft); display: grid; place-items: center; margin: 0 auto 10px; }
+.pv-modal .lock svg { width: 24px; height: 24px; color: var(--red); }
+.pv-modal h3 { margin: 0 0 6px; font-size: 19px; }
+.pv-modal p { margin: 0 0 16px; font-size: 15px; color: #444; white-space: pre-line; }
+.pv-modal .mail { background: #f1f1f1; border-radius: 12px; padding: 12px; font-size: 15px; color: #555; }
+
+.pv-search { width: min(330px, 100%); padding: 40px 30px; text-align: center; }
+.pv-search h3 { margin: 0 0 14px; color: var(--red); font-size: 20px; font-weight: 500; line-height: 1.25; }
+.pv-search p { margin: 0 0 18px; font-size: 15px; }
+.pv-search .pv-input { border-radius: 12px; margin-bottom: 22px; }
+
+.pv-table { width: 100%; border-collapse: collapse; font-size: 11px; }
+.pv-table th { text-align: left; font-weight: 700; padding: 14px 10px; vertical-align: middle; }
+.pv-table td { padding: 14px 10px; vertical-align: middle; }
+.pv-table tbody tr:nth-child(odd) { background: #f6f6f6; }
+.pv-ref { color: var(--red); font-weight: 700; font-size: 12px; white-space: nowrap; }
+.pv-status { display: inline-flex; align-items: center; gap: 4px; color: #fff; border-radius: 999px; padding: 3px 10px; font-size: 10px; cursor: help; }
+.pv-status svg { width: 10px; height: 10px; }
+.st-open { background: var(--blue); }
+.st-canceled { background: var(--red); }
+.st-noshow { background: var(--yellow); color: #4a3d00; }
+.st-closed { background: var(--green); }
+
+.pv-results { width: min(780px, 100%); overflow-x: auto; }
+
+.pv-doc { width: min(640px, 100%); overflow: hidden; }
+.pv-doc-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 22px 36px 18px; border-bottom: 1px solid var(--line); }
+.pv-doc-head strong { font-size: 16px; }
+.pv-doc-head .ref { color: var(--red); }
+.pv-doc-body { padding: 24px 28px 30px; }
+.pv-tbl { border-radius: 12px; box-shadow: var(--shadow); overflow: hidden; }
+.pv-tbl table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.pv-tbl th { background: #f2f2f2; text-align: left; padding: 14px 16px; font-weight: 700; }
+.pv-tbl td { padding: 14px 16px; border-top: 1px solid #d5d5d5; vertical-align: middle; }
+.pv-tbl tr:first-child td { border-top: 0; }
+.pv-tbl .btns { display: flex; gap: 8px; justify-content: flex-end; }
+.pv-chip { border-radius: 999px; padding: 4px 14px; font-size: 11px; color: #fff; border: 0; white-space: nowrap; }
+.pv-chip.grey { background: var(--grey-btn); }
+.pv-chip.red { background: var(--red); }
+.pv-chip.ghost { background: #fff; border: 1px solid var(--red); color: var(--red); }
+.pv-pdf { width: 22px; height: 22px; border-radius: 50%; background: var(--red); display: grid; place-items: center; color: #fff; }
+.pv-pdf svg { width: 12px; height: 12px; }
+.pv-sub { font-weight: 700; font-size: 14px; margin: 0 0 12px; }
+.pv-badge { border-radius: 999px; padding: 3px 12px; font-size: 11px; font-weight: 700; }
+.pv-badge.green { background: var(--green); color: #fff; }
+.pv-badge.pink { background: var(--red-soft); color: var(--red); }
+.pv-badge.okay { background: #e8f6e2; color: #3d8a1e; }
+
+.pv-booking { width: min(460px, 100%); font-size: 11px; }
+.pv-booking .pv-doc-head { padding: 16px 24px 10px; align-items: flex-start; }
+.pv-booking .pv-doc-head strong { font-size: 13px; display: block; }
+.pv-booking .pv-doc-head span { font-size: 13px; }
+.pv-sec { color: var(--red); font-size: 12px; margin: 0 0 10px; }
+.pv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 18px; margin-bottom: 14px; }
+.pv-kv { background: #f4f4f4; border-radius: 10px; padding: 7px 12px; position: relative; }
+.pv-kv.full { grid-column: 1 / -1; }
+.pv-kv small { display: block; font-size: 9.5px; color: #555; }
+.pv-kv b { font-size: 11px; }
+.pv-kv .edit { position: absolute; right: 10px; top: 10px; width: 10px; height: 10px; }
+.pv-charges { background: var(--red-soft); border-radius: 10px; padding: 12px; }
+.pv-charges .row { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid #555; padding-bottom: 4px; margin-bottom: 8px; }
+.pv-charges .row b:last-child { color: var(--red); font-size: 14px; font-weight: 500; }
+.pv-terms { font-size: 9.5px; text-align: center; margin: 10px 0 0; }
+.pv-terms a { color: var(--red); }
+.pv-xml { border-top: 1px dashed var(--border); margin-top: 12px; padding-top: 10px; }
+.pv-xml-btn { background: #fff; border: 1px solid var(--dark); border-radius: 999px; font-size: 10px; padding: 3px 10px; font-family: monospace; }
+.pv-alert { background: var(--red-soft); border-radius: 8px; padding: 8px 12px; font-size: 10px; }
+.pv-alert b { color: var(--red); display: block; }
+.pv-mini { width: 100%; border-collapse: collapse; font-size: 9.5px; border: 1px solid var(--border); border-radius: 8px; }
+.pv-mini th { color: var(--red); text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border); }
+.pv-mini td { padding: 6px 8px; border-top: 1px solid #e3e3e3; }
+.pv-totals { display: grid; gap: 4px; margin-top: 10px; font-size: 11px; }
+.pv-totals div { display: flex; justify-content: space-between; }
+.pv-totals .pending { color: var(--red); font-weight: 700; }
+.pv-foot { font-size: 9.5px; color: #777; margin-top: 6px; }
+.pv-section-card { background: #fff; border-radius: 12px; box-shadow: var(--shadow); padding: 14px 24px 18px; margin-bottom: 10px; }
+.pv-empty { text-align: center; padding: 26px 30px; }
+.pv-empty .ok { width: 48px; height: 48px; border-radius: 50%; background: #e8f6e2; display: grid; place-items: center; margin: 0 auto 12px; color: #3d8a1e; }
+.pv-empty .ok svg { width: 24px; height: 24px; }
+.pv-empty h4 { margin: 0 0 6px; font-size: 15px; }
+.pv-empty p { margin: 0; font-size: 12px; color: #555; }
+.pv-switch { display: inline-flex; gap: 4px; background: #fff; border-radius: 999px; padding: 3px; box-shadow: var(--shadow); }
+.pv-switch button { border: 0; background: none; border-radius: 999px; padding: 5px 12px; font-size: 12px; color: #555; }
+.pv-switch button.on { background: var(--dark); color: #fff; }
+
+/* ---------------------------------------------------------------- Login (auth) */
+.auth-wrap { min-height: calc(100vh - var(--header-h)); margin-top: var(--header-h); display: grid; place-items: center; padding: 24px 16px; position: relative; }
+.auth-wrap .wm { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; }
+.auth-wrap .wm svg { width: min(400px, 70%); }
+.auth-card { position: relative; width: min(400px, 100%); padding: 36px 34px; }
+.auth-card h1 { margin: 0 0 6px; font-size: 22px; }
+.auth-card p { margin: 0 0 24px; color: #666; }
+.auth-card .field + .field { margin-top: 16px; }
+.auth-card .btn { width: 100%; margin-top: 24px; }
+
+/* ---------------------------------------------------------------- Toast */
+.toasts { position: fixed; top: 84px; right: 40px; z-index: 50; display: grid; gap: 10px; }
+.toast {
+  display: flex; align-items: center; gap: 14px; background: var(--dark); color: #fff; border-radius: 14px;
+  padding: 18px 26px; font-size: 16px; box-shadow: 0 8px 24px rgba(0, 0, 0, .2); animation: slidein .22s var(--ease);
+}
+.toast svg { width: 26px; height: 26px; flex: none; }
+.toast.ok svg { color: var(--green); }
+.toast.error svg { color: #ff8a8d; }
+.toast.out { animation: fadeout .2s ease forwards; }
+
+.loading { padding: 60px 0; display: grid; place-items: center; color: var(--muted); }
+.skeleton { background: linear-gradient(90deg, #ececec 25%, #f6f6f6 50%, #ececec 75%); background-size: 200% 100%; animation: shimmer 1.2s infinite; border-radius: 12px; }
+
+@keyframes pop { from { opacity: 0; transform: translateY(-4px); } }
+@keyframes slidein { from { opacity: 0; transform: translateX(16px); } }
+@keyframes fadeout { to { opacity: 0; transform: translateX(16px); } }
+@keyframes shimmer { to { background-position: -200% 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
+/* ---------------------------------------------------------------- Responsive */
+@media (max-width: 1200px) {
+  .side-layout { grid-template-columns: 1fr; }
+  .form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 32px; }
+}
+@media (max-width: 900px) {
+  :root { --sidebar-w: 0px; }
+  .menu-btn { display: inline-flex; }
+  .topbar { padding: 0 16px; }
+  .brand span { font-size: 18px; }
+  .sidebar { width: 240px; transform: translateX(-100%); transition: transform .2s var(--ease); }
+  body.nav-open .sidebar { transform: none; box-shadow: 4px 0 24px rgba(0, 0, 0, .3); }
+  .page-head, .page-body { padding-left: 16px; padding-right: 16px; }
+  .fields, .box { grid-template-columns: 1fr; }
+  .field.span-2 { grid-column: auto; }
+  .field.half > .control, .field.half > input { max-width: none; }
+  .form-grid { grid-template-columns: 1fr; }
+  .card { padding: 22px 18px; }
+  .box { padding: 18px; }
+  .line-tabs { justify-content: flex-start; padding: 0 12px; }
+  .page-actions { justify-content: stretch; gap: 12px; }
+  .page-actions .btn { flex: 1; min-width: 0; }
+  .toasts { left: 16px; right: 16px; top: 76px; }
+  .user-btn { font-size: 13px; max-width: 160px; overflow: hidden; text-overflow: ellipsis; }
+}
+
+</style>
+</head>
+<body>
+  <div id="app"><div class="loading">Cargando…</div></div>
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+  <script>window.BO_STANDALONE = true; window.BO_LOGIN_BG = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgNjAwIiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJ4TWlkWU1pZCBzbGljZSI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InNreSIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzlmYjZjNCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2Q4ZGNjZiIvPjwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImhpbGwiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM1ZjdhNDUiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMzZDU1MzAiLz48L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJyb2NrIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjYTU5YTg4Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNmQ2NDU4Ii8+PC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSI2MDAiIGZpbGw9InVybCgjc2t5KSIvPgogIDxwYXRoIGQ9Ik0wIDE3MCBDMTUwIDExMCAyODAgMTUwIDQwMCAxMjAgUzY1MCA5MCA4MDAgMTQwIFY2MDAgSDBaIiBmaWxsPSIjN2Q5MTYxIi8+CiAgPHBhdGggZD0iTTAgMjMwIEMxNDAgMTkwIDMwMCAyMzAgNDMwIDIwMCBTNjgwIDE3MCA4MDAgMjEwIFY2MDAgSDBaIiBmaWxsPSJ1cmwoI2hpbGwpIi8+CiAgPHBhdGggZD0iTTgwIDYwMCBDMjAwIDQ3MCAzMDAgMzgwIDM2MCAyOTAgQzM5MCAyNDUgNDMwIDIyMCA0NzAgMjEwIEw1MDAgMjEyIEM0NjAgMjMwIDQzMCAyNjAgNDEwIDMwMCBDMzYwIDQwMCAzMjAgNTAwIDMwMCA2MDBaIiBmaWxsPSIjOGM4YzhhIi8+CiAgPHBhdGggZD0iTTE5MCA2MDAgQzI2MCA0ODAgMzMwIDM4MCAzODAgMzAwIEM0MDAgMjY4IDQzMCAyNDAgNDcwIDIyMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZThlNWRjIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1kYXNoYXJyYXk9IjE4IDE0Ii8+CiAgPHBhdGggZD0iTTQzMCA2MDAgQzQ3MCA0NzAgNTYwIDQyMCA2NDAgMzgwIEM3MjAgMzQwIDc3MCAzNTAgODAwIDMzMCBWNjAwWiIgZmlsbD0idXJsKCNyb2NrKSIvPgogIDxwYXRoIGQ9Ik01MjAgNjAwIEM1NjAgNTIwIDYyMCA0ODAgNzAwIDQ2MCBDNzUwIDQ1MCA3ODAgNDU1IDgwMCA0NDUgVjYwMFoiIGZpbGw9IiM1YTUyNDgiLz4KICA8cGF0aCBkPSJNMCAzMzAgQzYwIDMwMCAxMjAgMzIwIDE3MCAzMDAgTDE1MCA2MDAgSDBaIiBmaWxsPSIjNGM2YTM4Ii8+Cjwvc3ZnPgo=";</script>
+  <script>(()=>{var ie=["es","en"],O=[{id:"superadmin",label:"Superadmin"},{id:"admin",label:"Admin"},{id:"callcenter",label:"Callcenter"},{id:"pricing",label:"Pricing"}],G=[{id:"active",label:"Activado"},{id:"inactive",label:"Desactivado"}],J={users:["superadmin","admin"],customize:["superadmin","admin","callcenter","pricing"]},o=(e,a,t,s,r={})=>({key:e,label:a,type:"text",i18n:!0,def:{es:t,en:s},...r}),M=(e,a,t,s,r={})=>({key:e,label:a,type:"textarea",i18n:!0,def:{es:t,en:s},...r}),ve=(e,a)=>({key:e,label:a,type:"image",i18n:!1,def:""}),re=(e,a,t={})=>({key:e,label:a,type:"svg",i18n:!1,def:"",...t}),me=(e,a,t=!0)=>({key:e,label:a,type:"toggle",i18n:!1,def:t}),P=e=>({type:"heading",label:e}),Ee=()=>({type:"divider"}),ge=(e,a,t)=>({type:"group",label:e,cols:a,fields:t}),_={"login-visual":{section:"login",title:"Personalizar Login",layout:"side",cards:[{id:"visual",title:"Configuraci\xF3n - Visual Login",cols:2,fields:[ve("desktopImage","Imagen Desktop"),ve("mobileImage","Imagen Mobile"),Ee(),o("formTitle","Texto t\xEDtulo del formulario","Acceso exclusivo para partners","Exclusive access for partners",{span:2}),o("emailText","Texto email","Email","Email"),o("passwordText","Texto contrase\xF1a","Contrase\xF1a","Password"),o("keepConnectedText","Texto opci\xF3n \u201Cmantenerse conectado\u201D","Mantenerse conectado","Keep me signed in",{span:2}),o("loginButtonText","Texto Bot\xF3n Iniciar Sesi\xF3n","Iniciar sesi\xF3n","Sign in"),o("forgotLinkText","Texto enlace contrase\xF1a olvidada","\xBFHas olvidado la contrase\xF1a?","Forgot your password?")]}],after:{title:"Mensajes de bienvenida seg\xFAn origen",cards:[{id:"mosy",title:"Mensaje de bienvenida - Origen Mosy",variant:"sub",toggleKey:"mosyActive",cols:1,fields:[me("mosyActive","Activo"),re("mosyIcon","Icono del mensaje"),o("mosyTitle","Texto t\xEDtulo de bienvenida","Te damos la bienvenida a Partners Hub","Welcome to Partners Hub"),M("mosyDescription","Texto descripci\xF3n","El acceso para br\xF3kers de Record go ahora est\xE1 en Partners Hub, nuestra nueva plataforma para consultar y gestionar tus reservas.","Broker access to Record go is now on Partners Hub, our new platform to view and manage your bookings."),P("Texto nota de credenciales"),re("mosyNoteIcon","Icono del mensaje",{light:!0}),M("mosyNote","","Puedes iniciar sesi\xF3n con las mismas credenciales de siempre.","You can sign in with the same credentials as always.")]},{id:"recordnet",title:"Mensaje de bienvenida - Origen Recordnet",variant:"sub",toggleKey:"recordnetActive",cols:1,fields:[me("recordnetActive","Activo"),re("recordnetIcon","Icono del mensaje"),o("recordnetTitle","Texto t\xEDtulo de bienvenida","Te damos la bienvenida a Partners Hub","Welcome to Partners Hub"),M("recordnetDescription","Texto descripci\xF3n","Hemos creado Partners Hub, la nueva plataforma para consultar y gestionar tus reservas de Record go. Para acceder necesitar\xE1s nuevas credenciales. Escribe al equipo de Partnership a partnership@recordrentacar.com indicando:","We have created Partners Hub, the new platform to view and manage your Record go bookings. You will need new credentials to access it. Write to the Partnership team at partnership@recordrentacar.com including:"),M("recordnetRequestedData","Texto datos solicitados (uno a uno)",`Nombre y apellidos
+Empresa / agencia
+C\xF3digo de cliente o de agente (si lo tienes)
+Email y tel\xE9fono de contacto`,`Full name
+Company / agency
+Customer or agent code (if you have one)
+Contact email and phone number`,{rows:4}),o("recordnetCta","Texto bot\xF3n cta","Solicitar credenciales","Request credentials")]}]}},"login-recovery":{section:"login",title:"Personalizar Login",layout:"side",cards:[{id:"recovery",title:"Configuraci\xF3n - Modal recuperaci\xF3n contrase\xF1a",cols:1,fields:[o("title","Texto t\xEDtulo del formulario","\xBFHas olvidado la contrase\xF1a?","Forgot your password?"),M("description","Texto descriptivo","Para recuperar el acceso a tu cuenta de partner, env\xEDanos un correo electr\xF3nico indicando tus datos a:","To recover access to your partner account, send us an email with your details to:",{rows:3}),o("email","Texto email","partnership@recordrentacar.com","partnership@recordrentacar.com")]}]},"booking-search":{section:"reservas",title:"Personalizar buscador de reserva",layout:"side",cards:[{id:"search",title:"Configuraci\xF3n - Buscador de reserva",cols:1,fields:[o("title","Texto t\xEDtulo del formulario","N\xFAmero de referencia de la reserva","Booking reference number"),M("description","Texto descriptivo","Introduce tu n\xFAmero de referencia para acceder al detalle de la reserva.","Enter your reference number to access the booking details.",{rows:3}),o("button","Bot\xF3n de b\xFAsqueda","Consultar reserva","Check booking")]}]},"booking-results":{section:"reservas",title:"Personalizar listado de reserva",layout:"stack",cards:[{id:"results",title:"Configuraci\xF3n - Listado de resultados",cols:3,fields:[o("bookingNumber","Texto N\xBA de reserva","N\xBA de reserva","Booking no."),o("clientName","Texto nombre del cliente","Nombre cliente","Customer name"),o("pickupDate","Texto fecha y hora de recogida","Fecha y hora de recogida","Pick-up date and time"),o("returnDate","Fecha y hora de devoluci\xF3n","Fecha y hora de devoluci\xF3n","Return date and time"),o("branch","Texto delegaci\xF3n","Delegaci\xF3n","Branch"),o("viewButton","Bot\xF3n \u201Cver reserva\u201D","Ver reserva","View booking"),o("searchButton","Bot\xF3n de b\xFAsqueda","Realizar otra b\xFAsqueda","New search"),ge("Estado",4,[o("statusOpen","Open","Pendiente","Pending",{dot:"open"}),o("statusCanceled","Canceled","Cancelada","Cancelled",{dot:"canceled"}),o("statusNoShow","No show","No show","No show",{dot:"noshow"}),o("statusClosed","Closed","Cumplida","Completed",{dot:"closed"})]),ge("Descripci\xF3n estados",4,[M("descOpen","Open","Reserva confirmada y pendiente de servir.","Booking confirmed and pending service."),M("descCanceled","Canceled","La reserva ha sido cancelada y no se ha abierto contrato.","The booking has been cancelled and no contract was opened."),M("descNoShow","No show","El cliente no se ha presentado o al presentarse no ha retirado el coche.","The customer did not show up or did not collect the car."),M("descClosed","Closed","La reserva se ha cerrado y se ha abierto el contrato en delegaci\xF3n.","The booking has been closed and the contract was opened at the branch.")])]}]},"booking-detail":{section:"reservas",sub:"detalle",title:"Personalizar \u201Cver reserva\u201D",layout:"stack",cards:[{id:"detail",title:"Configuraci\xF3n - Detalle de reserva",cols:3,fields:[o("menuText","Texto men\xFA detalle de reserva","Detalle de reserva","Booking details"),o("bookingText","Texto reserva","Reserva","Booking"),o("brokerText","Texto reserva broker","Reserva broker","Broker booking"),P("Informaci\xF3n de la reserva"),o("infoText","Texto informaci\xF3n de la reserva","Informaci\xF3n de la reserva","Booking information"),o("clientName","Texto nombre del cliente","Nombre del cliente","Customer name"),o("pickupBranch","Texto delegaci\xF3n de recogida","Delegaci\xF3n de recogida","Pick-up branch"),o("returnBranch","Texto delegaci\xF3n de devoluci\xF3n","Delegaci\xF3n de devoluci\xF3n","Return branch"),o("pickupDate","Texto fecha y hora de recogida","Fecha y hora de recogida","Pick-up date and time"),o("returnDate","Texto fecha y hora de devoluci\xF3n","Fecha y hora de devoluci\xF3n","Return date and time"),o("flightNumber","Texto n\xBA de vuelo","N\xBA de vuelo","Flight no."),P("Cargos"),o("chargesText","Texto cargos","Cargos","Charges"),o("totalRental","Texto total alquiler","Total alquiler","Rental total"),o("counterExtras","Texto extras a pagar en mostrador","Extras a pagar en mostrador","Extras payable at the counter"),o("terms","Texto t\xE9rminos y condiciones","\xBFNecesitas revisar las condiciones aplicables a esta tarifa? Consulta los T\xE9rminos y Condiciones de la reserva.","Need to review the conditions that apply to this rate? See the booking Terms and Conditions.",{span:3}),P("Nota motivo \u201CNo Show\u201D"),o("noShowReason","Texto motivo No Show","Motivo No Show","No Show reason"),o("counterReason","Texto motivo registrador por mostrador","Motivo registrado por mostrador","Reason recorded at the counter")]},{id:"xml",title:"Configuraci\xF3n - Ver XML",cols:3,fields:[o("xmlButton","Texto bot\xF3n \u201CVer XML\u201D","</> Ver XML","</> View XML"),o("xmlOptions","Texto opciones","Opciones","Options"),o("xmlPartnerCode","Texto partner code","Partner code","Partner code"),o("xmlBookingId","Texto Booking ID","Booking ID","Booking ID"),o("xmlStatus","Texto status","Status","Status"),o("xmlCreatedAt","Texto fecha de creaci\xF3n","Fecha de creaci\xF3n","Creation date")]}]},"booking-contract":{section:"reservas",sub:"contrato",title:"Personalizar \u201Cver reserva\u201D",layout:"stack",cards:[{id:"contract",title:"Configuraci\xF3n - Detalle de contrato",cols:3,fields:[o("menuText","Texto men\xFA detalle de contrato","Detalle de contrato","Contract details"),o("contractText","Texto contrato","Contrato","Contract"),P("Informaci\xF3n del contrato"),o("infoText","Texto informaci\xF3n del contrato","Informaci\xF3n del contrato","Contract information"),o("holderName","Texto nombre del titular","Nombre del titular","Holder name"),o("driverName","Texto nombre del conductor","Nombre del conductor","Driver name"),o("pickupBranch","Texto delegaci\xF3n de recogida","Delegaci\xF3n de recogida","Pick-up branch"),o("returnBranch","Texto delegaci\xF3n de devoluci\xF3n","Delegaci\xF3n de devoluci\xF3n","Return branch"),o("plannedPickup","Texto fecha y hora prevista de recogida","Fecha y hora prevista de recogida","Scheduled pick-up date and time"),o("plannedReturn","Texto fecha y hora prevista de devoluci\xF3n","Fecha y hora prevista de devoluci\xF3n","Scheduled return date and time"),o("actualPickup","Texto fecha y hora real de recogida","Fecha y hora real de recogida","Actual pick-up date and time"),o("actualReturn","Texto fecha y hora real de devoluci\xF3n","Fecha y hora real de devoluci\xF3n","Actual return date and time"),P("Datos del veh\xEDculo"),o("vehicleText","Texto datos del veh\xEDculo","Datos del veh\xEDculo","Vehicle details"),o("bookedCategory","Texto categoria reservada (ACRISS)","Categor\xEDa reservada (ACRISS)","Booked category (ACRISS)"),o("deliveredCategory","Texto categoria entregada (ACRISS)","Categor\xEDa entregada (ACRISS)","Delivered category (ACRISS)"),o("plate","Texto matr\xEDcula entregada","Matr\xEDcula entregada","Delivered plate"),o("kmOut","Texto kilometraje (entrega)","Kilometraje (entrega)","Mileage (pick-up)"),o("kmIn","Texto kilometraje (devoluci\xF3n)","Kilometraje (devoluci\xF3n)","Mileage (return)"),o("fuelOut","Texto dep\xF3sito de combustible (entrega)","Dep\xF3sito de combustible (entrega)","Fuel level (pick-up)"),o("fuelIn","Texto dep\xF3sito de combustible (Devoluci\xF3n)","Dep\xF3sito de combustible (devoluci\xF3n)","Fuel level (return)"),o("associatedVehicles","Texto veh\xEDculos asociados al contrato","Veh\xEDculos asociados al contrato","Vehicles linked to the contract"),o("associatedParagraph","Texto p\xE1rrafo veh\xEDculos asociados al contrato","El cliente ha utilizado m\xE1s de un veh\xEDculo durante este contrato. Consulta el detalle completo en Anexos.","The customer used more than one vehicle during this contract. See the full details in Annexes.",{span:3}),P("Cargos y pagos"),o("chargesText","Texto cargos, complementos y pagos","Cargos, complementos y pagos","Charges, extras and payments"),o("includedExtras","Texto complementos incluidos en el contrato","Complementos incluidos en el contrato","Extras included in the contract"),o("counterAdded","Texto a\xF1adidos en mostrador","A\xF1adidos en mostrador","Added at the counter"),o("totalAmount","Texto importe total de la reserva (IVA incluido)","Importe total de la reserva (IVA incluido)","Booking total (VAT included)"),o("paidAmount","Texto importe ya pagado","Importe ya pagado","Amount already paid"),o("pendingAmount","Texto importe pendiente*","Importe pendiente*","Outstanding amount*"),o("footnote","Texto *","No incluye las preautorizaciones.","Does not include pre-authorisations.",{span:3})]}]},"booking-charges":{section:"reservas",sub:"cargos",title:"Personalizar \u201Cver reserva\u201D",layout:"stack",cards:[{id:"charges",title:"Configuraci\xF3n - Cargos y devoluciones",cols:3,fields:[o("menuText","Texto men\xFA cargos y devoluciones","Cargos y devoluciones","Charges and refunds"),P("Cargos y bloqueos"),o("chargesTitle","Texto cargos y bloqueos","Cargos y bloqueos","Charges and holds"),o("chargesDate","Texto fecha","Fecha","Date"),o("chargesPayment","Texto pago","Pago","Payment"),o("chargesType","Texto tipo de pago","Tipo de pago","Payment type"),o("chargesTotal","Texto importe total","Importe total","Total amount"),P("Devoluciones"),o("refundsTitle","Texto devoluciones","Devoluciones","Refunds"),o("refundsDate","Texto fecha","Fecha","Date"),o("refundsPayment","Texto pago","Pago","Payment"),o("refundsType","Texto tipo de pago","Tipo de pago","Payment type"),o("refundsTotal","Texto importe total","Importe total","Total amount")]}]},"booking-invoices":{section:"reservas",sub:"facturas",title:"Personalizar \u201Cver reserva\u201D",layout:"stack",cards:[{id:"invoices",title:"Configuraci\xF3n - Ver facturas",cols:3,fields:[o("menuText","Texto men\xFA ver facturas","Ver facturas","View invoices",{span:3,half:!0}),o("billingText","Texto facturaci\xF3n del cliente","Facturaci\xF3n del cliente","Customer billing"),o("date","Texto fecha","Fecha","Date"),o("invoice","Texto factura","Factura","Invoice"),o("amount","Texto importe","Importe","Amount"),o("viewButton","Texto bot\xF3n \u201Cvisualizar\u201D","Visualizar","View"),o("downloadButton","Texto bot\xF3n \u201CDescargar\u201D","Descargar","Download")]}]},"booking-damages":{section:"reservas",sub:"danos",title:"Personalizar \u201Cver reserva\u201D",layout:"stack",cards:[{id:"damages",title:"Configuraci\xF3n - Ver da\xF1os",cols:3,fields:[o("menuText","Texto men\xFA ver da\xF1os","Ver da\xF1os","View damages",{span:3,half:!0}),o("damagesText","Texto da\xF1os","Da\xF1os","Damages"),o("registered","Texto incidencias registradas","Incidencias registradas","Incidents recorded"),o("none","Texto sin incidencias","Sin incidencias","No incidents"),o("requestDate","Texto fecha solicitud","Fecha solicitud","Request date"),o("appraisalDate","Texto fecha tasaci\xF3n","Fecha tasaci\xF3n","Appraisal date"),o("document","Texto documento","Documento","Document"),o("plate","Texto matr\xEDcula","Matr\xEDcula","Plate"),o("amount","Texto importe","Importe","Amount"),o("viewButton","Texto bot\xF3n \u201Cvisualizar\u201D","Visualizar","View"),o("downloadButton","Texto bot\xF3n \u201Cdescargar\u201D","Descargar","Download",{span:3,half:!0}),o("noDamageTitle","T\xEDtulo principal \u201CSin da\xF1os\u201D","Veh\xEDculo sin da\xF1os ni incidencias","Vehicle with no damage or incidents",{span:3,half:!0}),o("noDamageText","P\xE1rrafo \u201CSin da\xF1os\u201D","La devoluci\xF3n de este veh\xEDculo se ha completado correctamente sin registrar ning\xFAn desperfecto ni cargo asociado.","This vehicle was returned successfully with no damage or associated charges recorded.",{span:3})]}]},"booking-annexes":{section:"reservas",sub:"anexos",title:"Personalizar \u201Cver reserva\u201D",layout:"stack",cards:[{id:"annexes",title:"Configuraci\xF3n - Ver contratos y anexos",cols:3,fields:[o("menuText","Texto men\xFA ver contrato y anexos","Ver contrato y anexos","View contract and annexes",{span:3,half:!0}),o("title","Texto contrato y anexos","Contrato y anexos","Contract and annexes"),o("date","Texto fecha","Fecha","Date"),o("document","Texto documento/contrato","Documento/contrato","Document/contract"),o("viaVerde","Texto bot\xF3n \u201Cv\xEDa verde\u201D","V\xEDa verde","Green lane"),o("viewButton","Texto bot\xF3n \u201Cvisualizar\u201D","Visualizar","View"),o("downloadButton","Texto bot\xF3n \u201Cdescargar\u201D","Descargar","Download")]}]}},ne=[{sub:"detalle",page:"booking-detail",label:"Detalle de reserva"},{sub:"contrato",page:"booking-contract",label:"Detalle de contrato"},{sub:"cargos",page:"booking-charges",label:"Cargos y devoluciones"},{sub:"facturas",page:"booking-invoices",label:"Ver facturas"},{sub:"danos",page:"booking-damages",label:"Ver da\xF1os"},{sub:"anexos",page:"booking-annexes",label:"Ver contrato y anexos"}];function Q(e){let a=_[e];if(!a)return[];let t=[...a.cards,...a.after?a.after.cards:[]],s=[],r=n=>{for(let v of n)v.type==="group"?r(v.fields):v.key&&s.push(v)};return t.forEach(n=>r(n.fields)),s}function Le(e){let a={};for(let t of Q(e))a[t.key]=t.i18n?{...t.def}:t.def;return a}function le(e,a={}){let t=Le(e);for(let s of Q(e)){let r=a[s.key];if(r!==void 0)if(s.i18n)for(let n of ie)typeof r?.[n]=="string"&&(t[s.key][n]=r[n]);else t[s.key]=r}return t}var q=class extends Error{constructor(a,t){super(t?.error||"Algo ha fallado. Int\xE9ntalo de nuevo."),this.status=a,this.fields=t?.fields||{}}};var he="bo-microsite-db",Z="bo-microsite-session",De=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;function fe(){let e=null;try{e=JSON.parse(localStorage.getItem(he))}catch{}return e||(e={users:[{id:1,email:"admin@recordrentacar.com",password:"admin1234",role:"superadmin",status:"active",createdAt:new Date().toISOString()}],nextUserId:2,config:{}},X(e)),e}function X(e){try{localStorage.setItem(he,JSON.stringify(e))}catch{throw new q(500,{error:"El navegador no ha podido guardar los datos (\xBFespacio lleno o modo privado?)."})}}var F=e=>({id:e.id,email:e.email,role:e.role,status:e.status,createdAt:e.createdAt}),E=(e,a)=>Promise.reject(new q(e,a)),C=e=>Promise.resolve(structuredClone(e));function Pe(e){let a=null;try{a=Number(sessionStorage.getItem(Z)||localStorage.getItem(Z))}catch{}let t=e.users.find(s=>s.id===a);return t&&t.status==="active"?t:null}function z(e){let a=fe(),t=Pe(a);if(!t)throw new q(401,{error:"Tu sesi\xF3n ha caducado. Inicia sesi\xF3n de nuevo."});if(e&&!J[e].includes(t.role))throw new q(403,{error:"Tu perfil no tiene acceso a esta secci\xF3n."});return{db:a,me:t}}var I=e=>{try{return e()}catch(a){return Promise.reject(a)}};function be(e,a,t,s){let r={},n=String(a.email||"").trim().toLowerCase(),v=String(a.password||""),{role:m,status:p}=a;if(De.test(n)?e.users.some(b=>b.email===n&&b.id!==t?.id)&&(r.email="Ya existe un usuario con este email."):r.email="Escribe un email v\xE1lido, por ejemplo nombre@recordrentacar.com.",!t&&v.length<8&&(r.password="La contrase\xF1a necesita al menos 8 caracteres."),t&&v&&v.length<8&&(r.password="La contrase\xF1a necesita al menos 8 caracteres, o d\xE9jala vac\xEDa para no cambiarla."),O.some(b=>b.id===m)||(r.role="Elige un permiso de la lista."),G.some(b=>b.id===p)||(r.status="Elige un estado de la lista."),(m==="superadmin"||t?.role==="superadmin")&&s.role!=="superadmin"&&(r.role="Solo un Superadmin puede gestionar usuarios Superadmin."),t&&t.id===s.id&&(p!=="active"&&(r.status="No puedes desactivar tu propio usuario."),m!==t.role&&(r.role="No puedes cambiar tus propios permisos.")),Object.keys(r).length)throw new q(400,{error:"Revisa los campos marcados.",fields:r});return{email:n,password:v,role:m,status:p}}var ze=e=>Object.fromEntries(Object.keys(_).map(a=>[a,le(a,e.config[a])])),$={me:()=>I(()=>C({user:F(z().me)})),login:(e,a)=>{let s=fe().users.find(r=>r.email===String(e).trim().toLowerCase());if(!s||s.password!==a)return E(401,{error:"El email o la contrase\xF1a no coinciden. Rev\xEDsalos e int\xE9ntalo de nuevo."});if(s.status!=="active")return E(403,{error:"Este usuario est\xE1 desactivado. Pide a un administrador que lo active."});try{localStorage.setItem(Z,String(s.id))}catch{}return C({user:F(s)})},logout:()=>{try{localStorage.removeItem(Z)}catch{}return C({ok:!0})},users:(e={})=>I(()=>{let a=z("users").db.users;return e.id&&(a=a.filter(t=>String(t.id)===String(e.id).trim())),e.email&&(a=a.filter(t=>t.email.includes(String(e.email).trim().toLowerCase()))),e.status&&(a=a.filter(t=>t.status===e.status)),e.role&&(a=a.filter(t=>t.role===e.role)),C({users:a.map(F)})}),user:e=>I(()=>{let a=z("users").db.users.find(t=>String(t.id)===String(e));return a?C({user:F(a)}):E(404,{error:"No encontramos ese usuario. Puede que se haya borrado."})}),createUser:e=>I(()=>{let{db:a,me:t}=z("users"),s=be(a,e,null,t),r={id:a.nextUserId++,...s,createdAt:new Date().toISOString()};return a.users.push(r),X(a),C({user:F(r)})}),updateUser:(e,a)=>I(()=>{let{db:t,me:s}=z("users"),r=t.users.find(v=>String(v.id)===String(e));if(!r)return E(404,{error:"No encontramos ese usuario. Puede que se haya borrado."});let n=be(t,a,r,s);return Object.assign(r,{email:n.email,role:n.role,status:n.status}),n.password&&(r.password=n.password),X(t),C({user:F(r)})}),deleteUser:e=>I(()=>{let{db:a,me:t}=z("users"),s=a.users.find(r=>String(r.id)===String(e));return s?s.id===t.id?E(400,{error:"No puedes borrar tu propio usuario."}):s.status!=="inactive"?E(400,{error:"Desactiva el usuario antes de borrarlo."}):s.role==="superadmin"&&t.role!=="superadmin"?E(403,{error:"Solo un Superadmin puede borrar a otro Superadmin."}):(a.users=a.users.filter(r=>r.id!==s.id),X(a),C({ok:!0})):E(404,{error:"No encontramos ese usuario. Puede que ya se haya borrado."})}),config:()=>I(()=>C({pages:ze(z("customize").db)})),saveConfig:(e,a)=>I(()=>{let{db:t}=z("customize"),s={};for(let r of Q(e)){let n=a[r.key];n!==void 0&&(s[r.key]=r.i18n?Object.fromEntries(ie.map(v=>[v,String(n?.[v]??"")])):r.type==="toggle"?!!n:String(n||""))}return t.config[e]={...t.config[e]||{},...s},X(t),C({values:le(e,t.config[e])})}),upload:(e,a)=>I(()=>(z("customize"),(a==="svg"?/^data:image\/svg\+xml[;,]/:/^data:image\/(png|jpeg);/).test(e)?e.length>25e5?E(400,{error:"En la versi\xF3n sin servidor la imagen debe pesar menos de 1,8 MB."}):C({url:e}):E(400,{error:a==="svg"?"Sube un icono en formato .svg.":"Sube una imagen en formato .jpg o .png."})))};var x=(e,a="")=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ${a}>${e}</svg>`,g={logo:'<svg viewBox="0 0 40 30" aria-hidden="true"><text x="0" y="22" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="24" fill="currentColor">Re</text><circle cx="30.5" cy="27" r="2.3" fill="currentColor"/></svg>',watermark:'<svg viewBox="0 0 400 270" aria-hidden="true"><text x="0" y="245" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="320" letter-spacing="-12" fill="#f1e4e5">Re</text><circle cx="312" cy="262" r="32" fill="#f1e4e5"/></svg>',user:x('<circle cx="12" cy="12" r="10"/><circle cx="12" cy="10" r="3.2"/><path d="M6.2 18.4c1.3-2.3 3.4-3.6 5.8-3.6s4.5 1.3 5.8 3.6"/>'),car:x('<circle cx="12" cy="12" r="10"/><path d="M7 14.5v-2.2l1.3-2.9c.2-.5.7-.8 1.2-.8h5c.5 0 1 .3 1.2.8l1.3 2.9v2.2"/><path d="M6.6 12.3h10.8"/><path d="M7 14.5h10M8 14.5v1.3M16 14.5v1.3"/>'),chevron:x('<path d="M6 9l6 6 6-6"/>','stroke-width="2.4"'),eye:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 5C6.5 5 2.7 9.3 1.5 12c1.2 2.7 5 7 10.5 7s9.3-4.3 10.5-7C21.3 9.3 17.5 5 12 5zm0 11.5A4.5 4.5 0 1 1 12 7.5a4.5 4.5 0 0 1 0 9z"/><circle cx="12" cy="12" r="2.4" fill="currentColor"/></svg>',eyeOutline:x('<path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12z"/><circle cx="12" cy="12" r="3"/>'),cloud:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19 10.1A7 7 0 0 0 5.6 8.4 5.5 5.5 0 0 0 6 19.3h12.5a4.6 4.6 0 0 0 .5-9.2zM13 14v3.5h-2V14H8l4-4 4 4h-3z"/></svg>',check:x('<path d="M5 12.5l4.5 4.5L19 7.5"/>','stroke-width="3"'),checkCircle:x('<circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5" stroke-width="2.4"/>'),alert:x('<circle cx="12" cy="12" r="10"/><path d="M12 7v6M12 16.5v.5" stroke-width="2.4"/>'),logout:x('<path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4"/><path d="M15 8l4 4-4 4M19 12H9"/>','stroke-width="2.2"'),lock:x('<rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5M12 14.5v2"/>','stroke-width="2"'),close:x('<path d="M6 6l12 12M18 6L6 18"/>','stroke-width="2.4"'),info:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#fff"/><path d="M12 10.5v6M12 7.5v.5" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>',pdf:x('<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 14h6M9 17h4"/>','stroke-width="2"'),pencil:x('<path d="M4 20h4L19 9l-4-4L4 16z"/>'),menu:x('<path d="M4 7h16M4 12h16M4 17h16"/>','stroke-width="2"'),flagES:'<svg viewBox="0 0 16 16" aria-hidden="true"><clipPath id="fe"><circle cx="8" cy="8" r="8"/></clipPath><g clip-path="url(#fe)"><rect width="16" height="16" fill="#c60b1e"/><rect y="4" width="16" height="8" fill="#ffc400"/></g></svg>',flagEN:'<svg viewBox="0 0 16 16" aria-hidden="true"><clipPath id="fg"><circle cx="8" cy="8" r="8"/></clipPath><g clip-path="url(#fg)"><rect width="16" height="16" fill="#012169"/><path d="M0 0l16 16M16 0L0 16" stroke="#fff" stroke-width="3"/><path d="M0 0l16 16M16 0L0 16" stroke="#c8102e" stroke-width="1.2"/><path d="M8 0v16M0 8h16" stroke="#fff" stroke-width="4.5"/><path d="M8 0v16M0 8h16" stroke="#c8102e" stroke-width="2.5"/></g></svg>',welcome:x('<circle cx="12" cy="12" r="10"/><path d="M8 12.5l2.5 2.5L16 9.5" stroke-width="2"/>')};var d=e=>String(e??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");function L(e,a="ok"){let t=document.getElementById("toasts"),s=document.createElement("div");s.className=`toast ${a}`,s.setAttribute("role",a==="error"?"alert":"status"),s.innerHTML=`${a==="error"?g.alert:g.checkCircle}<span>${d(e)}</span>`,t.appendChild(s),setTimeout(()=>{s.classList.add("out"),s.addEventListener("animationend",()=>s.remove(),{once:!0})},a==="error"?5e3:3200)}function de(e){if(!e)return"";let a=new Date(e),t=s=>String(s).padStart(2,"0");return`${t(a.getDate())}-${t(a.getMonth()+1)}-${a.getFullYear()} | ${t(a.getHours())}:${t(a.getMinutes())}:${t(a.getSeconds())}`}function ye(e,a=250){let t;return(...s)=>{clearTimeout(t),t=setTimeout(()=>e(...s),a)}}function $e(e){return new Promise((a,t)=>{let s=new FileReader;s.onload=()=>a(s.result),s.onerror=()=>t(s.error),s.readAsDataURL(e)})}function xe(e,a){e.innerHTML=`
+    <header class="topbar"><span class="brand">${g.logo}<span>BackOffice Microsite</span></span></header>
+    <div class="auth-wrap">
+      <div class="wm">${g.watermark}</div>
+      <form class="card auth-card" novalidate>
+        <h1>Iniciar sesi\xF3n</h1>
+        <p>Accede con tu usuario del BackOffice.</p>
+        <div class="field">
+          <label for="lg-email">Email</label>
+          <input class="input" id="lg-email" name="email" type="email" autocomplete="username" required>
+        </div>
+        <div class="field">
+          <label for="lg-pass">Contrase\xF1a</label>
+          <input class="input" id="lg-pass" name="password" type="password" autocomplete="current-password" required>
+        </div>
+        <div class="form-error" role="alert" hidden></div>
+        <button class="btn btn-primary" type="submit">Iniciar sesi\xF3n</button>
+      </form>
+    </div>`;let t=e.querySelector("form"),s=t.querySelector(".form-error"),r=t.querySelector("button[type=submit]");t.email.focus(),t.addEventListener("submit",async n=>{n.preventDefault(),s.hidden=!0;let v=t.email.value.trim(),m=t.password.value;if(!v||!m){s.textContent="Escribe tu email y tu contrase\xF1a para entrar.",s.hidden=!1;return}r.disabled=!0,r.textContent="Entrando\u2026";try{let{user:p}=await $.login(v,m);a(p)}catch(p){s.innerHTML=d(p.message),s.hidden=!1,r.disabled=!1,r.textContent="Iniciar sesi\xF3n",t.password.select()}})}var Ie=e=>O.find(a=>a.id===e)?.label||e,Ne=e=>G.find(a=>a.id===e)?.label||e,ee=(e,a,t)=>(t!==void 0?`<option value="">${t}</option>`:"")+e.map(s=>`<option value="${s.id}"${s.id===a?" selected":""}>${d(s.label)}</option>`).join(""),U=!1,D={id:"",email:"",status:"",role:""};function ke(e){e.innerHTML=`
+    <div class="page-head">
+      <h1>Usuarios</h1>
+      <a class="btn btn-outline-red" href="/login/usuarios/nuevo" data-link>A\xF1adir nuevo</a>
+    </div>
+    <div class="page-body">
+      <section class="card compact">
+        <button class="collapse-head" type="button" aria-expanded="${U}" aria-controls="filters-body">
+          <span>Filtros</span>${g.chevron}
+        </button>
+        <div class="collapse-body" id="filters-body" ${U?"":"hidden"}>
+          <div class="form-grid">
+            <div class="field"><label for="f-id">Id</label><input class="input" id="f-id" name="id" inputmode="numeric" value="${d(D.id)}"></div>
+            <div class="field"><label for="f-email">Email</label><input class="input" id="f-email" name="email" value="${d(D.email)}"></div>
+            <div class="field"><label for="f-status">Estado</label><select class="select" id="f-status" name="status">${ee(G,D.status,"")}</select></div>
+            <div class="field"><label for="f-role">Tipo</label><select class="select" id="f-role" name="role">${ee(O,D.role,"")}</select></div>
+          </div>
+        </div>
+      </section>
+      <section class="card" style="margin-top:32px">
+        <h2 class="card-title red">Listado</h2>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th style="width:8%">Id</th><th>Email</th><th style="width:13%">Permisos</th><th style="width:13%">Estado</th><th style="width:16%">Fecha de creaci\xF3n</th><th style="width:15%">Acciones</th></tr></thead>
+            <tbody data-rows><tr><td colspan="6"><div class="skeleton" style="height:120px"></div></td></tr></tbody>
+          </table>
+        </div>
+      </section>
+    </div>`;let a=e.querySelector(".collapse-head"),t=e.querySelector("#filters-body");a.addEventListener("click",()=>{U=!U,a.setAttribute("aria-expanded",String(U)),t.hidden=!U});let s=e.querySelector("[data-rows]"),r=0,n=async()=>{let m=++r;try{let{users:p}=await $.users(D);if(m!==r)return;s.innerHTML=p.length?p.map(Re).join(""):`
+        <tr class="empty"><td colspan="6">${Object.values(D).some(Boolean)?'Ning\xFAn usuario coincide con estos filtros. <button class="link-btn" type="button" data-clear>Quitar filtros</button>':'Todav\xEDa no hay usuarios. <a href="/login/usuarios/nuevo" data-link>A\xF1ade el primero</a>.'}</td></tr>`}catch(p){s.innerHTML=`<tr class="empty"><td colspan="6">${d(p.message)}</td></tr>`}},v=ye(n,250);t.addEventListener("input",m=>{m.target.name in D&&(D[m.target.name]=m.target.value,v())}),s.addEventListener("click",async m=>{if(m.target.closest("[data-clear]")){Object.keys(D).forEach(y=>{D[y]=""}),t.querySelectorAll("input,select").forEach(y=>{y.value=""}),n();return}let p=m.target.closest("[data-delete]");if(!p)return;let b=p.dataset.email;if(confirm(`\xBFBorrar el usuario ${b}? Esta acci\xF3n no se puede deshacer.`)){p.disabled=!0;try{await $.deleteUser(p.dataset.delete),L(`Usuario ${b} borrado.`),n()}catch(y){L(y.message,"error"),p.disabled=!1}}}),n()}function Re(e){let a=e.status==="inactive"&&e.id!==u.user.id;return`<tr>
+    <td>${e.id}</td>
+    <td>${d(e.email)}</td>
+    <td>${d(Ie(e.role))}</td>
+    <td>${d(Ne(e.status))}</td>
+    <td>${de(e.createdAt)}</td>
+    <td><div class="actions">
+      <a class="chip chip-blue" href="/login/usuarios/${e.id}" data-link aria-label="Editar ${d(e.email)}">Editar</a>
+      ${a?`<button class="chip chip-red" type="button" data-delete="${e.id}" data-email="${d(e.email)}" aria-label="Borrar ${d(e.email)}">Borrar</button>`:""}
+    </div></td>
+  </tr>`}async function ce(e,a){e.innerHTML='<div class="page-head"><h1>A\xF1adir o editar usuario</h1></div><div class="page-body"><div class="skeleton" style="height:180px;max-width:1200px"></div></div>';let t=null;if(a)try{t=(await $.user(a)).user}catch(p){e.querySelector(".page-body").innerHTML=`<div class="card">${d(p.message)} <a href="/login/usuarios" data-link>Volver al listado</a></div>`;return}let s=t&&t.id===u.user.id,r=u.user.role==="superadmin"?O:O.filter(p=>p.id!=="superadmin"||t?.role==="superadmin");e.querySelector(".page-body").innerHTML=`
+    <form novalidate>
+      <div class="form-grid">
+        <div class="field"><label for="u-id">Id</label><input class="input" id="u-id" disabled value="${t?t.id:""}"></div>
+        <div class="field"><label for="u-email">Email</label><input class="input" id="u-email" name="email" type="email" autocomplete="off" value="${d(t?.email||"")}"><span class="err" data-err="email" hidden></span></div>
+        <div class="field"><label for="u-status">Status</label><select class="select" id="u-status" name="status"${s?" disabled":""}>${ee(G,t?.status||"active")}</select><span class="err" data-err="status" hidden></span></div>
+        <div class="field"><label for="u-created">Created At</label><input class="input" id="u-created" disabled value="${t?de(t.createdAt):""}"></div>
+        <div class="field"><label for="u-pass">Contrase\xF1a</label><input class="input" id="u-pass" name="password" type="password" autocomplete="new-password">
+          <span class="hint">${t?"D\xE9jala vac\xEDa para mantener la actual.":"M\xEDnimo 8 caracteres."}</span><span class="err" data-err="password" hidden></span></div>
+        <div class="field"><label for="u-role">Permisos</label><select class="select" id="u-role" name="role"${s?" disabled":""}>${ee(r,t?.role||"admin")}</select><span class="err" data-err="role" hidden></span></div>
+      </div>
+      <div class="form-actions"><button class="btn btn-primary btn-wide" type="submit">${t?"Guardar cambios":"Registrar"}</button></div>
+      <div class="form-error" role="alert" hidden></div>
+    </form>`;let n=e.querySelector("form"),v=(p,b)=>{let y=n.querySelector(`[data-err="${p}"]`),k=n.elements[p];y&&(y.textContent=b||"",y.hidden=!b),k?.classList.toggle("invalid",!!b),k&&k.setAttribute("aria-invalid",b?"true":"false")},m=()=>{let p=n.email.value.trim();v("email",p&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(p)?"Escribe un email v\xE1lido, por ejemplo nombre@recordrentacar.com.":"")};n.email.addEventListener("blur",m),n.addEventListener("input",p=>{p.target.name&&v(p.target.name,"")}),n.addEventListener("submit",async p=>{p.preventDefault();let b=n.querySelector("[type=submit]"),y=n.querySelector(".form-error");y.hidden=!0;let k={email:n.email.value.trim(),password:n.password.value,status:n.status.value,role:n.role.value};b.disabled=!0;try{t?await $.updateUser(t.id,k):await $.createUser(k),L(t?"Usuario actualizado.":"Usuario registrado."),ue("/login/usuarios")}catch(A){for(let[H,V]of Object.entries(A.fields))v(H,V);y.textContent=A.message,y.hidden=!1,b.disabled=!1,n.querySelector(".invalid")?.focus()}})}var we=window.BO_LOGIN_BG||"/img/login-bg.svg";function Te(e,a){let t=(n,v=e)=>{let m=v===e?a.values:a.all[v];return d(m?.[n]?.[a.previewLang]??"")},s=n=>a.values[n],r=Oe[e];return r?`<div class="pv">${r({T:t,V:s,ctx:a,lang:a.previewLang})}</div>`:""}var K=e=>`<button class="pv-btn" type="button" tabindex="-1">${e("searchButton","booking-results")}</button>`,Se=(e,a,t)=>`<div class="pv-switch" role="group" aria-label="Modo de vista previa">${t.map(([s,r])=>`<button type="button" class="${a===s?"on":""}" aria-pressed="${a===s}" data-pv="${e}:${s}">${r}</button>`).join("")}</div>`;function Ce(e,a){for(let t of a){let s=e.toLowerCase().indexOf(t.toLowerCase());if(s>=0)return`${e.slice(0,s)}<a href="#" tabindex="-1" onclick="return false">${e.slice(s)}</a>`}return e}var Oe={"login-visual":({T:e,V:a,ctx:t})=>{let s=t.pv.mode||"desktop",r=s==="mobile"&&a("mobileImage")||a("desktopImage")||we,n=Se("mode",s,[["desktop","Desktop"],["mobile","Mobile"],["mosy","Origen Mosy"],["recordnet","Origen Recordnet"]]);if(s==="mosy"||s==="recordnet"){let m=s,p=a(`${m}Active`),b=a(`${m}Icon`),y=p?`<div class="pv-card pv-welcome">
+            <span class="pv-tag">Origen ${m==="mosy"?"Mosy":"Recordnet"}</span>
+            ${b?`<img class="pv-ico" src="${d(b)}" alt="">`:`<span style="color:var(--red);display:block;width:30px">${g.welcome}</span>`}
+            <h4>${e(`${m}Title`)}</h4>
+            <p>${e(`${m}Description`)}</p>
+            ${m==="mosy"?`<div class="pv-note">${a("mosyNoteIcon")?`<img class="svg-preview" src="${d(a("mosyNoteIcon"))}" alt="">`:`<span style="width:18px;color:var(--red)">${g.lock}</span>`}<span>${e("mosyNote")}</span></div>`:`<ul>${e("recordnetRequestedData").split(`
+`).filter(k=>k.trim()).map(k=>`<li>${k}</li>`).join("")}</ul>
+                 <button class="pv-btn" type="button" tabindex="-1">${e("recordnetCta")}</button>`}
+          </div>`:`<div class="pv-card pv-welcome"><p><b>Mensaje desactivado.</b> Los usuarios que lleguen desde ${m==="mosy"?"Mosy":"Recordnet"} no lo ver\xE1n.</p></div>`;return`<div class="stage photo" style="background-image:url('${d(r)}')">${n}${y}</div>`}let v=s==="mobile"?"max-width:300px;margin:0 auto;":"";return`<div class="stage photo" style="background-image:url('${d(r)}');${v}">
+      ${n}
+      <div class="pv-card pv-login">
+        <h3>${e("formTitle")}</h3>
+        <div class="pv-input">${e("emailText")}</div>
+        <div class="pv-input">${e("passwordText")}${g.eyeOutline}</div>
+        <div class="pv-check"><i>${g.check}</i>${e("keepConnectedText")}</div>
+        <button class="pv-btn" type="button" tabindex="-1">${e("loginButtonText")}</button>
+        <div class="pv-link">${e("forgotLinkText")}</div>
+      </div>
+    </div>`},"login-recovery":({T:e,ctx:a})=>{let t=a.all["login-visual"]?.desktopImage||we;return`<div class="stage photo dim" style="background-image:url('${d(t)}')">
+      <div class="pv-card pv-modal">
+        <span class="x">${g.close}</span>
+        <div class="lock">${g.lock}</div>
+        <h3>${e("title")}</h3>
+        <p>${e("description")}</p>
+        <div class="mail">${e("email")}</div>
+      </div>
+    </div>`},"booking-search":({T:e})=>`<div class="stage">
+      <div class="pv-card pv-search">
+        <h3>${e("title")}</h3>
+        <p>${e("description")}</p>
+        <div class="pv-input">Ej: 8293713-1</div>
+        <button class="pv-btn" type="button" tabindex="-1" style="padding:10px 32px;font-size:15px">${e("button")}</button>
+      </div>
+    </div>`,"booking-results":({T:e})=>{let a=[["784034158-1","closed","Jose Carlos De Aguiar Caldeira","Tenerife"],["784034158-2","open","Darius Valeckas","Lanzarote"],["784034160-1","canceled","Bartosz Krawczyz","Mil\xE1n B\xE9rgamo"],["784034161-1","noshow","Laura G\xF3mez Ruiz","Palma"]],t={open:"Open",canceled:"Canceled",noshow:"NoShow",closed:"Closed"};return`<div class="stage">
+      <div class="pv-card pv-results">
+        <table class="pv-table">
+          <thead><tr><th>${e("bookingNumber")}</th><th>Estado</th><th>${e("clientName")}</th><th>${e("pickupDate")}</th><th>${e("returnDate")}</th><th>${e("branch")}</th><th></th></tr></thead>
+          <tbody>${a.map(([s,r,n,v])=>`<tr>
+            <td class="pv-ref">${s}</td>
+            <td><span class="pv-status st-${r}" title="${e(`desc${t[r]}`)}">${e(`status${t[r]}`)} ${g.info}</span></td>
+            <td>${n}</td><td>06-01-2025<br>17:00:00</td><td>08-01-2025<br>17:00:00</td><td>${v}</td>
+            <td><button class="pv-btn sm" type="button" tabindex="-1">${e("viewButton")}</button></td>
+          </tr>`).join("")}</tbody>
+        </table>
+      </div>
+      <button class="pv-btn" type="button" tabindex="-1">${e("searchButton")}</button>
+      <small style="color:#777">Pasa el rat\xF3n por un estado para ver su descripci\xF3n.</small>
+    </div>`},"booking-detail":({T:e,ctx:a})=>{let t=!!a.pv.xml,s=Ce(e("terms"),["T\xE9rminos y Condiciones","Terms and Conditions"]);return`<div class="stage">
+      <div class="pv-card pv-doc pv-booking">
+        <div class="pv-doc-head">
+          <div><strong>${e("bookingText")}: <span class="ref">RR 4RBQ</span></strong><span>${e("brokerText")}:</span></div>
+          <span class="pv-badge green">${e("statusClosed","booking-results")}</span>
+        </div>
+        <div class="pv-doc-body">
+          <p class="pv-sec">${e("infoText")}</p>
+          <div class="pv-grid">
+            <div class="pv-kv full"><small>${e("clientName")}</small><b>Bartosz Krawczyz</b></div>
+            <div class="pv-kv"><small>ACRISS</small><b>MBMH</b></div>
+            <div class="pv-kv"><small>Sell Code</small><b>BKG-PP</b></div>
+            <div class="pv-kv"><small>${e("pickupBranch")}</small><b>Mil\xE1n B\xE9rgamo (BGY)</b></div>
+            <div class="pv-kv"><small>${e("returnBranch")}</small><b>Mil\xE1n B\xE9rgamo (BGY)</b></div>
+            <div class="pv-kv"><small>${e("pickupDate")}</small><b>03-06-2026 | 20:00</b></div>
+            <div class="pv-kv"><small>${e("returnDate")}</small><b>08-06-2026 | 16:00</b></div>
+            <div class="pv-kv"><small>${e("flightNumber")}</small><b>xxxx</b><span class="edit">${g.pencil}</span></div>
+          </div>
+          <p class="pv-sec">${e("chargesText")}</p>
+          <div class="pv-charges">
+            <div class="row"><b>${e("totalRental")} + cobertura</b><b>108,38 \u20AC</b></div>
+            <b>${e("counterExtras")}</b><br>Asiento elevador de respaldo<br>Asistencia en carretera
+          </div>
+          <p class="pv-terms">${s}</p>
+          <div class="pv-xml">
+            <button class="pv-xml-btn" type="button" data-pv="xml:toggle" aria-expanded="${t}">${e("xmlButton")}</button>
+            ${t?`<div class="pv-grid" style="margin-top:10px">
+              <div class="pv-kv full"><small>${e("xmlOptions")}</small><b>XML \xB7 JSON</b></div>
+              <div class="pv-kv"><small>${e("xmlPartnerCode")}</small><b>BKG</b></div>
+              <div class="pv-kv"><small>${e("xmlBookingId")}</small><b>784034158-1</b></div>
+              <div class="pv-kv"><small>${e("xmlStatus")}</small><b>Closed</b></div>
+              <div class="pv-kv"><small>${e("xmlCreatedAt")}</small><b>12-05-2026 | 09:41</b></div>
+            </div>`:""}
+          </div>
+        </div>
+      </div>
+      ${K(e)}
+    </div>`},"booking-contract":({T:e})=>{let a=Ce(e("associatedParagraph"),["Anexos","Annexes"]),t=[["GO EASY","Producto b\xE1sico",6],["SERVICIO","Asistencia en carretera",1],["COBERTURA","Cobertura B\xE1sica",1]];return`<div class="stage" style="justify-content:flex-start">
+      <div class="pv-booking" style="width:min(480px,100%)">
+        <div class="pv-section-card" style="display:flex;justify-content:space-between;align-items:center">
+          <strong style="font-size:13px">${e("contractText")}: <span style="color:var(--red)">CON-BGY-998234</span></strong>
+          <span class="pv-badge green">${e("statusClosed","booking-results")}</span>
+        </div>
+        <div class="pv-section-card">
+          <p class="pv-sec">${e("infoText")}</p>
+          <div class="pv-grid">
+            <div class="pv-kv"><small>${e("holderName")}</small><b>Bartosz Krawczyz</b></div>
+            <div class="pv-kv"><small>${e("driverName")}</small><b>Bartosz Krawczyz</b></div>
+            <div class="pv-kv"><small>Sell Code</small><b>BKG-PP</b></div>
+            <div class="pv-kv"><small>${e("pickupBranch")}</small><b>Mil\xE1n B\xE9rgamo (BGY)</b></div>
+            <div class="pv-kv"><small>${e("returnBranch")}</small><b>Mil\xE1n B\xE9rgamo (BGY)</b></div>
+            <div class="pv-kv"><small>${e("plannedPickup")}</small><b>03-06-2026 | 20:00</b></div>
+            <div class="pv-kv"><small>${e("plannedReturn")}</small><b>08-06-2026 | 16:00</b></div>
+            <div class="pv-kv"><small>${e("actualPickup")}</small><b>03-06-2026 | 19:35</b></div>
+            <div class="pv-kv"><small>${e("actualReturn")}</small><b>08-06-2026 | 15:00</b></div>
+          </div>
+        </div>
+        <div class="pv-section-card">
+          <p class="pv-sec">${e("vehicleText")}</p>
+          <div class="pv-grid">
+            <div class="pv-kv"><small>${e("bookedCategory")}</small><b>MBMH</b></div>
+            <div class="pv-kv"><small>${e("deliveredCategory")}</small><b>MBMH</b></div>
+            <div class="pv-kv"><small>${e("plate")}</small><b>1234-XYZ</b></div>
+            <div class="pv-kv"><small>${e("kmOut")}</small><b>12.450 km</b></div>
+            <div class="pv-kv"><small>${e("kmIn")}</small><b>13.450 km</b></div>
+            <div class="pv-kv"><small>${e("fuelOut")}</small><b>8/8 octavos (Completo)</b></div>
+            <div class="pv-kv"><small>${e("fuelIn")}</small><b>8/8 octavos (Completo)</b></div>
+          </div>
+          <div class="pv-alert"><b>${e("associatedVehicles")}</b>${a}</div>
+        </div>
+        <div class="pv-section-card">
+          <p class="pv-sec">${e("chargesText")}</p>
+          <p style="font-weight:700;margin:0 0 6px">${e("includedExtras")}</p>
+          <table class="pv-mini"><thead><tr><th>Concepto</th><th>Unid.</th><th>Dto.(%)</th><th>Precio U.</th><th>Total</th></tr></thead>
+            <tbody>${t.map(([s,r,n])=>`<tr><td><b>${s}</b><br>${r}</td><td>${n}</td><td>0.00</td><td>0.00 \u20AC</td><td>0.00 \u20AC</td></tr>`).join("")}</tbody></table>
+          <p style="font-weight:700;margin:10px 0 6px">${e("counterAdded")}</p>
+          <table class="pv-mini"><tbody><tr><td><b>EXTRA</b><br>Asiento elevador</td><td>1</td><td>0.00</td><td>18.00 \u20AC</td><td>18.00 \u20AC</td></tr></tbody></table>
+          <div class="pv-totals">
+            <div><span>${e("totalAmount")}</span><b>126,38 \u20AC</b></div>
+            <div><span>${e("paidAmount")}</span><b>108,38 \u20AC</b></div>
+            <div class="pending"><span>${e("pendingAmount")}</span><b>18,00 \u20AC</b></div>
+          </div>
+          <p class="pv-foot">* ${e("footnote")}</p>
+        </div>
+      </div>
+      ${K(e)}
+    </div>`},"booking-charges":({T:e})=>{let a=(t,s)=>`<div class="pv-tbl"><table>
+      <thead><tr><th>${e(`${t}Date`)}</th><th>${e(`${t}Payment`)}</th><th>${e(`${t}Type`)}</th><th>${e(`${t}Total`)}</th><th></th></tr></thead>
+      <tbody>${s.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td><span class="pv-pdf">${g.pdf}</span></td></tr>`).join("")}</tbody>
+    </table></div>`;return`<div class="stage">
+      <div class="pv-card pv-doc"><div class="pv-doc-body" style="padding:30px 36px">
+        <p class="pv-sub">${e("chargesTitle")}</p>
+        ${a("charges",[["17-06-2025 02:00:00","2037922843","Hold","600,00 \u20AC"],["18-06-2025 02:00:00","2034201804","Sale","123,71 \u20AC"]])}
+        <p class="pv-sub" style="margin-top:24px">${e("refundsTitle")}</p>
+        ${a("refunds",[["17-06-2025 02:00:00","2037922843","Unblock","-600,00 \u20AC"],["18-06-2025 02:00:00","2034201804","Sale","-12,00 \u20AC"]])}
+      </div></div>
+      ${K(e)}
+    </div>`},"booking-invoices":({T:e})=>`<div class="stage">
+      <div class="pv-card pv-doc">
+        <div class="pv-doc-head"><strong>${e("billingText")}: <span class="ref">784034158-1</span></strong></div>
+        <div class="pv-doc-body"><div class="pv-tbl"><table>
+          <thead><tr><th>${e("date")}</th><th>${e("invoice")}</th><th>${e("amount")}</th><th></th></tr></thead>
+          <tbody>${[["17-06-2025 02:00:00","6978","123,71 \u20AC"],["18-06-2025 02:00:00","5698","12,00 \u20AC"]].map(a=>`<tr>
+            <td>${a[0]}</td><td>${a[1]}</td><td>${a[2]}</td>
+            <td><div class="btns"><span class="pv-chip grey">${e("viewButton")}</span><span class="pv-chip red">${e("downloadButton")}</span></div></td></tr>`).join("")}</tbody>
+        </table></div></div>
+      </div>
+      ${K(e)}
+    </div>`,"booking-damages":({T:e,ctx:a})=>{let t=a.pv.damages||"with",s=t==="with"?`<div class="pv-tbl"><table>
+          <thead><tr><th>${e("requestDate")}</th><th>${e("appraisalDate")}</th><th>${e("document")}</th><th>${e("plate")}</th><th>${e("amount")}</th><th></th></tr></thead>
+          <tbody><tr><td>17-06-2025<br>02:00:00</td><td>17-06-2025<br>02:00:00</td><td>Tasaci\xF3n</td><td>5478 LMN</td><td>123,71 \u20AC</td>
+            <td><div class="btns"><span class="pv-chip grey">${e("viewButton")}</span><span class="pv-chip red">${e("downloadButton")}</span></div></td></tr></tbody>
+        </table></div>`:`<div class="pv-empty"><div class="ok">${g.check}</div><h4>${e("noDamageTitle")}</h4><p>${e("noDamageText")}</p></div>`;return`<div class="stage">
+      ${Se("damages",t,[["with","Con da\xF1os"],["without","Sin da\xF1os"]])}
+      <div class="pv-card pv-doc">
+        <div class="pv-doc-head"><strong>${e("damagesText")}: <span class="ref">784034158-1</span></strong>
+          <span class="pv-badge ${t==="with"?"pink":"okay"}">${e(t==="with"?"registered":"none")}</span></div>
+        <div class="pv-doc-body">${s}</div>
+      </div>
+      ${K(e)}
+    </div>`},"booking-annexes":({T:e})=>`<div class="stage">
+      <div class="pv-card pv-doc">
+        <div class="pv-doc-head"><strong>${e("title")}: <span class="ref">784034158-1</span></strong></div>
+        <div class="pv-doc-body"><div class="pv-tbl"><table>
+          <thead><tr><th>${e("date")}</th><th>${e("document")}</th><th></th></tr></thead>
+          <tbody>${[["17-06-2025 02:00:00","CON-BGY-998234","(Contrato Principal)"],["18-06-2025 02:00:00","ANX-BGY-998234-01","(Anexo de Condiciones y Da\xF1os Previos)"]].map(a=>`<tr>
+            <td>${a[0]}</td><td><b>${a[1]}</b><br>${a[2]}</td>
+            <td><div class="btns"><span class="pv-chip ghost">${e("viaVerde")}</span><span class="pv-chip grey">${e("viewButton")}</span><span class="pv-chip red">${e("downloadButton")}</span></div></td></tr>`).join("")}</tbody>
+        </table></div></div>
+      </div>
+      ${K(e)}
+    </div>`};var qe={login:[{href:"/login/personalizar/visual",label:"Visual Login",pages:["login-visual"]},{href:"/login/personalizar/recuperacion",label:"Modal recuperaci\xF3n contrase\xF1a",pages:["login-recovery"]}],reservas:[{href:"/reservas/personalizar/buscador",label:"Modal buscador de reserva",pages:["booking-search"]},{href:"/reservas/personalizar/resultados",label:"P\xE1gina lista de resultados",pages:["booking-results"]},{href:"/reservas/personalizar/ver-reserva/detalle",label:"P\xE1gina \u201Cver reserva\u201D",pages:ne.map(e=>e.page)}]},Y=e=>structuredClone(e),je={es:"ES",en:"EN"};async function ae(e,a){let t=document.createElement("div");e.replaceChildren(t);let s=_[a];if(t.innerHTML=`<div class="page-head"><h1>${d(s.title)}</h1></div>
+    <div class="page-body"><div class="skeleton" style="height:420px"></div></div>`,!u.config)try{u.config=await $.config()}catch(i){t.querySelector(".page-body").innerHTML=`<div class="card">${d(i.message)}</div>`;return}if(!t.isConnected)return;let r={pageId:a,page:s,saved:Y(u.config.pages[a]),values:Y(u.config.pages[a]),langs:{},previewLang:"es",pv:{},all:u.config.pages},n=[...s.cards,...s.after?s.after.cards:[]];n.forEach(i=>{r.langs[i.id]="es"});let v=()=>JSON.stringify(r.values)!==JSON.stringify(r.saved),m=()=>!v()||confirm("Tienes cambios sin guardar. \xBFQuieres salir y descartarlos?");m.dirty=v,u.leaveGuard=m,p();function p(){let i=qe[s.section].map(f=>{let R=f.pages.includes(a);return`<a class="pill-tab ${R?"active":""}" href="${f.href}" data-link${R?' aria-current="page"':""}>${d(f.label)}</a>`}).join(""),l=s.sub?`<nav class="line-tabs" aria-label="Secciones de ver reserva">${ne.map(f=>`<a class="line-tab ${f.page===a?"active":""}" href="/reservas/personalizar/ver-reserva/${f.sub}" data-link${f.page===a?' aria-current="page"':""}>${d(f.label)}</a>`).join("")}</nav>`:"",c=s.cards.map(b).join(""),h=`<section class="card preview-card">
+        <div class="preview-head"><h2>Vista previa en vivo</h2>${g.eye}</div>
+        <div data-preview></div>
+      </section>`,S=s.layout==="side"?`<div class="side-layout"><div class="stack">${c}</div>${h}</div>`:`<div class="stack">${c}${h}</div>`,w=s.after?`<section class="card" style="margin-top:40px">
+        <h2 class="card-title">${d(s.after.title)}</h2>
+        <div class="stack">${s.after.cards.map(b).join("")}</div>
+      </section>`:"";t.innerHTML=`
+      <div class="page-head"><h1>${d(s.title)}</h1></div>
+      <div class="page-body">
+        <nav class="pill-tabs" aria-label="Secciones">${i}</nav>
+        ${l}
+        ${S}
+        ${w}
+        <div class="page-actions ${s.after?"center":""}">
+          <button class="btn btn-outline btn-wide" type="button" data-cancel>Cancelar</button>
+          <button class="btn btn-primary btn-wide" type="button" data-save>Guardar cambios</button>
+        </div>
+      </div>
+      <input type="file" hidden data-file>`,A()}function b(i){let l=r.langs[i.id],c=!1,h=[],S=B=>B.i18n||B.type==="group"&&B.fields.some(oe=>oe.i18n);for(let B of i.fields)B.type!=="toggle"&&(!c&&S(B)&&(h.push(y(i.id,l)),c=!0),h.push(k(B,l,i)));let w=i.toggleKey,f=w?!!r.values[w]:!0,R=w?`<button class="active-toggle" type="button" aria-pressed="${f}" data-toggle="${w}">
+        <span class="tick">${f?g.check:""}</span>${f?"Activo":"Inactivo"}</button>`:"";return`<section class="card ${i.variant==="sub"?"sub":""} ${f?"":"off"}" data-card="${i.id}">
+        <h${i.variant==="sub"?3:2} class="card-title">${d(i.title)}${R}</h${i.variant==="sub"?3:2}>
+        <div class="fields" style="--cols:${i.cols||3}">${h.join("")}</div>
+      </section>`}function y(i,l){return`<div class="lang-toggle" role="group" aria-label="Idioma de los textos">${["es","en"].map(c=>`<button type="button" class="lang-btn ${c===l?"active":""}" aria-pressed="${c===l}" data-lang="${c}" data-card-id="${i}">${c==="es"?g.flagES:g.flagEN}${je[c]}</button>`).join("")}</div>`}function k(i,l,c){if(i.type==="heading")return`<h3 class="field-heading">${d(i.label)}</h3>`;if(i.type==="divider")return'<hr class="field-divider">';if(i.type==="group")return`<div class="box-group"><span class="field-label">${d(i.label)}</span>
+        <div class="box" style="--gcols:${i.cols}">${i.fields.map(N=>k(N,l,c)).join("")}</div></div>`;let h=`f-${c.id}-${i.key}`,S=i.span?`span-${i.span===(c.cols||3)?"all":i.span}`:"";if(i.type==="image"){let N=r.values[i.key];return`<div class="field ${S}"><span class="field-label" id="${h}-l">${d(i.label)}</span>
+        <button type="button" class="upload" data-upload="${i.key}" data-kind="image" aria-labelledby="${h}-l">
+          ${N?`<img src="${d(N)}" alt=""><span class="upload-over">Cambiar imagen</span>`:`${g.cloud}<span>Subir (.jpg/.png)</span>`}
+        </button>
+        ${N?`<div class="upload-actions"><button class="link-btn" type="button" data-reset="${i.key}">Quitar imagen</button></div>`:""}
+      </div>`}if(i.type==="svg"){let N=r.values[i.key];return`<div class="field span-all"><div class="svg-row ${i.light?"light":""}">
+        <span class="field-label">${d(i.label)}</span>
+        ${N?`<img class="svg-preview" src="${d(N)}" alt="Icono actual">`:""}
+        <button type="button" class="svg-chip" data-upload="${i.key}" data-kind="svg">Subir .svg</button>
+        <button type="button" class="link-btn" data-reset="${i.key}">restablecer</button>
+      </div></div>`}let w=r.values[i.key]?.[l]??"",f=i.label?`<label for="${h}">${d(i.label)}</label>`:"",R=i.label?"":` aria-label="${d(c.title)} \u2013 texto"`,B=i.type==="textarea"?`<textarea class="textarea control" id="${h}" rows="${i.rows||3}" data-key="${i.key}" lang="${l}"${R}>${d(w)}</textarea>`:`<input class="input control" id="${h}" data-key="${i.key}" lang="${l}" value="${d(w)}"${R}>`,oe=i.dot?`<div class="with-dot">${B}<span class="dot dot-${i.dot}" aria-hidden="true"></span></div>`:B;return`<div class="field ${S} ${i.half?"half":""}">${f}${oe}</div>`}function A(){let i=t.querySelector("[data-preview]");i&&(i.innerHTML=Te(a,r))}function H(i){let l=n.find(h=>h.id===i),c=t.querySelector(`[data-card="${i}"]`);!l||!c||(c.outerHTML=b(l))}t.addEventListener("input",i=>{let l=i.target.dataset?.key;if(!l)return;let c=i.target.closest("[data-card]").dataset.card,h=r.langs[c];r.values[l]={...r.values[l],[h]:i.target.value},r.previewLang=h,A()});let V=null;t.addEventListener("click",async i=>{let l=i.target.closest("button");if(!(!l||!t.contains(l))){if(l.dataset.lang)r.langs[l.dataset.cardId]=l.dataset.lang,r.previewLang=l.dataset.lang,H(l.dataset.cardId),t.querySelector(`[data-card="${l.dataset.cardId}"] [data-lang="${l.dataset.lang}"]`)?.focus(),A();else if(l.dataset.toggle){r.values[l.dataset.toggle]=!r.values[l.dataset.toggle];let c=l.closest("[data-card]").dataset.card;H(c),t.querySelector(`[data-card="${c}"] [data-toggle]`)?.focus(),A()}else if(l.dataset.upload){V={key:l.dataset.upload,kind:l.dataset.kind};let c=t.querySelector("[data-file]");c.accept=l.dataset.kind==="svg"?".svg,image/svg+xml":".jpg,.jpeg,.png,image/png,image/jpeg",c.value="",c.click()}else if(l.dataset.reset){r.values[l.dataset.reset]="";let c=l.closest("[data-card]").dataset.card;H(c),A()}else if(l.dataset.pv){let[c,h]=l.dataset.pv.split(":");r.pv[c]=h==="toggle"?!r.pv[c]:h,A()}else if(l.hasAttribute("data-cancel")){if(!v()){L("No hay cambios que descartar.");return}if(!confirm("\xBFDescartar los cambios sin guardar?"))return;r.values=Y(r.saved),p()}else if(l.hasAttribute("data-save")){l.disabled=!0,l.textContent="Guardando\u2026";try{let{values:c}=await $.saveConfig(a,r.values);r.saved=Y(c),r.values=Y(c),u.config.pages[a]=Y(c),L("\xA1Cambios guardados y publicados con \xE9xito!")}catch(c){L(c.message,"error")}l.disabled=!1,l.textContent="Guardar cambios"}}}),t.addEventListener("change",async i=>{if(!i.target.matches("[data-file]")||!V)return;let l=i.target.files[0];if(!l)return;let{key:c,kind:h}=V;if(V=null,l.size>5*1024*1024){L("El archivo pesa m\xE1s de 5 MB. Red\xFAcelo y s\xFAbelo de nuevo.","error");return}let S=t.querySelector(`[data-upload="${c}"]`);S&&S.setAttribute("aria-busy","true");try{let{url:w}=await $.upload(await $e(l),h);r.values[c]=w;let f=S?.closest("[data-card]")?.dataset.card;f&&H(f),A()}catch(w){L(w.message,"error"),S?.removeAttribute("aria-busy")}})}var T=document.getElementById("app"),u={user:null,config:null,leaveGuard:null},Ae=!!window.BO_STANDALONE,Be=()=>(Ae?location.hash.slice(1):location.pathname)||"/",se=(e,a)=>{if(Ae){let t=`#${e}`;a?history.replaceState({},"",t):history.pushState({},"",t)}else history[a?"replaceState":"pushState"]({},"",e)},pe=e=>!!u.user&&J[e].includes(u.user.role),He=[[/^\/$/,()=>Fe()],[/^\/login\/usuarios$/,()=>W("users",ke)],[/^\/login\/usuarios\/nuevo$/,()=>W("users",e=>ce(e,null))],[/^\/login\/usuarios\/(\d+)$/,e=>W("users",a=>ce(a,e[1]))],[/^\/login\/personalizar$/,()=>te("/login/personalizar/visual")],[/^\/login\/personalizar\/(visual|recuperacion)$/,e=>W("customize",a=>ae(a,e[1]==="visual"?"login-visual":"login-recovery"))],[/^\/reservas\/personalizar$/,()=>te("/reservas/personalizar/buscador")],[/^\/reservas\/personalizar\/(buscador|resultados)$/,e=>W("customize",a=>ae(a,e[1]==="buscador"?"booking-search":"booking-results"))],[/^\/reservas\/personalizar\/ver-reserva$/,()=>te("/reservas/personalizar/ver-reserva/detalle")],[/^\/reservas\/personalizar\/ver-reserva\/(detalle|contrato|cargos|facturas|danos|anexos)$/,e=>W("customize",a=>ae(a,{detalle:"booking-detail",contrato:"booking-contract",cargos:"booking-charges",facturas:"booking-invoices",danos:"booking-damages",anexos:"booking-annexes"}[e[1]]))]];function ue(e,{replace:a=!1}={}){e!==Be()&&(u.leaveGuard&&!u.leaveGuard()||(se(e,a),j()))}function te(e){se(e,!0),j()}window.addEventListener("popstate",()=>{if(u.leaveGuard&&!u.leaveGuard()){se(u.currentPath,!1);return}j()});window.addEventListener("beforeunload",e=>{u.leaveGuard&&u.leaveGuard.dirty?.()&&e.preventDefault()});document.addEventListener("click",e=>{let a=e.target.closest("a[data-link]");!a||e.metaKey||e.ctrlKey||e.shiftKey||e.button!==0||(e.preventDefault(),document.body.classList.remove("nav-open"),ue(a.getAttribute("href")))});function Ve(){if(document.querySelector(".topbar"))return;T.innerHTML=`
+    <header class="topbar">
+      <div style="display:flex;align-items:center">
+        <button class="menu-btn" type="button" aria-label="Abrir men\xFA" data-menu>${g.menu}</button>
+        <a class="brand" href="/" data-link>${g.logo}<span>BackOffice Microsite</span></a>
+      </div>
+      <div class="user-menu">
+        <button class="user-btn" type="button" aria-haspopup="true" aria-expanded="false" data-user-btn></button>
+        <div class="user-dropdown" role="menu" hidden data-user-dd>
+          <div class="who"><small>Sesi\xF3n activa</small><strong data-user-email></strong></div>
+          <button class="logout" type="button" role="menuitem" data-logout>${g.logout}Cerrar sesi\xF3n</button>
+        </div>
+      </div>
+    </header>
+    <nav class="sidebar" aria-label="Navegaci\xF3n principal" data-sidebar></nav>
+    <main class="main" id="main" tabindex="-1"></main>`;let e=T.querySelector("[data-user-btn]"),a=T.querySelector("[data-user-dd]"),t=s=>{a.hidden=!s,e.setAttribute("aria-expanded",String(s))};e.addEventListener("click",s=>{s.stopPropagation(),t(a.hidden)}),document.addEventListener("click",s=>{s.target.closest(".user-menu")||t(!1)}),document.addEventListener("keydown",s=>{s.key==="Escape"&&!a.hidden&&(t(!1),e.focus())}),T.querySelector("[data-logout]").addEventListener("click",async()=>{u.leaveGuard&&!u.leaveGuard()||(await $.logout().catch(()=>{}),u.user=null,u.config=null,u.leaveGuard=null,se("/",!0),j())}),T.querySelector("[data-menu]").addEventListener("click",()=>document.body.classList.toggle("nav-open"))}function Ge(e){let a=e.startsWith("/login"),t=e.startsWith("/reservas"),s=(n,v,m)=>`<a href="${n}" data-link class="${m?"active":""}"${m?' aria-current="page"':""}>${v}</a>`,r=pe("users")?"/login/usuarios":"/login/personalizar";return`
+    <a class="nav-item ${a?"active":""}" href="${r}" data-link>${g.user}<span>Login</span></a>
+    ${a?`<div class="nav-sub">
+      ${pe("users")?s("/login/usuarios","Usuarios",e.startsWith("/login/usuarios")):""}
+      ${s("/login/personalizar","Personalizar",e.startsWith("/login/personalizar"))}
+    </div>`:""}
+    <a class="nav-item ${t?"active":""}" href="/reservas/personalizar" data-link>${g.car}<span>Reservas</span></a>
+    ${t?`<div class="nav-sub">${s("/reservas/personalizar","Personalizar",!0)}</div>`:""}`}function Fe(){Me().innerHTML=`<div class="watermark">${g.watermark}</div>`}function W(e,a){let t=Me();if(!pe(e)){t.innerHTML=`<div class="page-head"><h1>Sin acceso</h1></div>
+      <div class="page-body"><div class="card">Tu perfil (${d(u.user.role)}) no tiene acceso a esta secci\xF3n. Pide a un administrador que te d\xE9 permisos.</div></div>`;return}a(t)}function Me(){return document.getElementById("main")}async function j(){if(u.leaveGuard=null,!u.user)try{u.user=(await $.me()).user}catch{u.user=null}if(!u.user){xe(T,async a=>{u.user=a,T.innerHTML="",j()});return}Ve();let e=Be().replace(/\/+$/,"")||"/";u.currentPath=e,T.querySelector("[data-user-btn]").textContent=u.user.email,T.querySelector("[data-user-email]").textContent=u.user.email,T.querySelector("[data-sidebar]").innerHTML=Ge(e);for(let[a,t]of He){let s=e.match(a);if(s){t(s),window.scrollTo(0,0);return}}te("/")}j();})();
+</script>
+</body>
+</html>

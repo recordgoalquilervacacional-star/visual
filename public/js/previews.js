@@ -3,6 +3,8 @@
 import { icons } from './icons.js';
 import { esc } from './ui.js';
 
+const LOGIN_BG = window.BO_LOGIN_BG || '/img/login-bg.svg';
+
 export function renderPreview(pageId, ctx) {
   const T = (key, page = pageId) => {
     const src = page === pageId ? ctx.values : ctx.all[page];
@@ -30,7 +32,7 @@ const PREVIEWS = {
   // ---------------------------------------------------------------- Login
   'login-visual': ({ T, V, ctx }) => {
     const mode = ctx.pv.mode || 'desktop';
-    const bg = (mode === 'mobile' ? V('mobileImage') || V('desktopImage') : V('desktopImage')) || '/img/login-bg.svg';
+    const bg = (mode === 'mobile' ? V('mobileImage') || V('desktopImage') : V('desktopImage')) || LOGIN_BG;
     const head = sw('mode', mode, [['desktop', 'Desktop'], ['mobile', 'Mobile'], ['mosy', 'Origen Mosy'], ['recordnet', 'Origen Recordnet']]);
 
     if (mode === 'mosy' || mode === 'recordnet') {
@@ -67,7 +69,7 @@ const PREVIEWS = {
   },
 
   'login-recovery': ({ T, ctx }) => {
-    const bg = ctx.all['login-visual']?.desktopImage || '/img/login-bg.svg';
+    const bg = ctx.all['login-visual']?.desktopImage || LOGIN_BG;
     return `<div class="stage photo dim" style="background-image:url('${esc(bg)}')">
       <div class="pv-card pv-modal">
         <span class="x">${icons.close}</span>
