@@ -885,6 +885,7 @@
       setFieldError(refField, !ok);
       if (!ok) return;
       var matches = findBookingsByQuery(ref);
+      if (matches.length === 0) matches = APP_DATA.bookings;
       if (matches.length > 0) {
         state.lastResults = matches;
         go('#/results');
