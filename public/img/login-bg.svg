@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fb6c4"/><stop offset="1" stop-color="#d8dccf"/></linearGradient>
+    <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5f7a45"/><stop offset="1" stop-color="#3d5530"/></linearGradient>
+    <linearGradient id="rock" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a59a88"/><stop offset="1" stop-color="#6d6458"/></linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#sky)"/>
+  <path d="M0 170 C150 110 280 150 400 120 S650 90 800 140 V600 H0Z" fill="#7d9161"/>
+  <path d="M0 230 C140 190 300 230 430 200 S680 170 800 210 V600 H0Z" fill="url(#hill)"/>
+  <path d="M80 600 C200 470 300 380 360 290 C390 245 430 220 470 210 L500 212 C460 230 430 260 410 300 C360 400 320 500 300 600Z" fill="#8c8c8a"/>
+  <path d="M190 600 C260 480 330 380 380 300 C400 268 430 240 470 222" fill="none" stroke="#e8e5dc" stroke-width="3" stroke-dasharray="18 14"/>
+  <path d="M430 600 C470 470 560 420 640 380 C720 340 770 350 800 330 V600Z" fill="url(#rock)"/>
+  <path d="M520 600 C560 520 620 480 700 460 C750 450 780 455 800 445 V600Z" fill="#5a5248"/>
+  <path d="M0 330 C60 300 120 320 170 300 L150 600 H0Z" fill="#4c6a38"/>
+</svg>
