@@ -1,0 +1,3036 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BackOffice Microsite</title>
+  <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiNkMjJlMzIiLz48dGV4dCB4PSI4IiB5PSI0NCIgZm9udC1mYW1pbHk9IkFyaWFsIEJsYWNrLCBBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjkwMCIgZm9udC1zaXplPSIzNCIgZmlsbD0iI2ZmZiI+UmU8L3RleHQ+PGNpcmNsZSBjeD0iNDUiIGN5PSI1MSIgcj0iMy4yIiBmaWxsPSIjZmZmIi8+PC9zdmc+Cg==" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+:root {
+  --red: #d22e32;
+  --red-dark: #b8252a;
+  --red-soft: #fdeced;
+  --dark: #2f2b2c;
+  --dark-2: #474344;
+  --bg: #f3f3f3;
+  --card: #ffffff;
+  --text: #2b2b2b;
+  --muted: #8b8b8b;
+  --border: #c4c4c4;
+  --line: #9d9d9d;
+  --blue: #3a8dc5;
+  --green: #6cc04a;
+  --yellow: #f5c842;
+  --grey-btn: #6f6f6f;
+  --radius: 16px;
+  --header-h: 64px;
+  --sidebar-w: 220px;
+  --shadow: 0 2px 10px rgba(0, 0, 0, .10);
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  font-family: 'Roboto', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: var(--text);
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { background: var(--bg); font-size: 14px; line-height: 1.4; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: inherit; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+/* ---------------------------------------------------------------- Header */
+.topbar {
+  position: fixed; inset: 0 0 auto 0; height: var(--header-h); z-index: 30;
+  background: var(--red); color: #fff;
+  display: flex; align-items: center; justify-content: space-between; padding: 0 40px 0 36px;
+}
+.brand { display: flex; align-items: center; gap: 14px; text-decoration: none; color: #fff; }
+.brand svg { width: 40px; height: 30px; }
+.brand span { font-size: 22px; font-weight: 400; letter-spacing: .1px; }
+.menu-btn { display: none; background: none; border: 0; color: #fff; padding: 8px; margin-right: 4px; }
+.menu-btn svg { width: 22px; height: 22px; }
+.user-menu { position: relative; }
+.user-btn { background: none; border: 0; color: #fff; font-size: 15px; padding: 8px 0; }
+.user-dropdown {
+  position: absolute; right: -16px; top: calc(100% + 10px); width: 230px;
+  background: #fff; color: var(--text); border-radius: 14px; box-shadow: 0 6px 24px rgba(0, 0, 0, .16);
+  overflow: hidden; animation: pop .16s var(--ease);
+}
+.user-dropdown .who { padding: 14px 20px 12px; border-bottom: 1px solid var(--line); }
+.user-dropdown .who small { display: block; color: var(--muted); font-size: 12px; }
+.user-dropdown .who strong { display: block; font-size: 14px; word-break: break-all; }
+.user-dropdown .logout {
+  display: flex; align-items: center; gap: 10px; width: 100%; padding: 12px 20px;
+  border: 0; background: none; color: var(--red); font-weight: 700; text-align: left;
+}
+.user-dropdown .logout:hover { background: var(--red-soft); }
+.user-dropdown .logout svg { width: 18px; height: 18px; }
+
+/* ---------------------------------------------------------------- Sidebar */
+.sidebar {
+  position: fixed; top: var(--header-h); bottom: 0; left: 0; width: var(--sidebar-w); z-index: 20;
+  background: var(--dark); color: #fff; padding-top: 16px; overflow-y: auto;
+}
+.nav-item {
+  position: relative; display: flex; align-items: center; gap: 12px;
+  padding: 0 28px; height: 42px; color: #fff; text-decoration: none; font-size: 17px;
+}
+.nav-item svg { width: 22px; height: 22px; flex: none; }
+.nav-item + .nav-item, .nav-sub + .nav-item { margin-top: 8px; }
+.nav-item:hover { background: rgba(255, 255, 255, .06); }
+.nav-item.active { background: var(--red); }
+.nav-item.active::after {
+  content: ''; position: absolute; right: 0; top: 50%; transform: translateY(-50%);
+  border: 8px solid transparent; border-right-color: var(--bg);
+}
+.nav-sub { background: var(--dark-2); padding: 10px 0; }
+.nav-sub a {
+  display: block; padding: 7px 28px; color: #fff; text-decoration: none; font-size: 15px;
+}
+.nav-sub a:hover { background: rgba(255, 255, 255, .06); }
+.nav-sub a.active { font-weight: 700; }
+
+/* ---------------------------------------------------------------- Main */
+.main { margin-left: var(--sidebar-w); padding-top: var(--header-h); min-height: 100vh; }
+.page-head {
+  display: flex; align-items: center; gap: 24px; flex-wrap: wrap;
+  padding: 26px 48px 24px; border-bottom: 1px solid var(--line);
+}
+.page-head h1 { margin: 0; font-size: 22px; font-weight: 700; }
+.page-body { padding: 24px 48px 64px; }
+
+.watermark { display: grid; place-items: center; min-height: calc(100vh - var(--header-h)); }
+.watermark svg { width: min(400px, 60%); height: auto; }
+
+/* ---------------------------------------------------------------- Buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  border-radius: 999px; border: 1.5px solid transparent; font-weight: 700; text-decoration: none;
+  padding: 0 28px; height: 40px; font-size: 15px; white-space: nowrap;
+  transition: background-color .15s var(--ease), border-color .15s var(--ease), color .15s var(--ease);
+}
+.btn-primary { background: var(--red); color: #fff; }
+.btn-primary:hover { background: var(--red-dark); }
+.btn-primary:disabled { opacity: .6; cursor: default; }
+.btn-outline-red { background: transparent; color: var(--red); border-color: var(--red); height: 36px; padding: 0 16px; font-size: 14px; }
+.btn-outline-red:hover { background: var(--red-soft); }
+.btn-outline { background: #fff; color: var(--text); border-color: var(--text); }
+.btn-outline:hover { background: #f6f6f6; }
+.btn-wide { min-width: 210px; }
+
+.chip {
+  display: inline-flex; align-items: center; justify-content: center; height: 24px; padding: 0 18px;
+  border-radius: 999px; border: 0; font-size: 13px; font-weight: 700; color: #fff; text-decoration: none;
+}
+.chip-blue { background: var(--blue); }
+.chip-blue:hover { background: #2f7ab0; }
+.chip-red { background: var(--red); }
+.chip-red:hover { background: var(--red-dark); }
+.chip-grey { background: var(--grey-btn); }
+.chip-ghost { background: #fff; color: var(--red); border: 1px solid var(--red); }
+
+/* Pestañas tipo píldora (sección) */
+.pill-tabs { display: flex; gap: 18px; flex-wrap: wrap; margin-bottom: 36px; }
+.pill-tab {
+  display: inline-flex; align-items: center; height: 42px; padding: 0 22px; border-radius: 999px;
+  border: 1.5px solid var(--border); color: #a5a5a5; text-decoration: none; font-size: 15px; background: transparent;
+}
+.pill-tab:hover { color: var(--text); border-color: var(--line); }
+.pill-tab.active { border-color: var(--red); color: var(--red); font-weight: 700; }
+
+/* Pestañas subrayadas (ver reserva) */
+.line-tabs {
+  display: flex; justify-content: space-between; gap: 8px; overflow-x: auto;
+  background: #fff; border-radius: 12px; padding: 0 32px; margin-bottom: 28px;
+}
+.line-tab {
+  position: relative; padding: 16px 8px; white-space: nowrap; text-decoration: none; color: var(--text); font-size: 15px;
+}
+.line-tab.active { color: var(--red); font-weight: 700; }
+.line-tab.active::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 4px; height: 3px; border-radius: 3px; background: var(--red);
+}
+
+/* ---------------------------------------------------------------- Cards */
+.card { background: var(--card); border-radius: var(--radius); padding: 28px 30px 32px; }
+.card + .card, .stack > * + * { margin-top: 32px; }
+.card-title { margin: 0 0 20px; font-size: 20px; font-weight: 700; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.card-title.red { color: var(--red); font-weight: 500; }
+.card.sub { background: #f4f4f4; padding: 22px 24px 24px; }
+.card.sub .card-title { font-size: 16px; color: var(--red); font-weight: 700; margin-bottom: 14px; }
+.card.sub.off .fields { opacity: .55; }
+
+.side-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: stretch; }
+
+/* Filtros colapsables */
+.collapse-head {
+  display: flex; align-items: center; justify-content: space-between; width: 100%;
+  background: none; border: 0; padding: 0; color: var(--red); font-size: 20px; font-weight: 500;
+}
+.collapse-head svg { width: 24px; height: 24px; transition: transform .2s var(--ease); }
+.collapse-head[aria-expanded="true"] svg { transform: rotate(180deg); }
+.collapse-body { border-top: 1px solid var(--line); margin-top: 18px; padding-top: 22px; }
+.card.compact { padding: 18px 28px; }
+
+/* ---------------------------------------------------------------- Forms */
+.fields { display: grid; gap: 18px 32px; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); }
+.field { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.field.span-2 { grid-column: span 2; }
+.field.span-3, .field.span-all { grid-column: 1 / -1; }
+.field.half > .control, .field.half > input { max-width: calc((100% - 64px) / 3); }
+.field > label, .field-label { font-weight: 700; font-size: 15px; }
+.field .hint { color: var(--muted); font-size: 13px; }
+.field .err { color: var(--red); font-size: 13px; }
+.input, .select, .textarea {
+  width: 100%; height: 40px; padding: 0 16px; border: 1px solid var(--border); border-radius: 10px; background: #fff;
+  transition: border-color .15s var(--ease);
+}
+.input:hover, .select:hover, .textarea:hover { border-color: var(--line); }
+.input:focus, .select:focus, .textarea:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(58, 141, 197, .15); }
+.input[disabled] { background: #e4e4e4; border-color: #cfcfcf; color: #777; }
+.input.invalid, .select.invalid { border-color: var(--red); }
+.textarea { height: auto; min-height: 84px; padding: 10px 16px; resize: vertical; line-height: 1.45; }
+.select {
+  appearance: none; padding-right: 44px;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23222' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 16px center / 18px;
+}
+.form-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 360px)); gap: 22px 56px; }
+.form-actions { margin-top: 32px; display: flex; gap: 16px; }
+.form-error { color: var(--red); margin-top: 16px; }
+
+.field-heading { grid-column: 1 / -1; color: var(--red); font-size: 17px; margin: 10px 0 -4px; font-weight: 400; }
+.card.sub .field-heading { color: var(--text); font-weight: 700; font-size: 15px; margin: 4px 0 -10px; }
+.field-divider { grid-column: 1 / -1; border: 0; border-top: 1px solid var(--line); margin: 6px 0 0; }
+
+.box-group { grid-column: 1 / -1; }
+.box-group > .field-label { display: block; margin-bottom: 12px; }
+.box {
+  display: grid; grid-template-columns: repeat(var(--gcols, 4), minmax(0, 1fr)); gap: 16px 22px;
+  background: #f4f4f4; border: 1px solid var(--border); border-radius: 14px; padding: 22px 30px 28px; max-width: 1000px;
+}
+.box .field > label { font-weight: 500; color: #777; }
+.with-dot { display: flex; align-items: center; gap: 12px; }
+.dot { width: 14px; height: 14px; border-radius: 50%; flex: none; }
+.dot-open { background: var(--blue); }
+.dot-canceled { background: var(--red); }
+.dot-noshow { background: var(--yellow); }
+.dot-closed { background: var(--green); }
+
+/* Selector de idioma */
+.lang-toggle { display: flex; gap: 8px; grid-column: 1 / -1; margin: 2px 0 4px; }
+.lang-btn {
+  display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px;
+  border-radius: 999px; border: 1.5px solid var(--line); background: #fff; color: #555; font-weight: 700; font-size: 13px;
+}
+.lang-btn svg { width: 16px; height: 16px; border-radius: 50%; }
+.lang-btn.active { background: var(--red-soft); border-color: var(--red); color: var(--red); }
+
+/* Subida de imágenes */
+.upload {
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+  height: 92px; border: 1.5px dashed #b9b9b9; border-radius: 12px; background: #f1f1f1; color: #666; overflow: hidden;
+  width: 100%; padding: 0;
+}
+.upload:hover { border-color: var(--line); background: #ececec; }
+.upload svg { width: 22px; height: 22px; color: #777; }
+.upload img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.upload .upload-over {
+  position: absolute; inset: auto 8px 8px auto; background: rgba(0, 0, 0, .6); color: #fff; border-radius: 999px;
+  font-size: 12px; padding: 3px 10px;
+}
+.upload-actions { display: flex; gap: 12px; font-size: 12px; }
+.link-btn { background: none; border: 0; padding: 0; text-decoration: underline; color: #555; font-size: 12px; }
+.link-btn:hover { color: var(--red); }
+
+.svg-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.svg-row .field-label { font-size: 15px; }
+.svg-row.light .field-label { font-weight: 400; }
+.svg-chip {
+  display: inline-flex; align-items: center; gap: 6px; background: var(--red-soft); color: var(--red); border: 0;
+  border-radius: 999px; height: 24px; padding: 0 12px; font-size: 12px; font-weight: 700;
+}
+.svg-chip:hover { background: #fbdadb; }
+.svg-preview { width: 22px; height: 22px; object-fit: contain; }
+
+.active-toggle { display: inline-flex; align-items: center; gap: 8px; background: none; border: 0; color: var(--text); font-weight: 700; font-size: 15px; }
+.active-toggle .tick {
+  width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; border: 1.5px solid var(--line); background: #fff;
+}
+.active-toggle[aria-pressed="true"] .tick { background: var(--red); border-color: var(--red); }
+.active-toggle .tick svg { width: 12px; height: 12px; color: #fff; }
+
+.page-actions { display: flex; justify-content: flex-end; gap: 32px; margin-top: 48px; }
+.page-actions.center { justify-content: center; }
+
+/* ---------------------------------------------------------------- Tables */
+.table-wrap { overflow-x: auto; }
+.table { width: 100%; border-collapse: collapse; }
+.table th { text-align: left; font-weight: 700; padding: 12px 4px 14px; border-bottom: 1px solid var(--line); font-size: 15px; white-space: nowrap; }
+.table td { padding: 17px 4px; font-size: 15px; white-space: nowrap; }
+.table .actions { display: flex; gap: 12px; }
+.table tr.empty td { text-align: center; color: var(--muted); padding: 40px 0; white-space: normal; }
+
+/* ---------------------------------------------------------------- Preview */
+.preview-card { display: flex; flex-direction: column; }
+.preview-head { display: flex; align-items: center; justify-content: space-between; margin: 0 0 28px; padding: 4px 22px 0; }
+.preview-head h2 { margin: 0; font-size: 20px; font-weight: 700; }
+.preview-head svg { width: 28px; height: 28px; }
+.stage {
+  flex: 1; background: #f2f2f2; border-radius: 18px; padding: 40px 24px; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 24px; min-height: 380px; overflow: hidden; position: relative;
+}
+.stage.photo { background-size: cover; background-position: center; padding: 40px 20px; }
+.stage.photo.dim::before { content: ''; position: absolute; inset: 0; background: rgba(40, 40, 40, .55); }
+.stage > * { position: relative; }
+
+.pv { font-family: 'Roboto', system-ui, sans-serif; color: #2b2b2b; }
+.pv-card { background: #fff; border-radius: 14px; box-shadow: var(--shadow); }
+.pv-btn {
+  display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: 999px; background: var(--red);
+  color: #fff; font-weight: 700; padding: 8px 26px; font-size: 13px;
+}
+.pv-btn.sm { padding: 4px 12px; font-size: 10px; white-space: nowrap; }
+.pv-input { border: 1px solid var(--border); border-radius: 999px; padding: 8px 16px; color: #aaa; font-size: 12px; text-align: left; }
+
+.pv-login { width: min(330px, 100%); padding: 32px 30px 22px; text-align: center; }
+.pv-login h3 { margin: 0 0 20px; font-size: 17px; font-weight: 500; }
+.pv-login .pv-input { margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+.pv-login .pv-input svg { width: 16px; height: 16px; color: #bbb; }
+.pv-check { display: flex; align-items: center; gap: 6px; font-size: 11px; margin: 0 0 12px 44px; }
+.pv-check i { width: 11px; height: 11px; border: 1px solid var(--red); border-radius: 2px; display: grid; place-items: center; }
+.pv-check i svg { width: 9px; height: 9px; color: var(--red); }
+.pv-login .pv-btn { padding: 9px 34px; margin-bottom: 10px; }
+.pv-link { font-size: 10px; text-decoration: underline; color: #555; }
+.pv-welcome { width: min(360px, 100%); padding: 22px 24px; text-align: left; }
+.pv-welcome h4 { margin: 8px 0 6px; font-size: 15px; }
+.pv-welcome p { margin: 0 0 8px; font-size: 12px; line-height: 1.45; }
+.pv-welcome ul { margin: 0 0 12px; padding-left: 18px; font-size: 12px; }
+.pv-welcome .pv-note { display: flex; gap: 8px; align-items: center; background: #f4f4f4; border-radius: 10px; padding: 8px 10px; font-size: 12px; }
+.pv-welcome .pv-ico { width: 30px; height: 30px; object-fit: contain; }
+.pv-tag { font-size: 10px; color: #999; text-transform: uppercase; letter-spacing: .5px; }
+
+.pv-modal { width: min(420px, 100%); padding: 40px 34px 30px; text-align: center; position: relative; }
+.pv-modal .x { position: absolute; top: 18px; right: 22px; color: var(--red); width: 18px; height: 18px; }
+.pv-modal .lock { width: 48px; height: 48px; border-radius: 50%; background: var(--red-soft); display: grid; place-items: center; margin: 0 auto 10px; }
+.pv-modal .lock svg { width: 24px; height: 24px; color: var(--red); }
+.pv-modal h3 { margin: 0 0 6px; font-size: 19px; }
+.pv-modal p { margin: 0 0 16px; font-size: 15px; color: #444; white-space: pre-line; }
+.pv-modal .mail { background: #f1f1f1; border-radius: 12px; padding: 12px; font-size: 15px; color: #555; }
+
+.pv-search { width: min(330px, 100%); padding: 40px 30px; text-align: center; }
+.pv-search h3 { margin: 0 0 14px; color: var(--red); font-size: 20px; font-weight: 500; line-height: 1.25; }
+.pv-search p { margin: 0 0 18px; font-size: 15px; }
+.pv-search .pv-input { border-radius: 12px; margin-bottom: 22px; }
+
+.pv-table { width: 100%; border-collapse: collapse; font-size: 11px; }
+.pv-table th { text-align: left; font-weight: 700; padding: 14px 10px; vertical-align: middle; }
+.pv-table td { padding: 14px 10px; vertical-align: middle; }
+.pv-table tbody tr:nth-child(odd) { background: #f6f6f6; }
+.pv-ref { color: var(--red); font-weight: 700; font-size: 12px; white-space: nowrap; }
+.pv-status { display: inline-flex; align-items: center; gap: 4px; color: #fff; border-radius: 999px; padding: 3px 10px; font-size: 10px; cursor: help; }
+.pv-status svg { width: 10px; height: 10px; }
+.st-open { background: var(--blue); }
+.st-canceled { background: var(--red); }
+.st-noshow { background: var(--yellow); color: #4a3d00; }
+.st-closed { background: var(--green); }
+
+.pv-results { width: min(780px, 100%); overflow-x: auto; }
+
+.pv-doc { width: min(640px, 100%); overflow: hidden; }
+.pv-doc-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 22px 36px 18px; border-bottom: 1px solid var(--line); }
+.pv-doc-head strong { font-size: 16px; }
+.pv-doc-head .ref { color: var(--red); }
+.pv-doc-body { padding: 24px 28px 30px; }
+.pv-tbl { border-radius: 12px; box-shadow: var(--shadow); overflow: hidden; }
+.pv-tbl table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.pv-tbl th { background: #f2f2f2; text-align: left; padding: 14px 16px; font-weight: 700; }
+.pv-tbl td { padding: 14px 16px; border-top: 1px solid #d5d5d5; vertical-align: middle; }
+.pv-tbl tr:first-child td { border-top: 0; }
+.pv-tbl .btns { display: flex; gap: 8px; justify-content: flex-end; }
+.pv-chip { border-radius: 999px; padding: 4px 14px; font-size: 11px; color: #fff; border: 0; white-space: nowrap; }
+.pv-chip.grey { background: var(--grey-btn); }
+.pv-chip.red { background: var(--red); }
+.pv-chip.ghost { background: #fff; border: 1px solid var(--red); color: var(--red); }
+.pv-pdf { width: 22px; height: 22px; border-radius: 50%; background: var(--red); display: grid; place-items: center; color: #fff; }
+.pv-pdf svg { width: 12px; height: 12px; }
+.pv-sub { font-weight: 700; font-size: 14px; margin: 0 0 12px; }
+.pv-badge { border-radius: 999px; padding: 3px 12px; font-size: 11px; font-weight: 700; }
+.pv-badge.green { background: var(--green); color: #fff; }
+.pv-badge.pink { background: var(--red-soft); color: var(--red); }
+.pv-badge.okay { background: #e8f6e2; color: #3d8a1e; }
+
+.pv-booking { width: min(460px, 100%); font-size: 11px; }
+.pv-booking .pv-doc-head { padding: 16px 24px 10px; align-items: flex-start; }
+.pv-booking .pv-doc-head strong { font-size: 13px; display: block; }
+.pv-booking .pv-doc-head span { font-size: 13px; }
+.pv-sec { color: var(--red); font-size: 12px; margin: 0 0 10px; }
+.pv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 18px; margin-bottom: 14px; }
+.pv-kv { background: #f4f4f4; border-radius: 10px; padding: 7px 12px; position: relative; }
+.pv-kv.full { grid-column: 1 / -1; }
+.pv-kv small { display: block; font-size: 9.5px; color: #555; }
+.pv-kv b { font-size: 11px; }
+.pv-kv .edit { position: absolute; right: 10px; top: 10px; width: 10px; height: 10px; }
+.pv-charges { background: var(--red-soft); border-radius: 10px; padding: 12px; }
+.pv-charges .row { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid #555; padding-bottom: 4px; margin-bottom: 8px; }
+.pv-charges .row b:last-child { color: var(--red); font-size: 14px; font-weight: 500; }
+.pv-terms { font-size: 9.5px; text-align: center; margin: 10px 0 0; }
+.pv-terms a { color: var(--red); }
+.pv-xml { border-top: 1px dashed var(--border); margin-top: 12px; padding-top: 10px; }
+.pv-xml-btn { background: #fff; border: 1px solid var(--dark); border-radius: 999px; font-size: 10px; padding: 3px 10px; font-family: monospace; }
+.pv-alert { background: var(--red-soft); border-radius: 8px; padding: 8px 12px; font-size: 10px; }
+.pv-alert b { color: var(--red); display: block; }
+.pv-mini { width: 100%; border-collapse: collapse; font-size: 9.5px; border: 1px solid var(--border); border-radius: 8px; }
+.pv-mini th { color: var(--red); text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border); }
+.pv-mini td { padding: 6px 8px; border-top: 1px solid #e3e3e3; }
+.pv-totals { display: grid; gap: 4px; margin-top: 10px; font-size: 11px; }
+.pv-totals div { display: flex; justify-content: space-between; }
+.pv-totals .pending { color: var(--red); font-weight: 700; }
+.pv-foot { font-size: 9.5px; color: #777; margin-top: 6px; }
+.pv-section-card { background: #fff; border-radius: 12px; box-shadow: var(--shadow); padding: 14px 24px 18px; margin-bottom: 10px; }
+.pv-empty { text-align: center; padding: 26px 30px; }
+.pv-empty .ok { width: 48px; height: 48px; border-radius: 50%; background: #e8f6e2; display: grid; place-items: center; margin: 0 auto 12px; color: #3d8a1e; }
+.pv-empty .ok svg { width: 24px; height: 24px; }
+.pv-empty h4 { margin: 0 0 6px; font-size: 15px; }
+.pv-empty p { margin: 0; font-size: 12px; color: #555; }
+.pv-switch { display: inline-flex; gap: 4px; background: #fff; border-radius: 999px; padding: 3px; box-shadow: var(--shadow); }
+.pv-switch button { border: 0; background: none; border-radius: 999px; padding: 5px 12px; font-size: 12px; color: #555; }
+.pv-switch button.on { background: var(--dark); color: #fff; }
+
+/* ---------------------------------------------------------------- Login (auth) */
+.auth-wrap { min-height: calc(100vh - var(--header-h)); margin-top: var(--header-h); display: grid; place-items: center; padding: 24px 16px; position: relative; }
+.auth-wrap .wm { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; }
+.auth-wrap .wm svg { width: min(400px, 70%); }
+.auth-card { position: relative; width: min(400px, 100%); padding: 36px 34px; }
+.auth-card h1 { margin: 0 0 6px; font-size: 22px; }
+.auth-card p { margin: 0 0 24px; color: #666; }
+.auth-card .field + .field { margin-top: 16px; }
+.auth-card .btn { width: 100%; margin-top: 24px; }
+
+/* ---------------------------------------------------------------- Toast */
+.toasts { position: fixed; top: 84px; right: 40px; z-index: 50; display: grid; gap: 10px; }
+.toast {
+  display: flex; align-items: center; gap: 14px; background: var(--dark); color: #fff; border-radius: 14px;
+  padding: 18px 26px; font-size: 16px; box-shadow: 0 8px 24px rgba(0, 0, 0, .2); animation: slidein .22s var(--ease);
+}
+.toast svg { width: 26px; height: 26px; flex: none; }
+.toast.ok svg { color: var(--green); }
+.toast.error svg { color: #ff8a8d; }
+.toast.out { animation: fadeout .2s ease forwards; }
+
+.loading { padding: 60px 0; display: grid; place-items: center; color: var(--muted); }
+.skeleton { background: linear-gradient(90deg, #ececec 25%, #f6f6f6 50%, #ececec 75%); background-size: 200% 100%; animation: shimmer 1.2s infinite; border-radius: 12px; }
+
+@keyframes pop { from { opacity: 0; transform: translateY(-4px); } }
+@keyframes slidein { from { opacity: 0; transform: translateX(16px); } }
+@keyframes fadeout { to { opacity: 0; transform: translateX(16px); } }
+@keyframes shimmer { to { background-position: -200% 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
+/* ---------------------------------------------------------------- Responsive */
+@media (max-width: 1200px) {
+  .side-layout { grid-template-columns: 1fr; }
+  .form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 32px; }
+}
+@media (max-width: 900px) {
+  :root { --sidebar-w: 0px; }
+  .menu-btn { display: inline-flex; }
+  .topbar { padding: 0 16px; }
+  .brand span { font-size: 18px; }
+  .sidebar { width: 240px; transform: translateX(-100%); transition: transform .2s var(--ease); }
+  body.nav-open .sidebar { transform: none; box-shadow: 4px 0 24px rgba(0, 0, 0, .3); }
+  .page-head, .page-body { padding-left: 16px; padding-right: 16px; }
+  .fields, .box { grid-template-columns: 1fr; }
+  .field.span-2 { grid-column: auto; }
+  .field.half > .control, .field.half > input { max-width: none; }
+  .form-grid { grid-template-columns: 1fr; }
+  .card { padding: 22px 18px; }
+  .box { padding: 18px; }
+  .line-tabs { justify-content: flex-start; padding: 0 12px; }
+  .page-actions { justify-content: stretch; gap: 12px; }
+  .page-actions .btn { flex: 1; min-width: 0; }
+  .toasts { left: 16px; right: 16px; top: 76px; }
+  .user-btn { font-size: 13px; max-width: 160px; overflow: hidden; text-overflow: ellipsis; }
+}
+
+
+/* ---------------------------------------------------------------- Info Module BackOffice */
+.pdf-upload-box {
+  display: flex; align-items: center; justify-content: space-between; gap: 14px;
+  border: 1.5px dashed #b9b9b9; border-radius: 12px; background: #f7f7f7;
+  padding: 14px 18px; flex-wrap: wrap;
+}
+.pdf-upload-box.has-file {
+  border-style: solid; border-color: var(--green); background: #f3fbf0;
+}
+.pdf-file-meta { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.pdf-badge-ico {
+  width: 38px; height: 38px; border-radius: 10px; background: var(--red-soft); color: var(--red);
+  display: grid; place-items: center; flex: none; font-weight: 700; font-size: 11px;
+}
+.pdf-file-info strong { display: block; font-size: 14px; word-break: break-all; }
+.pdf-file-info span { display: block; font-size: 12px; color: var(--muted); }
+.pdf-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+.country-pills-bo { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 22px; }
+.country-pill-bo {
+  display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 16px;
+  border-radius: 999px; border: 1.5px solid var(--border); background: #fff; font-weight: 700; font-size: 13.5px;
+}
+.country-pill-bo:hover { border-color: var(--red); color: var(--red); }
+.country-pill-bo.active { background: var(--red); border-color: var(--red); color: #fff; }
+.country-pill-bo svg { width: 16px; height: 16px; border-radius: 50%; }
+.country-pill-bo .cnt {
+  font-size: 11px; padding: 1px 7px; border-radius: 999px; background: #efefef; color: #555;
+}
+.country-pill-bo.active .cnt { background: rgba(255,255,255,.25); color: #fff; }
+
+.badge-urgent {
+  display: inline-flex; align-items: center; padding: 2px 10px; border-radius: 999px;
+  background: var(--red-soft); color: var(--red); font-size: 12px; font-weight: 700;
+}
+.badge-normal {
+  display: inline-flex; align-items: center; padding: 2px 10px; border-radius: 999px;
+  background: #ececec; color: #555; font-size: 12px; font-weight: 700;
+}
+.badge-iata {
+  display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 6px;
+  background: var(--red-soft); color: var(--red); font-size: 12px; font-weight: 700;
+}
+
+.bo-modal-backdrop {
+  position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 60;
+  display: grid; place-items: center; padding: 20px; overflow-y: auto;
+}
+.bo-modal {
+  background: #fff; border-radius: 16px; width: min(760px, 100%); max-height: 90vh;
+  display: flex; flex-direction: column; box-shadow: 0 18px 48px rgba(0,0,0,.22);
+}
+.bo-modal-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 20px 28px; border-bottom: 1px solid var(--line);
+}
+.bo-modal-head h2 { margin: 0; font-size: 19px; }
+.bo-modal-close { background: none; border: 0; color: var(--red); padding: 4px; display: grid; place-items: center; }
+.bo-modal-close svg { width: 20px; height: 20px; }
+.bo-modal-body { padding: 22px 28px; overflow-y: auto; }
+.bo-modal-foot {
+  display: flex; justify-content: flex-end; gap: 12px;
+  padding: 16px 28px; border-top: 1px solid var(--line);
+}
+
+/* ---------------------------------------------------------------- Info Module v3 */
+.card-head-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }
+.card-head-row .card-title { margin: 0; }
+.card-hint { margin: -6px 0 20px; color: var(--muted); font-size: 14px; max-width: 72ch; }
+.muted { color: var(--muted); }
+.small { font-size: 12px; }
+.opt { color: var(--muted); font-weight: 400; font-size: 13px; }
+.wrap-cell { white-space: normal !important; min-width: 220px; max-width: 360px; }
+.stack-xs { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.table tr.row-off td:not(:first-child):not(:last-child) { opacity: .5; }
+.badge-urgent.sm { margin-top: 6px; font-size: 11px; padding: 1px 8px; }
+.link-btn.strong { color: var(--red); font-weight: 700; font-size: inherit; }
+
+/* Interruptor activar / desactivar */
+.switch {
+  position: relative; width: 40px; height: 22px; border-radius: 999px; border: 0; padding: 0; flex: none;
+  background: #cfcfcf; transition: background .15s var(--ease);
+}
+.switch span {
+  position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff;
+  box-shadow: 0 1px 2px rgba(0,0,0,.25); transition: transform .15s var(--ease);
+}
+.switch[aria-checked="true"] { background: var(--green); }
+.switch[aria-checked="true"] span { transform: translateX(18px); }
+.switch:focus-visible, .icon-mini:focus-visible, .swatch input:focus-visible + span, .seg input:focus-visible + span, .check-field input:focus-visible {
+  outline: 2px solid var(--blue); outline-offset: 2px;
+}
+
+/* Etiquetas de categoría (mismo aspecto que en la microsite) */
+.cat-badge {
+  display: inline-flex; align-items: center; gap: 5px; height: 22px; padding: 0 10px; border-radius: 999px;
+  font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .02em; white-space: nowrap;
+}
+.cat-badge svg { width: 12px; height: 12px; }
+.cat-red { background: #fdeced; color: #c4262b; }
+.cat-blue { background: #e7f0fb; color: #2b65a8; }
+.cat-purple { background: #f1eafd; color: #6f37c4; }
+.cat-yellow { background: #fdf4d8; color: #8a6100; }
+.cat-green { background: #e8f5e2; color: #3a7f1d; }
+.cat-grey { background: #ededed; color: #555; }
+.dot { width: 9px; height: 9px; border-radius: 50%; flex: none; }
+.cat-dot-red { background: #d22e32; } .cat-dot-blue { background: #3a7cc5; } .cat-dot-purple { background: #8a4fe0; }
+.cat-dot-yellow { background: #e0aa12; } .cat-dot-green { background: #5aa83a; } .cat-dot-grey { background: #999; }
+.country-pill-bo.active .dot { box-shadow: 0 0 0 2px #fff; }
+.country-pill-bo.off { border-style: dashed; color: var(--muted); }
+.country-pill-bo.active.off { color: #fff; }
+
+/* Chips de enlace / avisos */
+.link-chip {
+  display: inline-flex; align-items: center; gap: 6px; max-width: 220px; height: 24px; padding: 0 10px; border-radius: 999px;
+  background: #eef4fa; color: #2b65a8; font-size: 12px; font-weight: 700; text-decoration: none;
+}
+.link-chip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.link-chip svg, .svg-chip svg { width: 13px; height: 13px; flex: none; }
+.link-chip:hover { background: #dde9f5; }
+.warn-chip {
+  display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: 999px;
+  background: #fdf4d8; color: #8a6100; font-size: 12px; font-weight: 700;
+}
+.notice {
+  display: flex; align-items: flex-start; gap: 10px; margin: 0 0 18px; padding: 12px 14px; border-radius: 10px;
+  background: #fdf4d8; color: #6b4b00; font-size: 14px;
+}
+.notice svg { width: 18px; height: 18px; flex: none; margin-top: 1px; }
+
+.icon-mini {
+  width: 26px; height: 24px; border-radius: 6px; border: 1px solid var(--border); background: #fff; color: #555;
+  font-size: 13px; line-height: 1; display: inline-grid; place-items: center;
+}
+.icon-mini:hover:not(:disabled) { border-color: var(--red); color: var(--red); }
+.icon-mini:disabled { opacity: .35; cursor: default; }
+
+.terr-name { display: inline-flex; align-items: center; gap: 10px; }
+.terr-name svg { width: 18px; height: 18px; border-radius: 50%; flex: none; }
+
+.country-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  padding: 12px 16px; margin: 0 0 18px; border-radius: 12px; background: #f7f7f7;
+}
+.country-bar-l { display: flex; align-items: center; gap: 12px; }
+.country-bar-l small { display: block; color: var(--muted); font-size: 12px; }
+
+/* Formularios del modal */
+.bo-modal.wide { width: min(1080px, 100%); }
+.modal-split { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 28px; align-items: start; }
+.modal-preview { position: sticky; top: 0; background: #f3f3f3; border-radius: 14px; padding: 16px; }
+.modal-preview .label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; margin-bottom: 12px; }
+.swatch-set { border: 0; padding: 0; margin: 0; min-width: 0; }
+.swatch-set legend { font-weight: 700; font-size: 15px; padding: 0; margin-bottom: 8px; }
+.swatches { display: flex; flex-wrap: wrap; gap: 8px; }
+.swatch { position: relative; cursor: pointer; }
+.swatch input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.swatch > span { display: inline-flex; border-radius: 999px; outline-offset: 2px; }
+.swatch input:checked + span { outline: 2px solid var(--text); outline-offset: 2px; }
+.icon-swatch > span {
+  flex-direction: column; align-items: center; gap: 4px; width: 76px; padding: 8px 4px; border-radius: 10px;
+  border: 1px solid var(--border); background: #fff; color: #444;
+}
+.icon-swatch svg { width: 20px; height: 20px; }
+.icon-swatch em { font-style: normal; font-size: 11px; }
+.icon-swatch input:checked + span { border-color: var(--red); color: var(--red); outline: 0; background: var(--red-soft); }
+.preview-strip { padding: 14px; border-radius: 10px; background: #f3f3f3; }
+.seg { display: inline-flex; border: 1px solid var(--border); border-radius: 999px; padding: 3px; gap: 2px; }
+.seg label { position: relative; cursor: pointer; }
+.seg input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.seg span { display: inline-flex; align-items: center; height: 32px; padding: 0 16px; border-radius: 999px; font-size: 14px; }
+.seg input:checked + span { background: var(--red); color: #fff; font-weight: 700; }
+.check-row { display: flex !important; flex-direction: row !important; flex-wrap: wrap; gap: 12px 32px; }
+.check-field { display: inline-flex; align-items: flex-start; gap: 10px; cursor: pointer; font-size: 15px; }
+.check-field input { width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--red); flex: none; }
+.check-field small { display: block; color: var(--muted); font-size: 12px; font-weight: 400; }
+
+/* Vista previa: tarjetas de la microsite */
+.ms-card, .ms-office {
+  position: relative; background: #fff; border: 1px solid #e2e2e2; border-radius: 10px; padding: 14px 16px;
+  font-size: 12px; color: #2b2b2b; overflow: hidden;
+}
+.ms-card.urgent::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--red); }
+.ms-card.draft, .ms-office.draft { opacity: .6; }
+.ms-meta { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; font-size: 11px; color: #555; flex-wrap: wrap; }
+.ms-card h4 { margin: 0 0 6px; font-size: 14px; line-height: 1.3; }
+.ms-card p { margin: 0; line-height: 1.45; overflow-wrap: anywhere; }
+.ms-links { display: flex; gap: 12px; margin-top: 10px; flex-wrap: wrap; }
+.ms-link { display: inline-flex; align-items: center; gap: 4px; color: var(--red); font-weight: 700; }
+.ms-link svg { width: 12px; height: 12px; }
+.ms-draft { display: inline-block; margin-top: 10px; font-size: 11px; font-weight: 700; color: var(--muted); }
+.ms-office { background: #f1f1f1; border: 0; }
+.ms-office-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+.ms-office p { margin: 0 0 4px; color: #555; overflow-wrap: anywhere; }
+.ms-iata { background: var(--red-soft); color: var(--red); font-weight: 700; font-size: 10px; padding: 2px 8px; border-radius: 999px; }
+.ms-ghost { display: inline-block; margin-top: 10px; border: 1px solid var(--red); color: var(--red); background: #fff; border-radius: 999px; padding: 3px 10px; font-size: 10px; font-weight: 700; }
+
+@media (max-width: 900px) {
+  .modal-split { grid-template-columns: 1fr; }
+  .modal-preview { position: static; }
+  .bo-modal-head, .bo-modal-body, .bo-modal-foot { padding-left: 18px; padding-right: 18px; }
+}
+</style>
+</head>
+<body>
+  <div id="app"><div class="loading">Cargando…</div></div>
+  <div id="modal-root"></div>
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+  <script>window.BO_STANDALONE = true; window.BO_LOGIN_BG = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgNjAwIiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJ4TWlkWU1pZCBzbGljZSI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InNreSIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzlmYjZjNCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2Q4ZGNjZiIvPjwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImhpbGwiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM1ZjdhNDUiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMzZDU1MzAiLz48L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJyb2NrIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjYTU5YTg4Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNmQ2NDU4Ii8+PC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSI2MDAiIGZpbGw9InVybCgjc2t5KSIvPgogIDxwYXRoIGQ9Ik0wIDE3MCBDMTUwIDExMCAyODAgMTUwIDQwMCAxMjAgUzY1MCA5MCA4MDAgMTQwIFY2MDAgSDBaIiBmaWxsPSIjN2Q5MTYxIi8+CiAgPHBhdGggZD0iTTAgMjMwIEMxNDAgMTkwIDMwMCAyMzAgNDMwIDIwMCBTNjgwIDE3MCA4MDAgMjEwIFY2MDAgSDBaIiBmaWxsPSJ1cmwoI2hpbGwpIi8+CiAgPHBhdGggZD0iTTgwIDYwMCBDMjAwIDQ3MCAzMDAgMzgwIDM2MCAyOTAgQzM5MCAyNDUgNDMwIDIyMCA0NzAgMjEwIEw1MDAgMjEyIEM0NjAgMjMwIDQzMCAyNjAgNDEwIDMwMCBDMzYwIDQwMCAzMjAgNTAwIDMwMCA2MDBaIiBmaWxsPSIjOGM4YzhhIi8+CiAgPHBhdGggZD0iTTE5MCA2MDAgQzI2MCA0ODAgMzMwIDM4MCAzODAgMzAwIEM0MDAgMjY4IDQzMCAyNDAgNDcwIDIyMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZThlNWRjIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1kYXNoYXJyYXk9IjE4IDE0Ii8+CiAgPHBhdGggZD0iTTQzMCA2MDAgQzQ3MCA0NzAgNTYwIDQyMCA2NDAgMzgwIEM3MjAgMzQwIDc3MCAzNTAgODAwIDMzMCBWNjAwWiIgZmlsbD0idXJsKCNyb2NrKSIvPgogIDxwYXRoIGQ9Ik01MjAgNjAwIEM1NjAgNTIwIDYyMCA0ODAgNzAwIDQ2MCBDNzUwIDQ1MCA3ODAgNDU1IDgwMCA0NDUgVjYwMFoiIGZpbGw9IiM1YTUyNDgiLz4KICA8cGF0aCBkPSJNMCAzMzAgQzYwIDMwMCAxMjAgMzIwIDE3MCAzMDAgTDE1MCA2MDAgSDBaIiBmaWxsPSIjNGM2YTM4Ii8+Cjwvc3ZnPgo=";</script>
+  <script>
+(() => {
+  'use strict';
+
+  const LANGS = ['es', 'en'];
+  const ROLES = [
+    { id: 'superadmin', label: 'Superadmin' },
+    { id: 'admin', label: 'Admin' },
+    { id: 'callcenter', label: 'Callcenter' },
+    { id: 'pricing', label: 'Pricing' }
+  ];
+  const STATUSES = [
+    { id: 'active', label: 'Activado' },
+    { id: 'inactive', label: 'Desactivado' }
+  ];
+  const PERMS = {
+    users: ['superadmin', 'admin'],
+    customize: ['superadmin', 'admin', 'callcenter', 'pricing'],
+    info: ['superadmin', 'admin', 'callcenter', 'pricing']
+  };
+
+  const fText = (key, label, es, en, extra = {}) => ({ key, label, type: 'text', i18n: true, def: { es, en }, ...extra });
+  const fArea = (key, label, es, en, extra = {}) => ({ key, label, type: 'textarea', i18n: true, def: { es, en }, ...extra });
+  const fImg = (key, label) => ({ key, label, type: 'image', i18n: false, def: '' });
+  const fSvg = (key, label, extra = {}) => ({ key, label, type: 'svg', i18n: false, def: '', ...extra });
+  const fToggle = (key, label, def = true) => ({ key, label, type: 'toggle', i18n: false, def });
+  const fHead = (label) => ({ type: 'heading', label });
+  const fDiv = () => ({ type: 'divider' });
+  const fGroup = (label, cols, fields) => ({ type: 'group', label, cols, fields });
+
+  const PAGES = {
+    'login-visual': {
+      section: 'login', title: 'Personalizar Login', layout: 'side',
+      cards: [{
+        id: 'visual', title: 'Configuración - Visual Login', cols: 2,
+        fields: [
+          fImg('desktopImage', 'Imagen Desktop'),
+          fImg('mobileImage', 'Imagen Mobile'),
+          fDiv(),
+          fText('formTitle', 'Texto título del formulario', 'Acceso exclusivo para partners', 'Exclusive access for partners', { span: 2 }),
+          fText('emailText', 'Texto email', 'Email', 'Email'),
+          fText('passwordText', 'Texto contraseña', 'Contraseña', 'Password'),
+          fText('keepConnectedText', 'Texto opción “mantenerse conectado”', 'Mantenerse conectado', 'Keep me signed in', { span: 2 }),
+          fText('loginButtonText', 'Texto Botón Iniciar Sesión', 'Iniciar sesión', 'Sign in'),
+          fText('forgotLinkText', 'Texto enlace contraseña olvidada', '¿Has olvidado la contraseña?', 'Forgot your password?')
+        ]
+      }],
+      after: {
+        title: 'Mensajes de bienvenida según origen',
+        cards: [
+          {
+            id: 'mosy', title: 'Mensaje de bienvenida - Origen Mosy', variant: 'sub', toggleKey: 'mosyActive', cols: 1,
+            fields: [
+              fToggle('mosyActive', 'Activo'),
+              fSvg('mosyIcon', 'Icono del mensaje'),
+              fText('mosyTitle', 'Texto título de bienvenida', 'Te damos la bienvenida a Partners Hub', 'Welcome to Partners Hub'),
+              fArea('mosyDescription', 'Texto descripción', 'El acceso para brókers de Record go ahora está en Partners Hub, nuestra nueva plataforma para consultar y gestionar tus reservas.', 'Broker access to Record go is now on Partners Hub, our new platform to view and manage your bookings.'),
+              fHead('Texto nota de credenciales'),
+              fSvg('mosyNoteIcon', 'Icono del mensaje', { light: true }),
+              fArea('mosyNote', '', 'Puedes iniciar sesión con las mismas credenciales de siempre.', 'You can sign in with the same credentials as always.')
+            ]
+          },
+          {
+            id: 'recordnet', title: 'Mensaje de bienvenida - Origen Recordnet', variant: 'sub', toggleKey: 'recordnetActive', cols: 1,
+            fields: [
+              fToggle('recordnetActive', 'Activo'),
+              fSvg('recordnetIcon', 'Icono del mensaje'),
+              fText('recordnetTitle', 'Texto título de bienvenida', 'Te damos la bienvenida a Partners Hub', 'Welcome to Partners Hub'),
+              fArea('recordnetDescription', 'Texto descripción', 'Hemos creado Partners Hub, la nueva plataforma para consultar y gestionar tus reservas de Record go. Para acceder necesitarás nuevas credenciales. Escribe al equipo de Partnership a partnership@recordrentacar.com indicando:', 'We have created Partners Hub, the new platform to view and manage your Record go bookings. You will need new credentials to access it. Write to the Partnership team at partnership@recordrentacar.com including:'),
+              fArea('recordnetRequestedData', 'Texto datos solicitados (uno a uno)', 'Nombre y apellidos\nEmpresa / agencia\nCódigo de cliente o de agente (si lo tienes)\nEmail y teléfono de contacto', 'Full name\nCompany / agency\nCustomer or agent code (if you have one)\nContact email and phone number', { rows: 4 }),
+              fText('recordnetCta', 'Texto botón cta', 'Solicitar credenciales', 'Request credentials')
+            ]
+          }
+        ]
+      }
+    },
+    'login-recovery': {
+      section: 'login', title: 'Personalizar Login', layout: 'side',
+      cards: [{
+        id: 'recovery', title: 'Configuración - Modal recuperación contraseña', cols: 1,
+        fields: [
+          fText('title', 'Texto título del formulario', '¿Has olvidado la contraseña?', 'Forgot your password?'),
+          fArea('description', 'Texto descriptivo', 'Para recuperar el acceso a tu cuenta de partner, envíanos un correo electrónico indicando tus datos a:', 'To recover access to your partner account, send us an email with your details to:', { rows: 3 }),
+          fText('email', 'Texto email', 'partnership@recordrentacar.com', 'partnership@recordrentacar.com')
+        ]
+      }]
+    },
+    'booking-search': {
+      section: 'reservas', title: 'Personalizar buscador de reserva', layout: 'side',
+      cards: [{
+        id: 'search', title: 'Configuración - Buscador de reserva', cols: 1,
+        fields: [
+          fText('title', 'Texto título del formulario', 'Número de referencia de la reserva', 'Booking reference number'),
+          fArea('description', 'Texto descriptivo', 'Introduce tu número de referencia para acceder al detalle de la reserva.', 'Enter your reference number to access the booking details.', { rows: 3 }),
+          fText('button', 'Botón de búsqueda', 'Consultar reserva', 'Check booking')
+        ]
+      }]
+    },
+    'booking-results': {
+      section: 'reservas', title: 'Personalizar listado de reserva', layout: 'stack',
+      cards: [{
+        id: 'results', title: 'Configuración - Listado de resultados', cols: 3,
+        fields: [
+          fText('bookingNumber', 'Texto Nº de reserva', 'Nº de reserva', 'Booking no.'),
+          fText('clientName', 'Texto nombre del cliente', 'Nombre cliente', 'Customer name'),
+          fText('pickupDate', 'Texto fecha y hora de recogida', 'Fecha y hora de recogida', 'Pick-up date and time'),
+          fText('returnDate', 'Fecha y hora de devolución', 'Fecha y hora de devolución', 'Return date and time'),
+          fText('branch', 'Texto delegación', 'Delegación', 'Branch'),
+          fText('viewButton', 'Botón “ver reserva”', 'Ver reserva', 'View booking'),
+          fText('searchButton', 'Botón de búsqueda', 'Realizar otra búsqueda', 'New search'),
+          fGroup('Estado', 4, [
+            fText('statusOpen', 'Open', 'Pendiente', 'Pending', { dot: 'open' }),
+            fText('statusCanceled', 'Canceled', 'Cancelada', 'Cancelled', { dot: 'canceled' }),
+            fText('statusNoShow', 'No show', 'No show', 'No show', { dot: 'noshow' }),
+            fText('statusClosed', 'Closed', 'Cumplida', 'Completed', { dot: 'closed' })
+          ]),
+          fGroup('Descripción estados', 4, [
+            fArea('descOpen', 'Open', 'Reserva confirmada y pendiente de servir.', 'Booking confirmed and pending service.'),
+            fArea('descCanceled', 'Canceled', 'La reserva ha sido cancelada y no se ha abierto contrato.', 'The booking has been cancelled and no contract was opened.'),
+            fArea('descNoShow', 'No show', 'El cliente no se ha presentado o al presentarse no ha retirado el coche.', 'The customer did not show up or did not collect the car.'),
+            fArea('descClosed', 'Closed', 'La reserva se ha cerrado y se ha abierto el contrato en delegación.', 'The booking has been closed and the contract was opened at the branch.')
+          ])
+        ]
+      }]
+    },
+    'booking-detail': {
+      section: 'reservas', sub: 'detalle', title: 'Personalizar “ver reserva”', layout: 'stack',
+      cards: [
+        {
+          id: 'detail', title: 'Configuración - Detalle de reserva', cols: 3,
+          fields: [
+            fText('menuText', 'Texto menú detalle de reserva', 'Detalle de reserva', 'Booking details'),
+            fText('bookingText', 'Texto reserva', 'Reserva', 'Booking'),
+            fText('brokerText', 'Texto reserva broker', 'Reserva broker', 'Broker booking'),
+            fHead('Información de la reserva'),
+            fText('infoText', 'Texto información de la reserva', 'Información de la reserva', 'Booking information'),
+            fText('clientName', 'Texto nombre del cliente', 'Nombre del cliente', 'Customer name'),
+            fText('pickupBranch', 'Texto delegación de recogida', 'Delegación de recogida', 'Pick-up branch'),
+            fText('returnBranch', 'Texto delegación de devolución', 'Delegación de devolución', 'Return branch'),
+            fText('pickupDate', 'Texto fecha y hora de recogida', 'Fecha y hora de recogida', 'Pick-up date and time'),
+            fText('returnDate', 'Texto fecha y hora de devolución', 'Fecha y hora de devolución', 'Return date and time'),
+            fText('flightNumber', 'Texto nº de vuelo', 'Nº de vuelo', 'Flight no.'),
+            fHead('Cargos'),
+            fText('chargesText', 'Texto cargos', 'Cargos', 'Charges'),
+            fText('totalRental', 'Texto total alquiler', 'Total alquiler', 'Rental total'),
+            fText('counterExtras', 'Texto extras a pagar en mostrador', 'Extras a pagar en mostrador', 'Extras payable at the counter'),
+            fText('terms', 'Texto términos y condiciones', '¿Necesitas revisar las condiciones aplicables a esta tarifa? Consulta los Términos y Condiciones de la reserva.', 'Need to review the conditions that apply to this rate? See the booking Terms and Conditions.', { span: 3 }),
+            fHead('Nota motivo “No Show”'),
+            fText('noShowReason', 'Texto motivo No Show', 'Motivo No Show', 'No Show reason'),
+            fText('counterReason', 'Texto motivo registrador por mostrador', 'Motivo registrado por mostrador', 'Reason recorded at the counter')
+          ]
+        },
+        {
+          id: 'xml', title: 'Configuración - Ver XML', cols: 3,
+          fields: [
+            fText('xmlButton', 'Texto botón “Ver XML”', '</> Ver XML', '</> View XML'),
+            fText('xmlOptions', 'Texto opciones', 'Opciones', 'Options'),
+            fText('xmlPartnerCode', 'Texto partner code', 'Partner code', 'Partner code'),
+            fText('xmlBookingId', 'Texto Booking ID', 'Booking ID', 'Booking ID'),
+            fText('xmlStatus', 'Texto status', 'Status', 'Status'),
+            fText('xmlCreatedAt', 'Texto fecha de creación', 'Fecha de creación', 'Creation date')
+          ]
+        }
+      ]
+    },
+    'booking-contract': {
+      section: 'reservas', sub: 'contrato', title: 'Personalizar “ver reserva”', layout: 'stack',
+      cards: [{
+        id: 'contract', title: 'Configuración - Detalle de contrato', cols: 3,
+        fields: [
+          fText('menuText', 'Texto menú detalle de contrato', 'Detalle de contrato', 'Contract details'),
+          fText('contractText', 'Texto contrato', 'Contrato', 'Contract'),
+          fHead('Información del contrato'),
+          fText('infoText', 'Texto información del contrato', 'Información del contrato', 'Contract information'),
+          fText('holderName', 'Texto nombre del titular', 'Nombre del titular', 'Holder name'),
+          fText('driverName', 'Texto nombre del conductor', 'Nombre del conductor', 'Driver name'),
+          fText('pickupBranch', 'Texto delegación de recogida', 'Delegación de recogida', 'Pick-up branch'),
+          fText('returnBranch', 'Texto delegación de devolución', 'Delegación de devolución', 'Return branch'),
+          fText('plannedPickup', 'Texto fecha y hora prevista de recogida', 'Fecha y hora prevista de recogida', 'Scheduled pick-up date and time'),
+          fText('plannedReturn', 'Texto fecha y hora prevista de devolución', 'Fecha y hora prevista de devolución', 'Scheduled return date and time'),
+          fText('actualPickup', 'Texto fecha y hora real de recogida', 'Fecha y hora real de recogida', 'Actual pick-up date and time'),
+          fText('actualReturn', 'Texto fecha y hora real de devolución', 'Fecha y hora real de devolución', 'Actual return date and time'),
+          fHead('Datos del vehículo'),
+          fText('vehicleText', 'Texto datos del vehículo', 'Datos del vehículo', 'Vehicle details'),
+          fText('bookedCategory', 'Texto categoria reservada (ACRISS)', 'Categoría reservada (ACRISS)', 'Booked category (ACRISS)'),
+          fText('deliveredCategory', 'Texto categoria entregada (ACRISS)', 'Categoría entregada (ACRISS)', 'Delivered category (ACRISS)'),
+          fText('plate', 'Texto matrícula entregada', 'Matrícula entregada', 'Delivered plate'),
+          fText('kmOut', 'Texto kilometraje (entrega)', 'Kilometraje (entrega)', 'Mileage (pick-up)'),
+          fText('kmIn', 'Texto kilometraje (devolución)', 'Kilometraje (devolución)', 'Mileage (return)'),
+          fText('fuelOut', 'Texto depósito de combustible (entrega)', 'Depósito de combustible (entrega)', 'Fuel level (pick-up)'),
+          fText('fuelIn', 'Texto depósito de combustible (Devolución)', 'Depósito de combustible (devolución)', 'Fuel level (return)'),
+          fText('associatedVehicles', 'Texto vehículos asociados al contrato', 'Vehículos asociados al contrato', 'Vehicles linked to the contract'),
+          fText('associatedParagraph', 'Texto párrafo vehículos asociados al contrato', 'El cliente ha utilizado más de un vehículo durante este contrato. Consulta el detalle completo en Anexos.', 'The customer used more than one vehicle during this contract. See the full details in Annexes.', { span: 3 }),
+          fHead('Cargos y pagos'),
+          fText('chargesText', 'Texto cargos, complementos y pagos', 'Cargos, complementos y pagos', 'Charges, extras and payments'),
+          fText('includedExtras', 'Texto complementos incluidos en el contrato', 'Complementos incluidos en el contrato', 'Extras included in the contract'),
+          fText('counterAdded', 'Texto añadidos en mostrador', 'Añadidos en mostrador', 'Added at the counter'),
+          fText('totalAmount', 'Texto importe total de la reserva (IVA incluido)', 'Importe total de la reserva (IVA incluido)', 'Booking total (VAT included)'),
+          fText('paidAmount', 'Texto importe ya pagado', 'Importe ya pagado', 'Amount already paid'),
+          fText('pendingAmount', 'Texto importe pendiente*', 'Importe pendiente*', 'Outstanding amount*'),
+          fText('footnote', 'Texto *', 'No incluye las preautorizaciones.', 'Does not include pre-authorisations.', { span: 3 })
+        ]
+      }]
+    },
+    'booking-charges': {
+      section: 'reservas', sub: 'cargos', title: 'Personalizar “ver reserva”', layout: 'stack',
+      cards: [{
+        id: 'charges', title: 'Configuración - Cargos y devoluciones', cols: 3,
+        fields: [
+          fText('menuText', 'Texto menú cargos y devoluciones', 'Cargos y devoluciones', 'Charges and refunds'),
+          fHead('Cargos y bloqueos'),
+          fText('chargesTitle', 'Texto cargos y bloqueos', 'Cargos y bloqueos', 'Charges and holds'),
+          fText('chargesDate', 'Texto fecha', 'Fecha', 'Date'),
+          fText('chargesPayment', 'Texto pago', 'Pago', 'Payment'),
+          fText('chargesType', 'Texto tipo de pago', 'Tipo de pago', 'Payment type'),
+          fText('chargesTotal', 'Texto importe total', 'Importe total', 'Total amount'),
+          fHead('Devoluciones'),
+          fText('refundsTitle', 'Texto devoluciones', 'Devoluciones', 'Refunds'),
+          fText('refundsDate', 'Texto fecha', 'Fecha', 'Date'),
+          fText('refundsPayment', 'Texto pago', 'Pago', 'Payment'),
+          fText('refundsType', 'Texto tipo de pago', 'Tipo de pago', 'Payment type'),
+          fText('refundsTotal', 'Texto importe total', 'Importe total', 'Total amount')
+        ]
+      }]
+    },
+    'booking-invoices': {
+      section: 'reservas', sub: 'facturas', title: 'Personalizar “ver reserva”', layout: 'stack',
+      cards: [{
+        id: 'invoices', title: 'Configuración - Ver facturas', cols: 3,
+        fields: [
+          fText('menuText', 'Texto menú ver facturas', 'Ver facturas', 'View invoices', { span: 3, half: true }),
+          fText('billingText', 'Texto facturación del cliente', 'Facturación del cliente', 'Customer billing'),
+          fText('date', 'Texto fecha', 'Fecha', 'Date'),
+          fText('invoice', 'Texto factura', 'Factura', 'Invoice'),
+          fText('amount', 'Texto importe', 'Importe', 'Amount'),
+          fText('viewButton', 'Texto botón “visualizar”', 'Visualizar', 'View'),
+          fText('downloadButton', 'Texto botón “Descargar”', 'Descargar', 'Download')
+        ]
+      }]
+    },
+    'booking-damages': {
+      section: 'reservas', sub: 'danos', title: 'Personalizar “ver reserva”', layout: 'stack',
+      cards: [{
+        id: 'damages', title: 'Configuración - Ver daños', cols: 3,
+        fields: [
+          fText('menuText', 'Texto menú ver daños', 'Ver daños', 'View damages', { span: 3, half: true }),
+          fText('damagesText', 'Texto daños', 'Daños', 'Damages'),
+          fText('registered', 'Texto incidencias registradas', 'Incidencias registradas', 'Incidents recorded'),
+          fText('none', 'Texto sin incidencias', 'Sin incidencias', 'No incidents'),
+          fText('requestDate', 'Texto fecha solicitud', 'Fecha solicitud', 'Request date'),
+          fText('appraisalDate', 'Texto fecha tasación', 'Fecha tasación', 'Appraisal date'),
+          fText('document', 'Texto documento', 'Documento', 'Document'),
+          fText('plate', 'Texto matrícula', 'Matrícula', 'Plate'),
+          fText('amount', 'Texto importe', 'Importe', 'Amount'),
+          fText('viewButton', 'Texto botón “visualizar”', 'Visualizar', 'View'),
+          fText('downloadButton', 'Texto botón “descargar”', 'Descargar', 'Download', { span: 3, half: true }),
+          fText('noDamageTitle', 'Título principal “Sin daños”', 'Vehículo sin daños ni incidencias', 'Vehicle with no damage or incidents', { span: 3, half: true }),
+          fText('noDamageText', 'Párrafo “Sin daños”', 'La devolución de este vehículo se ha completado correctamente sin registrar ningún desperfecto ni cargo asociado.', 'This vehicle was returned successfully with no damage or associated charges recorded.', { span: 3 })
+        ]
+      }]
+    },
+    'booking-annexes': {
+      section: 'reservas', sub: 'anexos', title: 'Personalizar “ver reserva”', layout: 'stack',
+      cards: [{
+        id: 'annexes', title: 'Configuración - Ver contratos y anexos', cols: 3,
+        fields: [
+          fText('menuText', 'Texto menú ver contrato y anexos', 'Ver contrato y anexos', 'View contract and annexes', { span: 3, half: true }),
+          fText('title', 'Texto contrato y anexos', 'Contrato y anexos', 'Contract and annexes'),
+          fText('date', 'Texto fecha', 'Fecha', 'Date'),
+          fText('document', 'Texto documento/contrato', 'Documento/contrato', 'Document/contract'),
+          fText('viaVerde', 'Texto botón “vía verde”', 'Vía verde', 'Green lane'),
+          fText('viewButton', 'Texto botón “visualizar”', 'Visualizar', 'View'),
+          fText('downloadButton', 'Texto botón “descargar”', 'Descargar', 'Download')
+        ]
+      }]
+    }
+  };
+
+  const BOOKING_SUBS = [
+    { sub: 'detalle', page: 'booking-detail', label: 'Detalle de reserva' },
+    { sub: 'contrato', page: 'booking-contract', label: 'Detalle de contrato' },
+    { sub: 'cargos', page: 'booking-charges', label: 'Cargos y devoluciones' },
+    { sub: 'facturas', page: 'booking-invoices', label: 'Ver facturas' },
+    { sub: 'danos', page: 'booking-damages', label: 'Ver daños' },
+    { sub: 'anexos', page: 'booking-annexes', label: 'Ver contrato y anexos' }
+  ];
+
+  function getFields(pageId) {
+    const p = PAGES[pageId];
+    if (!p) return [];
+    const cards = [...p.cards, ...(p.after ? p.after.cards : [])];
+    const out = [];
+    const walk = (list) => {
+      for (const f of list) {
+        if (f.type === 'group') walk(f.fields);
+        else if (f.key) out.push(f);
+      }
+    };
+    cards.forEach(c => walk(c.fields));
+    return out;
+  }
+
+  function defaultValues(pageId) {
+    const out = {};
+    for (const f of getFields(pageId)) out[f.key] = f.i18n ? { ...f.def } : f.def;
+    return out;
+  }
+
+  function hydrateValues(pageId, saved = {}) {
+    const base = defaultValues(pageId);
+    for (const f of getFields(pageId)) {
+      const val = saved[f.key];
+      if (val !== undefined) {
+        if (f.i18n) {
+          for (const l of LANGS) if (typeof val?.[l] === 'string') base[f.key][l] = val[l];
+        } else {
+          base[f.key] = val;
+        }
+      }
+    }
+    return base;
+  }
+
+  /* ----------------------------------------------------------------
+     Default Data for "Información para partners" (modelo v3)
+     - categorias: etiquetas editables de los comunicados
+     - comunicados: referencian una categoría por id
+     - paises + delegaciones: oficinas activables con enlace a info de recogida
+     - flota / terminos: territorios con enlace (URL o PDF) para el botón "Ver"
+     ---------------------------------------------------------------- */
+  const INFO_VERSION = 3;
+
+  const CAT_COLORS = [
+    { key: 'red', label: 'Rojo' },
+    { key: 'blue', label: 'Azul' },
+    { key: 'purple', label: 'Morado' },
+    { key: 'yellow', label: 'Amarillo' },
+    { key: 'green', label: 'Verde' },
+    { key: 'grey', label: 'Gris' }
+  ];
+
+  const CAT_ICONS = {
+    office: { label: 'Oficina', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M10 21v-4h4v4"/></svg>' },
+    car: { label: 'Vehículo', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16v-4l2-5h12l2 5v4z"/><path d="M4 12h16"/><circle cx="8" cy="16.5" r="1.6"/><circle cx="16" cy="16.5" r="1.6"/></svg>' },
+    doc: { label: 'Documento', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h4"/></svg>' },
+    warning: { label: 'Aviso', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v4M12 17.5v.5"/></svg>' },
+    info: { label: 'Información', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>' },
+    megaphone: { label: 'Anuncio', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10v4h4l8 4V6L7 10z"/><path d="M18.5 9a4 4 0 0 1 0 6"/></svg>' }
+  };
+
+  const FLAG_OPTIONS = [
+    { key: 'es', label: 'España' },
+    { key: 'pt', label: 'Portugal' },
+    { key: 'gr', label: 'Grecia' },
+    { key: 'it', label: 'Italia' }
+  ];
+
+  const DEFAULT_SECTION_HEADERS = {
+    comunicados: {
+      title: { es: 'Comunicados y avisos operativos', en: 'Operational notices and updates' },
+      subtitle: { es: 'Novedades de operativa en delegaciones, flota y condiciones comerciales para brokers.', en: 'Updates on branch operations, fleet and commercial conditions for brokers.' }
+    },
+    oficinas: {
+      title: { es: 'Delegaciones y horarios de atención', en: 'Branches and opening hours' },
+      subtitle: { es: 'Selecciona un país para consultar horarios habituales, operativa de recogida y contacto de cada oficina.', en: 'Select a country to check regular opening hours, pick-up procedures and contact details for each branch.' }
+    },
+    flota: {
+      title: { es: 'Ficha de vehículos y códigos ACRISS', en: 'Vehicle sheet and ACRISS codes' },
+      subtitle: { es: 'Consulta la flota disponible en cada país o territorio.', en: 'Check the fleet available in each country or territory.' }
+    },
+    terminos: {
+      title: { es: 'Términos y condiciones generales', en: 'General terms and conditions' },
+      subtitle: { es: '', en: '' }
+    }
+  };
+
+  function defaultTerritories(prefix) {
+    const base = [
+      { key: 'es', flag: 'es', label: { es: 'España (Península y Baleares)', en: 'Spain (Mainland & Balearic Islands)' } },
+      { key: 'ic', flag: 'es', label: { es: 'Canarias', en: 'Canary Islands' } },
+      { key: 'gr', flag: 'gr', label: { es: 'Grecia', en: 'Greece' } },
+      { key: 'it', flag: 'it', label: { es: 'Italia', en: 'Italy' } },
+      { key: 'pt', flag: 'pt', label: { es: 'Portugal', en: 'Portugal' } }
+    ];
+    return base.map((t, i) => ({
+      id: i + 1,
+      key: t.key,
+      flag: t.flag,
+      label: t.label,
+      active: true,
+      linkType: 'url',
+      url: `https://www.recordrentacar.com/partners/${prefix}/${t.key}`,
+      buttonText: { es: 'Ver', en: 'View' },
+      newTab: true,
+      pdfName: '', pdfSize: '', pdfData: '',
+      updatedAt: '2026-11-15'
+    }));
+  }
+
+  function defaultInfoData() {
+    return {
+      version: INFO_VERSION,
+      headers: structuredClone(DEFAULT_SECTION_HEADERS),
+      nextCatId: 5,
+      categorias: [
+        { id: 1, nombre: { es: 'Información oficinas', en: 'Branch information' }, color: 'red', icon: 'office', active: true },
+        { id: 2, nombre: { es: 'Flota & ACRISS', en: 'Fleet & ACRISS' }, color: 'blue', icon: 'car', active: true },
+        { id: 3, nombre: { es: 'Términos y condiciones', en: 'Terms and conditions' }, color: 'purple', icon: 'doc', active: true },
+        { id: 4, nombre: { es: 'Avisos mantenimiento', en: 'Maintenance notices' }, color: 'yellow', icon: 'warning', active: true }
+      ],
+      nextCommId: 5,
+      comunicados: [
+        {
+          id: 1, categoriaId: 1, fecha: '2026-11-28', urgent: true, active: true,
+          titulo: { es: 'Actualización punto de encuentro Shuttle Bus — Tenerife Norte (TFN)', en: 'Shuttle Bus meeting point update — Tenerife North (TFN)' },
+          resumen: { es: 'Informamos de que a partir del 1 de diciembre el punto de recogida de nuestro servicio Shuttle Bus en el Aeropuerto de Tenerife Norte se traslada a la dársena 14 de llegadas.', en: 'From December 1st, the pick-up point for our Shuttle Bus service at Tenerife North Airport moves to Arrivals Bay 14.' },
+          linkUrl: '', linkText: { es: 'Más información', en: 'More information' },
+          pdfName: 'Nota_Operativa_TFN_Diciembre_2026.pdf', pdfSize: '248 KB', pdfData: 'data:application/pdf;base64,JVBERi0xLjQK'
+        },
+        {
+          id: 2, categoriaId: 2, fecha: '2026-11-15', urgent: true, active: true,
+          titulo: { es: 'Incorporación de nuevos modelos híbridos y actualización guía ACRISS 2026', en: 'New hybrid models and 2026 ACRISS fleet guide update' },
+          resumen: { es: 'Ya está disponible la nueva ficha actualizada de modelos por grupo ACRISS para España, Portugal, Italia y Grecia, incluyendo las nuevas motorizaciones híbridas en los grupos CDMR e IFMR.', en: 'The updated ACRISS group model sheet for Spain, Portugal, Italy and Greece is now available, including new hybrid engines in groups CDMR and IFMR.' },
+          linkUrl: '/informacion/flota', linkText: { es: 'Ver fichas ACRISS', en: 'View ACRISS sheets' },
+          pdfName: '', pdfSize: '', pdfData: ''
+        },
+        {
+          id: 3, categoriaId: 3, fecha: '2026-11-13', urgent: true, active: true,
+          titulo: { es: 'Actualización de términos y condiciones (Noviembre)', en: 'Terms and conditions update (November)' },
+          resumen: { es: 'Se han actualizado las cláusulas relativas a los plazos de notificación de daños y el uso de accesorios adicionales. Consulta el punto 1.2 para más detalles.', en: 'Clauses on damage notification deadlines and the use of additional accessories have been updated. See section 1.2 for details.' },
+          linkUrl: '', linkText: { es: 'Más información', en: 'More information' },
+          pdfName: '', pdfSize: '', pdfData: ''
+        },
+        {
+          id: 4, categoriaId: 4, fecha: '2026-11-13', urgent: true, active: true,
+          titulo: { es: 'Aviso de Mantenimiento Programado', en: 'Scheduled maintenance notice' },
+          resumen: { es: 'El próximo martes de 02:00 a 04:00 AM el portal de partners permanecerá inactivo por actualización de sistemas MOSY.', en: 'Next Tuesday from 02:00 to 04:00 AM the partner portal will be unavailable due to a MOSY system update.' },
+          linkUrl: '', linkText: { es: 'Más información', en: 'More information' },
+          pdfName: '', pdfSize: '', pdfData: ''
+        }
+      ],
+      paises: [
+        { code: 'es', flag: 'es', label: { es: 'España', en: 'Spain' }, active: true },
+        { code: 'pt', flag: 'pt', label: { es: 'Portugal', en: 'Portugal' }, active: true },
+        { code: 'gr', flag: 'gr', label: { es: 'Grecia', en: 'Greece' }, active: true },
+        { code: 'it', flag: 'it', label: { es: 'Italia', en: 'Italy' }, active: true }
+      ],
+      nextBranchId: 14,
+      delegaciones: {
+        es: [
+          { id: 1, iata: 'ALC', name: 'Alicante Aeropuerto', hours: 'L-D: 07:00 – 23:00', address: 'Ctra. Aeropuerto-Torrellano, Km 1.5, Elche', active: true, linkUrl: 'https://www.recordrentacar.com/oficinas/alicante-aeropuerto', linkText: { es: 'Info recogida y devolución', en: 'Pick-up & drop-off info' }, newTab: true },
+          { id: 2, iata: 'BCN', name: 'Barcelona Prat', hours: 'L-D: 07:00 – 23:30', address: 'Carrer de l’Alt Camp, 4, El Prat de Llobregat', active: true, linkUrl: 'https://www.recordrentacar.com/oficinas/barcelona-aeropuerto', linkText: { es: 'Info recogida y devolución', en: 'Pick-up & drop-off info' }, newTab: true },
+          { id: 3, iata: 'MAD', name: 'Madrid Aeropuerto', hours: 'L-D: 07:00 – 23:30', address: 'C/ Galeón, 27, Barajas, Madrid', active: true, linkUrl: 'https://www.recordrentacar.com/oficinas/madrid-aeropuerto', linkText: { es: 'Info recogida y devolución', en: 'Pick-up & drop-off info' }, newTab: true },
+          { id: 4, iata: 'PMI', name: 'Palma de Mallorca', hours: 'L-D: 07:00 – 23:30', address: 'Camí de Can Pastilla, 43, Palma', active: true, linkUrl: 'https://www.recordrentacar.com/oficinas/palma-aeropuerto', linkText: { es: 'Info recogida y devolución', en: 'Pick-up & drop-off info' }, newTab: true },
+          { id: 5, iata: 'TFN', name: 'Tenerife Norte', hours: 'L-D: 07:00 – 22:30', address: 'Aeropuerto de Tenerife Norte-Ciudad de La Laguna', active: true, linkUrl: '', linkText: { es: 'Info recogida y devolución', en: 'Pick-up & drop-off info' }, newTab: true },
+          { id: 6, iata: 'TFS', name: 'Tenerife Sur', hours: 'L-D: 07:00 – 23:00', address: 'Aeropuerto de Tenerife Sur, Granadilla de Abona', active: false, linkUrl: '', linkText: { es: 'Info recogida y devolución', en: 'Pick-up & drop-off info' }, newTab: true }
+        ],
+        pt: [
+          { id: 7, iata: 'LIS', name: 'Lisboa', hours: 'L-D: 07:00 – 23:00', address: 'R. Prof. Henrique de Barros 11 RC, 2685-338 Prior Velho, Portugal.', active: true, linkUrl: 'https://www.recordrentacar.com/oficinas/lisboa-aeropuerto', linkText: { es: 'Info recogida y devolución', en: 'Pick-up & drop-off info' }, newTab: true },
+          { id: 8, iata: 'OPO', name: 'Oporto', hours: 'L-D: 08:00 – 21:00', address: 'Rua do Barreiro, 524, Moreira, Maia', active: true, linkUrl: 'https://www.recordrentacar.com/oficinas/oporto-aeropuerto', linkText: { es: 'Info recogida y devolución', en: 'Pick-up & drop-off info' }, newTab: true },
+          { id: 9, iata: 'FAO', name: 'Faro', hours: 'L-D: 07:00 – 23:30', address: 'EN 125-10, Montenegro, Faro', active: true, linkUrl: 'https://www.recordrentacar.com/oficinas/faro-aeropuerto', linkText: { es: 'Info recogida y devolución', en: 'Pick-up & drop-off info' }, newTab: true }
+        ],
+        gr: [
+          { id: 10, iata: 'ATH', name: 'Atenas', hours: 'L-D: 07:00 – 23:00', address: '5th km Vari-Koropiou Ave., Koropi', active: true, linkUrl: '', linkText: { es: 'Info recogida y devolución', en: 'Pick-up & drop-off info' }, newTab: true },
+          { id: 11, iata: 'SKG', name: 'Salónica', hours: 'L-D: 07:30 – 23:00', address: '14th km Thessalonikis-Peraia, Thermi', active: true, linkUrl: '', linkText: { es: 'Info recogida y devolución', en: 'Pick-up & drop-off info' }, newTab: true }
+        ],
+        it: [
+          { id: 12, iata: 'BGY', name: 'Milán Bérgamo', hours: 'L-D: 07:30 – 23:30', address: 'Via Aeroporto, 13, Orio al Serio', active: true, linkUrl: '', linkText: { es: 'Info recogida y devolución', en: 'Pick-up & drop-off info' }, newTab: true },
+          { id: 13, iata: 'FCO', name: 'Roma', hours: 'L-D: 07:30 – 23:30', address: 'Via Portuense, 2470, Fiumicino', active: true, linkUrl: '', linkText: { es: 'Info recogida y devolución', en: 'Pick-up & drop-off info' }, newTab: true }
+        ]
+      },
+      nextTerritoryId: 20,
+      flota: defaultTerritories('flota'),
+      terminos: defaultTerritories('terminos')
+    };
+  }
+
+  /* Convierte datos guardados con el modelo anterior (v2) al modelo v3 sin perder lo editado. */
+  const MONTHS_ES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+  function parseLegacyDate(s) {
+    if (/^\d{4}-\d{2}-\d{2}$/.test(s || '')) return s;
+    const m = String(s || '').trim().toLowerCase().match(/^(\d{1,2})\s+([a-zé]{3})[a-z]*\.?\s+(\d{4})$/);
+    const mi = m ? MONTHS_ES.indexOf(m[2]) : -1;
+    if (m && mi >= 0) return `${m[3]}-${String(mi + 1).padStart(2, '0')}-${m[1].padStart(2, '0')}`;
+    return new Date().toISOString().slice(0, 10);
+  }
+
+  function migrateInfo(old) {
+    if (!old || old.version >= INFO_VERSION) return old;
+    const fresh = defaultInfoData();
+    const out = { ...fresh };
+    // Comunicados: la etiqueta libre pasa a ser una categoría
+    if (Array.isArray(old.comunicados)) {
+      const cats = structuredClone(fresh.categorias);
+      let nextCatId = fresh.nextCatId;
+      const palette = ['red', 'blue', 'purple', 'yellow', 'green', 'grey'];
+      out.comunicados = old.comunicados.map(c => {
+        const name = (c.tag || 'General').trim();
+        let cat = cats.find(x => x.nombre.es.toLowerCase() === name.toLowerCase());
+        if (!cat) {
+          cat = { id: nextCatId++, nombre: { es: name, en: name }, color: palette[(nextCatId - 2) % palette.length], icon: 'info', active: true };
+          cats.push(cat);
+        }
+        return {
+          id: c.id, categoriaId: cat.id, fecha: parseLegacyDate(c.fecha), urgent: !!c.urgent, active: c.active !== false,
+          titulo: c.titulo || { es: '', en: '' }, resumen: c.resumen || { es: '', en: '' },
+          linkUrl: '', linkText: { es: 'Más información', en: 'More information' },
+          pdfName: c.pdfName || '', pdfSize: c.pdfSize || '', pdfData: c.pdfData || ''
+        };
+      });
+      out.categorias = cats;
+      out.nextCatId = nextCatId;
+      out.nextCommId = Math.max(old.nextCommId || 1, ...out.comunicados.map(c => c.id + 1));
+    }
+    // Delegaciones: se conservan, se añade id, estado y enlace
+    if (old.delegaciones) {
+      let nextBranchId = 1;
+      out.delegaciones = {};
+      Object.entries(old.delegaciones).forEach(([code, list]) => {
+        out.delegaciones[code] = (list || []).map(b => ({
+          id: nextBranchId++, iata: b.iata || '', name: b.name || '', hours: b.hours || '', address: b.address || '',
+          active: b.active !== false, linkUrl: b.linkUrl || '', linkText: { es: 'Info recogida y devolución', en: 'Pick-up & drop-off info' }, newTab: true
+        }));
+      });
+      out.nextBranchId = nextBranchId;
+    }
+    // Fichas ACRISS: el PDF de cada territorio se mantiene como recurso del botón "Ver"
+    if (Array.isArray(old.acrissGuides)) {
+      out.flota = fresh.flota.map(t => {
+        const g = old.acrissGuides.find(x => x.key === t.key);
+        return g && g.pdfData ? { ...t, linkType: 'pdf', pdfName: g.fileName || '', pdfSize: g.fileSize || '', pdfData: g.pdfData } : t;
+      });
+    }
+    out.version = INFO_VERSION;
+    return out;
+  }
+
+  /* ----------------------------------------------------------------
+     Simulated API & Storage (localStorage)
+     ---------------------------------------------------------------- */
+  class ApiError extends Error {
+    constructor(status, data) {
+      super(data?.error || 'Algo ha fallado. Inténtalo de nuevo.');
+      this.status = status;
+      this.fields = data?.fields || {};
+    }
+  }
+
+  const DB_KEY = 'bo-microsite-db-v2';
+  const SESSION_KEY = 'bo-microsite-session';
+  const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  function loadDb() {
+    let db = null;
+    try { db = JSON.parse(localStorage.getItem(DB_KEY)); } catch {}
+    if (!db) {
+      db = {
+        users: [{
+          id: 1,
+          email: 'admin@recordrentacar.com',
+          password: 'admin1234',
+          role: 'superadmin',
+          status: 'active',
+          createdAt: new Date().toISOString()
+        }],
+        nextUserId: 2,
+        config: {},
+        info: defaultInfoData()
+      };
+      saveDb(db);
+    }
+    if (!db.info) {
+      db.info = defaultInfoData();
+      saveDb(db);
+    }
+    if (db.info.version !== INFO_VERSION) {
+      db.info = migrateInfo(db.info);
+      saveDb(db);
+    }
+    return db;
+  }
+
+  function saveDb(db) {
+    try {
+      localStorage.setItem(DB_KEY, JSON.stringify(db));
+    } catch {
+      throw new ApiError(500, { error: 'El navegador no ha podido guardar los datos (¿espacio lleno o modo privado?).' });
+    }
+  }
+
+  const pubUser = (u) => ({ id: u.id, email: u.email, role: u.role, status: u.status, createdAt: u.createdAt });
+  const reject = (s, d) => Promise.reject(new ApiError(s, d));
+  const resolve = (d) => Promise.resolve(structuredClone(d));
+
+  function getSessionUser(db) {
+    let id = null;
+    try { id = Number(sessionStorage.getItem(SESSION_KEY) || localStorage.getItem(SESSION_KEY)); } catch {}
+    const u = db.users.find(x => x.id === id);
+    return u && u.status === 'active' ? u : null;
+  }
+
+  function auth(perm) {
+    const db = loadDb();
+    const me = getSessionUser(db);
+    if (!me) throw new ApiError(401, { error: 'Tu sesión ha caducado. Inicia sesión de nuevo.' });
+    if (perm && !PERMS[perm].includes(me.role)) throw new ApiError(403, { error: 'Tu perfil no tiene acceso a esta sección.' });
+    return { db, me };
+  }
+
+  const call = (fn) => {
+    try { return fn(); } catch (err) { return Promise.reject(err); }
+  };
+
+  function validateUser(db, input, target, me) {
+    const fields = {};
+    const email = String(input.email || '').trim().toLowerCase();
+    const password = String(input.password || '');
+    const { role, status } = input;
+    if (!EMAIL_RE.test(email)) fields.email = 'Escribe un email válido, por ejemplo nombre@recordrentacar.com.';
+    else if (db.users.some(u => u.email === email && u.id !== target?.id)) fields.email = 'Ya existe un usuario con este email.';
+    if (!target && password.length < 8) fields.password = 'La contraseña necesita al menos 8 caracteres.';
+    if (target && password && password.length < 8) fields.password = 'La contraseña necesita al menos 8 caracteres, o déjala vacía para no cambiarla.';
+    if (!ROLES.some(r => r.id === role)) fields.role = 'Elige un permiso de la lista.';
+    if (!STATUSES.some(s => s.id === status)) fields.status = 'Elige un estado de la lista.';
+    if ((role === 'superadmin' || target?.role === 'superadmin') && me.role !== 'superadmin') {
+      fields.role = 'Solo un Superadmin puede gestionar usuarios Superadmin.';
+    }
+    if (target && target.id === me.id) {
+      if (status !== 'active') fields.status = 'No puedes desactivar tu propio usuario.';
+      if (role !== target.role) fields.role = 'No puedes cambiar tus propios permisos.';
+    }
+    if (Object.keys(fields).length) throw new ApiError(400, { error: 'Revisa los campos marcados.', fields });
+    return { email, password, role, status };
+  }
+
+  const api = {
+    me: () => call(() => resolve({ user: pubUser(auth().me) })),
+    login: (email, password) => {
+      const db = loadDb();
+      const user = db.users.find(u => u.email === String(email).trim().toLowerCase());
+      if (!user || user.password !== password) {
+        return reject(401, { error: 'El email o la contraseña no coinciden. Revísalos e inténtalo de nuevo.' });
+      }
+      if (user.status !== 'active') {
+        return reject(403, { error: 'Este usuario está desactivado. Pide a un administrador que lo active.' });
+      }
+      try { localStorage.setItem(SESSION_KEY, String(user.id)); } catch {}
+      return resolve({ user: pubUser(user) });
+    },
+    logout: () => {
+      try { localStorage.removeItem(SESSION_KEY); } catch {}
+      return resolve({ ok: true });
+    },
+    users: (f = {}) => call(() => {
+      let list = auth('users').db.users;
+      if (f.id) list = list.filter(u => String(u.id) === String(f.id).trim());
+      if (f.email) list = list.filter(u => u.email.includes(String(f.email).trim().toLowerCase()));
+      if (f.status) list = list.filter(u => u.status === f.status);
+      if (f.role) list = list.filter(u => u.role === f.role);
+      return resolve({ users: list.map(pubUser) });
+    }),
+    user: (id) => call(() => {
+      const u = auth('users').db.users.find(x => String(x.id) === String(id));
+      return u ? resolve({ user: pubUser(u) }) : reject(404, { error: 'No encontramos ese usuario. Puede que se haya borrado.' });
+    }),
+    createUser: (data) => call(() => {
+      const { db, me } = auth('users');
+      const v = validateUser(db, data, null, me);
+      const u = { id: db.nextUserId++, ...v, createdAt: new Date().toISOString() };
+      db.users.push(u);
+      saveDb(db);
+      return resolve({ user: pubUser(u) });
+    }),
+    updateUser: (id, data) => call(() => {
+      const { db, me } = auth('users');
+      const u = db.users.find(x => String(x.id) === String(id));
+      if (!u) return reject(404, { error: 'No encontramos ese usuario. Puede que se haya borrado.' });
+      const v = validateUser(db, data, u, me);
+      Object.assign(u, { email: v.email, role: v.role, status: v.status });
+      if (v.password) u.password = v.password;
+      saveDb(db);
+      return resolve({ user: pubUser(u) });
+    }),
+    deleteUser: (id) => call(() => {
+      const { db, me } = auth('users');
+      const u = db.users.find(x => String(x.id) === String(id));
+      if (!u) return reject(404, { error: 'No encontramos ese usuario. Puede que ya se haya borrado.' });
+      if (u.id === me.id) return reject(400, { error: 'No puedes borrar tu propio usuario.' });
+      if (u.status !== 'inactive') return reject(400, { error: 'Desactiva el usuario antes de borrarlo.' });
+      if (u.role === 'superadmin' && me.role !== 'superadmin') return reject(403, { error: 'Solo un Superadmin puede borrar a otro Superadmin.' });
+      db.users = db.users.filter(x => x.id !== u.id);
+      saveDb(db);
+      return resolve({ ok: true });
+    }),
+    config: () => call(() => {
+      const { db } = auth('customize');
+      const pages = Object.fromEntries(Object.keys(PAGES).map(k => [k, hydrateValues(k, db.config[k])]));
+      return resolve({ pages });
+    }),
+    saveConfig: (pageId, values) => call(() => {
+      const { db } = auth('customize');
+      const clean = {};
+      for (const f of getFields(pageId)) {
+        const val = values[f.key];
+        if (val !== undefined) {
+          clean[f.key] = f.i18n
+            ? Object.fromEntries(LANGS.map(l => [l, String(val?.[l] ?? '')]))
+            : f.type === 'toggle' ? !!val : String(val || '');
+        }
+      }
+      db.config[pageId] = { ...(db.config[pageId] || {}), ...clean };
+      saveDb(db);
+      return resolve({ values: hydrateValues(pageId, db.config[pageId]) });
+    }),
+    upload: (dataUrl, kind) => call(() => {
+      auth('customize');
+      const ok = kind === 'svg' ? /^data:image\/svg\+xml[;,]/.test(dataUrl) : /^data:image\/(png|jpeg);/.test(dataUrl);
+      if (!ok) return reject(400, { error: kind === 'svg' ? 'Sube un icono en formato .svg.' : 'Sube una imagen en formato .jpg o .png.' });
+      if (dataUrl.length > 2500000) return reject(400, { error: 'En la versión sin servidor la imagen debe pesar menos de 1,8 MB.' });
+      return resolve({ url: dataUrl });
+    }),
+    uploadPdf: (dataUrl, fileName, fileSize) => call(() => {
+      auth('info');
+      if (!/^data:application\/pdf[;,]/.test(dataUrl) && !fileName.toLowerCase().endsWith('.pdf')) {
+        return reject(400, { error: 'Solo se permiten archivos en formato PDF (.pdf).' });
+      }
+      if (dataUrl.length > 3500000) {
+        return reject(400, { error: 'En esta demo sin servidor el PDF debe pesar menos de 2,5 MB.' });
+      }
+      return resolve({ url: dataUrl, fileName, fileSize });
+    }),
+    getInfo: () => call(() => resolve({ info: auth('info').db.info })),
+    saveInfo: (info) => call(() => {
+      const { db } = auth('info');
+      db.info = structuredClone(info);
+      saveDb(db);
+      return resolve({ info: db.info });
+    })
+  };
+
+  /* ----------------------------------------------------------------
+     Icons & Helpers
+     ---------------------------------------------------------------- */
+  const svgIcon = (inner, extra = '') => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ${extra}>${inner}</svg>`;
+  const ICONS = {
+    logo: '<svg viewBox="0 0 40 30" aria-hidden="true"><text x="0" y="22" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="24" fill="currentColor">Re</text><circle cx="30.5" cy="27" r="2.3" fill="currentColor"/></svg>',
+    watermark: '<svg viewBox="0 0 400 270" aria-hidden="true"><text x="0" y="245" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="320" letter-spacing="-12" fill="#f1e4e5">Re</text><circle cx="312" cy="262" r="32" fill="#f1e4e5"/></svg>',
+    user: svgIcon('<circle cx="12" cy="12" r="10"/><circle cx="12" cy="10" r="3.2"/><path d="M6.2 18.4c1.3-2.3 3.4-3.6 5.8-3.6s4.5 1.3 5.8 3.6"/>'),
+    car: svgIcon('<circle cx="12" cy="12" r="10"/><path d="M7 14.5v-2.2l1.3-2.9c.2-.5.7-.8 1.2-.8h5c.5 0 1 .3 1.2.8l1.3 2.9v2.2"/><path d="M6.6 12.3h10.8"/><path d="M7 14.5h10M8 14.5v1.3M16 14.5v1.3"/>'),
+    infoNav: svgIcon('<circle cx="12" cy="12" r="10"/><path d="M12 11v5"/><circle cx="12" cy="8" r=".6" fill="currentColor"/>'),
+    chevron: svgIcon('<path d="M6 9l6 6 6-6"/>', 'stroke-width="2.4"'),
+    eye: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 5C6.5 5 2.7 9.3 1.5 12c1.2 2.7 5 7 10.5 7s9.3-4.3 10.5-7C21.3 9.3 17.5 5 12 5zm0 11.5A4.5 4.5 0 1 1 12 7.5a4.5 4.5 0 0 1 0 9z"/><circle cx="12" cy="12" r="2.4" fill="currentColor"/></svg>',
+    eyeOutline: svgIcon('<path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12z"/><circle cx="12" cy="12" r="3"/>'),
+    cloud: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19 10.1A7 7 0 0 0 5.6 8.4 5.5 5.5 0 0 0 6 19.3h12.5a4.6 4.6 0 0 0 .5-9.2zM13 14v3.5h-2V14H8l4-4 4 4h-3z"/></svg>',
+    check: svgIcon('<path d="M5 12.5l4.5 4.5L19 7.5"/>', 'stroke-width="3"'),
+    checkCircle: svgIcon('<circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5" stroke-width="2.4"/>'),
+    alert: svgIcon('<circle cx="12" cy="12" r="10"/><path d="M12 7v6M12 16.5v.5" stroke-width="2.4"/>'),
+    logout: svgIcon('<path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4"/><path d="M15 8l4 4-4 4M19 12H9"/>', 'stroke-width="2.2"'),
+    lock: svgIcon('<rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5M12 14.5v2"/>', 'stroke-width="2"'),
+    close: svgIcon('<path d="M6 6l12 12M18 6L6 18"/>', 'stroke-width="2.4"'),
+    info: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#fff"/><path d="M12 10.5v6M12 7.5v.5" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>',
+    pdf: svgIcon('<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 14h6M9 17h4"/>', 'stroke-width="2"'),
+    link: svgIcon('<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>', 'stroke-width="2.2"'),
+    pencil: svgIcon('<path d="M4 20h4L19 9l-4-4L4 16z"/>'),
+    menu: svgIcon('<path d="M4 7h16M4 12h16M4 17h16"/>', 'stroke-width="2"'),
+    flagES: '<svg viewBox="0 0 16 16" aria-hidden="true"><clipPath id="fe"><circle cx="8" cy="8" r="8"/></clipPath><g clip-path="url(#fe)"><rect width="16" height="16" fill="#c60b1e"/><rect y="4" width="16" height="8" fill="#ffc400"/></g></svg>',
+    flagEN: '<svg viewBox="0 0 16 16" aria-hidden="true"><clipPath id="fg"><circle cx="8" cy="8" r="8"/></clipPath><g clip-path="url(#fg)"><rect width="16" height="16" fill="#012169"/><path d="M0 0l16 16M16 0L0 16" stroke="#fff" stroke-width="3"/><path d="M0 0l16 16M16 0L0 16" stroke="#c8102e" stroke-width="1.2"/><path d="M8 0v16M0 8h16" stroke="#fff" stroke-width="4.5"/><path d="M8 0v16M0 8h16" stroke="#c8102e" stroke-width="2.5"/></g></svg>',
+    flagPT: '<svg viewBox="0 0 16 16" aria-hidden="true"><rect width="6.5" height="16" fill="#006600"/><rect x="6.5" width="9.5" height="16" fill="#ff0000"/><circle cx="6.5" cy="8" r="2.2" fill="#ffcc00"/></svg>',
+    flagGR: '<svg viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" fill="#0d5eaf"/><path d="M0 3h16M0 7h16M0 11h16M0 15h16" stroke="#fff" stroke-width="1.6"/><rect width="7" height="7" fill="#0d5eaf"/><path d="M3.5 0v7M0 3.5h7" stroke="#fff" stroke-width="1.6"/></svg>',
+    flagIT: '<svg viewBox="0 0 16 16" aria-hidden="true"><rect width="5.3" height="16" fill="#009246"/><rect x="5.3" width="5.4" height="16" fill="#fff"/><rect x="10.7" width="5.3" height="16" fill="#ce2b37"/></svg>',
+    welcome: svgIcon('<circle cx="12" cy="12" r="10"/><path d="M8 12.5l2.5 2.5L16 9.5" stroke-width="2"/>')
+  };
+
+  const countryFlag = (c) => ({ es: ICONS.flagES, ic: ICONS.flagES, pt: ICONS.flagPT, gr: ICONS.flagGR, it: ICONS.flagIT }[c] || ICONS.flagES);
+
+  const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+
+  function toast(msg, kind = 'ok') {
+    const box = document.getElementById('toasts');
+    const el = document.createElement('div');
+    el.className = `toast ${kind}`;
+    el.setAttribute('role', kind === 'error' ? 'alert' : 'status');
+    el.innerHTML = `${kind === 'error' ? ICONS.alert : ICONS.checkCircle}<span>${esc(msg)}</span>`;
+    box.appendChild(el);
+    setTimeout(() => {
+      el.classList.add('out');
+      el.addEventListener('animationend', () => el.remove(), { once: true });
+    }, kind === 'error' ? 5000 : 3200);
+  }
+
+  function fmtDate(iso) {
+    if (!iso) return '';
+    const d = new Date(iso);
+    const p = (n) => String(n).padStart(2, '0');
+    return `${p(d.getDate())}-${p(d.getMonth() + 1)}-${d.getFullYear()} | ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;
+  }
+
+  function debounce(fn, ms = 250) {
+    let t;
+    return (...args) => { clearTimeout(t); t = setTimeout(() => fn(...args), ms); };
+  }
+
+  function readFileDataUrl(file) {
+    return new Promise((res, rej) => {
+      const r = new FileReader();
+      r.onload = () => res(r.result);
+      r.onerror = () => rej(r.error);
+      r.readAsDataURL(file);
+    });
+  }
+
+  function formatBytes(bytes) {
+    if (bytes < 1024) return `${bytes} B`;
+    if (bytes < 1024 * 1024) return `${Math.round(bytes / 1024)} KB`;
+    return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+  }
+
+  function closeBoModal() {
+    document.getElementById('modal-root').innerHTML = '';
+  }
+
+  /* ----------------------------------------------------------------
+     Login BackOffice
+     ---------------------------------------------------------------- */
+  function renderBoLogin(root, onSuccess) {
+    root.innerHTML = `
+      <header class="topbar"><span class="brand">${ICONS.logo}<span>BackOffice Microsite</span></span></header>
+      <div class="auth-wrap">
+        <div class="wm">${ICONS.watermark}</div>
+        <form class="card auth-card" novalidate>
+          <h1>Iniciar sesión</h1>
+          <p>Accede con tu usuario del BackOffice.</p>
+          <div class="field">
+            <label for="lg-email">Email</label>
+            <input class="input" id="lg-email" name="email" type="email" autocomplete="username" value="admin@recordrentacar.com" required>
+          </div>
+          <div class="field">
+            <label for="lg-pass">Contraseña</label>
+            <input class="input" id="lg-pass" name="password" type="password" autocomplete="current-password" value="admin1234" required>
+          </div>
+          <div class="form-error" role="alert" hidden></div>
+          <button class="btn btn-primary" type="submit">Iniciar sesión</button>
+        </form>
+      </div>`;
+    const form = root.querySelector('form');
+    const err = form.querySelector('.form-error');
+    const btn = form.querySelector('button[type=submit]');
+    form.email.focus();
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      err.hidden = true;
+      const email = form.email.value.trim();
+      const pass = form.password.value;
+      if (!email || !pass) {
+        err.textContent = 'Escribe tu email y tu contraseña para entrar.';
+        err.hidden = false;
+        return;
+      }
+      btn.disabled = true;
+      btn.textContent = 'Entrando…';
+      try {
+        const { user } = await api.login(email, pass);
+        onSuccess(user);
+      } catch (ex) {
+        err.innerHTML = esc(ex.message);
+        err.hidden = false;
+        btn.disabled = false;
+        btn.textContent = 'Iniciar sesión';
+        form.password.select();
+      }
+    });
+  }
+
+  /* ----------------------------------------------------------------
+     Users Management
+     ---------------------------------------------------------------- */
+  const roleLabel = (id) => ROLES.find(r => r.id === id)?.label || id;
+  const statusLabel = (id) => STATUSES.find(s => s.id === id)?.label || id;
+  const optionsHtml = (list, sel, empty) =>
+    (empty !== undefined ? `<option value="">${empty}</option>` : '') +
+    list.map(x => `<option value="${x.id}"${x.id === sel ? ' selected' : ''}>${esc(x.label)}</option>`).join('');
+
+  let filtersOpen = false;
+  const userFilters = { id: '', email: '', status: '', role: '' };
+
+  function renderUsersList(main) {
+    main.innerHTML = `
+      <div class="page-head">
+        <h1>Usuarios</h1>
+        <a class="btn btn-outline-red" href="/login/usuarios/nuevo" data-link>Añadir nuevo</a>
+      </div>
+      <div class="page-body">
+        <section class="card compact">
+          <button class="collapse-head" type="button" aria-expanded="${filtersOpen}" aria-controls="filters-body">
+            <span>Filtros</span>${ICONS.chevron}
+          </button>
+          <div class="collapse-body" id="filters-body" ${filtersOpen ? '' : 'hidden'}>
+            <div class="form-grid">
+              <div class="field"><label for="f-id">Id</label><input class="input" id="f-id" name="id" inputmode="numeric" value="${esc(userFilters.id)}"></div>
+              <div class="field"><label for="f-email">Email</label><input class="input" id="f-email" name="email" value="${esc(userFilters.email)}"></div>
+              <div class="field"><label for="f-status">Estado</label><select class="select" id="f-status" name="status">${optionsHtml(STATUSES, userFilters.status, '')}</select></div>
+              <div class="field"><label for="f-role">Tipo</label><select class="select" id="f-role" name="role">${optionsHtml(ROLES, userFilters.role, '')}</select></div>
+            </div>
+          </div>
+        </section>
+        <section class="card" style="margin-top:32px">
+          <h2 class="card-title red">Listado</h2>
+          <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th style="width:8%">Id</th><th>Email</th><th style="width:13%">Permisos</th><th style="width:13%">Estado</th><th style="width:16%">Fecha de creación</th><th style="width:15%">Acciones</th></tr></thead>
+              <tbody data-rows><tr><td colspan="6"><div class="skeleton" style="height:120px"></div></td></tr></tbody>
+            </table>
+          </div>
+        </section>
+      </div>`;
+    const head = main.querySelector('.collapse-head');
+    const body = main.querySelector('#filters-body');
+    head.addEventListener('click', () => {
+      filtersOpen = !filtersOpen;
+      head.setAttribute('aria-expanded', String(filtersOpen));
+      body.hidden = !filtersOpen;
+    });
+    const tbody = main.querySelector('[data-rows]');
+    let seq = 0;
+    const load = async () => {
+      const mySeq = ++seq;
+      try {
+        const { users } = await api.users(userFilters);
+        if (mySeq !== seq) return;
+        tbody.innerHTML = users.length
+          ? users.map(u => {
+              const canDel = u.status === 'inactive' && u.id !== appState.user.id;
+              return `<tr>
+                <td>${u.id}</td>
+                <td>${esc(u.email)}</td>
+                <td>${esc(roleLabel(u.role))}</td>
+                <td>${esc(statusLabel(u.status))}</td>
+                <td>${fmtDate(u.createdAt)}</td>
+                <td><div class="actions">
+                  <a class="chip chip-blue" href="/login/usuarios/${u.id}" data-link>Editar</a>
+                  ${canDel ? `<button class="chip chip-red" type="button" data-delete="${u.id}" data-email="${esc(u.email)}">Borrar</button>` : ''}
+                </div></td>
+              </tr>`;
+            }).join('')
+          : `<tr class="empty"><td colspan="6">${Object.values(userFilters).some(Boolean)
+              ? 'Ningún usuario coincide con estos filtros. <button class="link-btn" type="button" data-clear>Quitar filtros</button>'
+              : 'Todavía no hay usuarios. <a href="/login/usuarios/nuevo" data-link>Añade el primero</a>.'}</td></tr>`;
+      } catch (ex) {
+        tbody.innerHTML = `<tr class="empty"><td colspan="6">${esc(ex.message)}</td></tr>`;
+      }
+    };
+    const debounced = debounce(load, 250);
+    body.addEventListener('input', (e) => {
+      if (e.target.name in userFilters) {
+        userFilters[e.target.name] = e.target.value;
+        debounced();
+      }
+    });
+    tbody.addEventListener('click', async (e) => {
+      if (e.target.closest('[data-clear]')) {
+        Object.keys(userFilters).forEach(k => { userFilters[k] = ''; });
+        body.querySelectorAll('input,select').forEach(el => { el.value = ''; });
+        load();
+        return;
+      }
+      const btn = e.target.closest('[data-delete]');
+      if (!btn) return;
+      const email = btn.dataset.email;
+      if (confirm(`¿Borrar el usuario ${email}? Esta acción no se puede deshacer.`)) {
+        btn.disabled = true;
+        try {
+          await api.deleteUser(btn.dataset.delete);
+          toast(`Usuario ${email} borrado.`);
+          load();
+        } catch (ex) {
+          toast(ex.message, 'error');
+          btn.disabled = false;
+        }
+      }
+    });
+    load();
+  }
+
+  async function renderUserForm(main, id) {
+    main.innerHTML = '<div class="page-head"><h1>Añadir o editar usuario</h1></div><div class="page-body"><div class="skeleton" style="height:180px;max-width:1200px"></div></div>';
+    let target = null;
+    if (id) {
+      try { target = (await api.user(id)).user; }
+      catch (ex) {
+        main.querySelector('.page-body').innerHTML = `<div class="card">${esc(ex.message)} <a href="/login/usuarios" data-link>Volver al listado</a></div>`;
+        return;
+      }
+    }
+    const isSelf = target && target.id === appState.user.id;
+    const availRoles = appState.user.role === 'superadmin' ? ROLES : ROLES.filter(r => r.id !== 'superadmin' || target?.role === 'superadmin');
+    main.querySelector('.page-body').innerHTML = `
+      <form novalidate>
+        <div class="form-grid">
+          <div class="field"><label for="u-id">Id</label><input class="input" id="u-id" disabled value="${target ? target.id : ''}"></div>
+          <div class="field"><label for="u-email">Email</label><input class="input" id="u-email" name="email" type="email" autocomplete="off" value="${esc(target?.email || '')}"><span class="err" data-err="email" hidden></span></div>
+          <div class="field"><label for="u-status">Status</label><select class="select" id="u-status" name="status"${isSelf ? ' disabled' : ''}>${optionsHtml(STATUSES, target?.status || 'active')}</select><span class="err" data-err="status" hidden></span></div>
+          <div class="field"><label for="u-created">Created At</label><input class="input" id="u-created" disabled value="${target ? fmtDate(target.createdAt) : ''}"></div>
+          <div class="field"><label for="u-pass">Contraseña</label><input class="input" id="u-pass" name="password" type="password" autocomplete="new-password">
+            <span class="hint">${target ? 'Déjala vacía para mantener la actual.' : 'Mínimo 8 caracteres.'}</span><span class="err" data-err="password" hidden></span></div>
+          <div class="field"><label for="u-role">Permisos</label><select class="select" id="u-role" name="role"${isSelf ? ' disabled' : ''}>${optionsHtml(availRoles, target?.role || 'admin')}</select><span class="err" data-err="role" hidden></span></div>
+        </div>
+        <div class="form-actions"><button class="btn btn-primary btn-wide" type="submit">${target ? 'Guardar cambios' : 'Registrar'}</button></div>
+        <div class="form-error" role="alert" hidden></div>
+      </form>`;
+    const form = main.querySelector('form');
+    const setErr = (k, msg) => {
+      const sp = form.querySelector(`[data-err="${k}"]`);
+      const el = form.elements[k];
+      if (sp) { sp.textContent = msg || ''; sp.hidden = !msg; }
+      el?.classList.toggle('invalid', !!msg);
+    };
+    form.addEventListener('input', (e) => { if (e.target.name) setErr(e.target.name, ''); });
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = form.querySelector('[type=submit]');
+      const fErr = form.querySelector('.form-error');
+      fErr.hidden = true;
+      const payload = { email: form.email.value.trim(), password: form.password.value, status: form.status.value, role: form.role.value };
+      btn.disabled = true;
+      try {
+        if (target) await api.updateUser(target.id, payload);
+        else await api.createUser(payload);
+        toast(target ? 'Usuario actualizado.' : 'Usuario registrado.');
+        navigate('/login/usuarios');
+      } catch (ex) {
+        for (const [k, m] of Object.entries(ex.fields)) setErr(k, m);
+        fErr.textContent = ex.message;
+        fErr.hidden = false;
+        btn.disabled = false;
+      }
+    });
+  }
+
+  /* ----------------------------------------------------------------
+     Existing Customizer Pages (Login & Reservas)
+     ---------------------------------------------------------------- */
+  const LOGIN_BG = window.BO_LOGIN_BG || '';
+  const pvSwitch = (k, cur, opts) => `<div class="pv-switch" role="group">${opts.map(([v, l]) => `<button type="button" class="${cur === v ? 'on' : ''}" data-pv="${k}:${v}">${l}</button>`).join('')}</div>`;
+  const searchBtnPv = (T) => `<button class="pv-btn" type="button" tabindex="-1">${T('searchButton', 'booking-results')}</button>`;
+  function linkify(txt, targets) {
+    for (const t of targets) {
+      const idx = txt.toLowerCase().indexOf(t.toLowerCase());
+      if (idx >= 0) return `${txt.slice(0, idx)}<a href="#" tabindex="-1" onclick="return false">${txt.slice(idx)}</a>`;
+    }
+    return txt;
+  }
+
+  const PREVIEWS = {
+    'login-visual': ({ T, V, ctx }) => {
+      const m = ctx.pv.mode || 'desktop';
+      const bg = (m === 'mobile' && V('mobileImage')) || V('desktopImage') || LOGIN_BG;
+      const sw = pvSwitch('mode', m, [['desktop', 'Desktop'], ['mobile', 'Mobile'], ['mosy', 'Origen Mosy'], ['recordnet', 'Origen Recordnet']]);
+      if (m === 'mosy' || m === 'recordnet') {
+        const active = V(`${m}Active`);
+        const icon = V(`${m}Icon`);
+        const card = active
+          ? `<div class="pv-card pv-welcome">
+              <span class="pv-tag">Origen ${m === 'mosy' ? 'Mosy' : 'Recordnet'}</span>
+              ${icon ? `<img class="pv-ico" src="${esc(icon)}" alt="">` : `<span style="color:var(--red);display:block;width:30px">${ICONS.welcome}</span>`}
+              <h4>${T(`${m}Title`)}</h4>
+              <p>${T(`${m}Description`)}</p>
+              ${m === 'mosy'
+                ? `<div class="pv-note">${V('mosyNoteIcon') ? `<img class="svg-preview" src="${esc(V('mosyNoteIcon'))}" alt="">` : `<span style="width:18px;color:var(--red)">${ICONS.lock}</span>`}<span>${T('mosyNote')}</span></div>`
+                : `<ul>${T('recordnetRequestedData').split('\n').filter(x => x.trim()).map(x => `<li>${x}</li>`).join('')}</ul><button class="pv-btn" type="button" tabindex="-1">${T('recordnetCta')}</button>`}
+            </div>`
+          : `<div class="pv-card pv-welcome"><p><b>Mensaje desactivado.</b> Los usuarios que lleguen desde ${m === 'mosy' ? 'Mosy' : 'Recordnet'} no lo verán.</p></div>`;
+        return `<div class="stage photo" style="background-image:url('${esc(bg)}')">${sw}${card}</div>`;
+      }
+      const w = m === 'mobile' ? 'max-width:300px;margin:0 auto;' : '';
+      return `<div class="stage photo" style="background-image:url('${esc(bg)}');${w}">
+        ${sw}
+        <div class="pv-card pv-login">
+          <h3>${T('formTitle')}</h3>
+          <div class="pv-input">${T('emailText')}</div>
+          <div class="pv-input">${T('passwordText')}${ICONS.eyeOutline}</div>
+          <div class="pv-check"><i>${ICONS.check}</i>${T('keepConnectedText')}</div>
+          <button class="pv-btn" type="button" tabindex="-1">${T('loginButtonText')}</button>
+          <div class="pv-link">${T('forgotLinkText')}</div>
+        </div>
+      </div>`;
+    },
+    'login-recovery': ({ T, ctx }) => {
+      const bg = ctx.all['login-visual']?.desktopImage || LOGIN_BG;
+      return `<div class="stage photo dim" style="background-image:url('${esc(bg)}')">
+        <div class="pv-card pv-modal">
+          <span class="x">${ICONS.close}</span>
+          <div class="lock">${ICONS.lock}</div>
+          <h3>${T('title')}</h3>
+          <p>${T('description')}</p>
+          <div class="mail">${T('email')}</div>
+        </div>
+      </div>`;
+    },
+    'booking-search': ({ T }) => `<div class="stage"><div class="pv-card pv-search"><h3>${T('title')}</h3><p>${T('description')}</p><div class="pv-input">Ej: 8293713-1</div><button class="pv-btn" type="button" tabindex="-1" style="padding:10px 32px;font-size:15px">${T('button')}</button></div></div>`,
+    'booking-results': ({ T }) => {
+      const sample = [['784034158-1', 'closed', 'Jose Carlos De Aguiar Caldeira', 'Tenerife'], ['784034158-2', 'open', 'Darius Valeckas', 'Lanzarote'], ['784034160-1', 'canceled', 'Bartosz Krawczyz', 'Milán Bérgamo'], ['784034161-1', 'noshow', 'Laura Gómez Ruiz', 'Palma']];
+      const map = { open: 'Open', canceled: 'Canceled', noshow: 'NoShow', closed: 'Closed' };
+      return `<div class="stage"><div class="pv-card pv-results"><table class="pv-table"><thead><tr><th>${T('bookingNumber')}</th><th>Estado</th><th>${T('clientName')}</th><th>${T('pickupDate')}</th><th>${T('returnDate')}</th><th>${T('branch')}</th><th></th></tr></thead><tbody>${sample.map(([r, st, n, b]) => `<tr><td class="pv-ref">${r}</td><td><span class="pv-status st-${st}">${T(`status${map[st]}`)} ${ICONS.info}</span></td><td>${n}</td><td>06-01-2025<br>17:00:00</td><td>08-01-2025<br>17:00:00</td><td>${b}</td><td><button class="pv-btn sm" type="button" tabindex="-1">${T('viewButton')}</button></td></tr>`).join('')}</tbody></table></div>${searchBtnPv(T)}</div>`;
+    },
+    'booking-detail': ({ T }) => `<div class="stage"><div class="pv-card pv-doc pv-booking"><div class="pv-doc-head"><div><strong>${T('bookingText')}: <span class="ref">RR 4RBQ</span></strong><span>${T('brokerText')}:</span></div><span class="pv-badge green">${T('statusClosed', 'booking-results')}</span></div><div class="pv-doc-body"><p class="pv-sec">${T('infoText')}</p><div class="pv-grid"><div class="pv-kv full"><small>${T('clientName')}</small><b>Bartosz Krawczyz</b></div><div class="pv-kv"><small>ACRISS</small><b>MBMH</b></div><div class="pv-kv"><small>Sell Code</small><b>BKG-PP</b></div><div class="pv-kv"><small>${T('pickupBranch')}</small><b>Milán Bérgamo (BGY)</b></div><div class="pv-kv"><small>${T('returnBranch')}</small><b>Milán Bérgamo (BGY)</b></div></div><p class="pv-terms">${linkify(T('terms'), ['Términos y Condiciones', 'Terms and Conditions'])}</p></div></div>${searchBtnPv(T)}</div>`,
+    'booking-contract': ({ T }) => `<div class="stage"><div class="pv-booking" style="width:min(480px,100%)"><div class="pv-section-card" style="display:flex;justify-content:space-between;align-items:center"><strong style="font-size:13px">${T('contractText')}: <span style="color:var(--red)">CON-BGY-998234</span></strong><span class="pv-badge green">${T('statusClosed', 'booking-results')}</span></div></div>${searchBtnPv(T)}</div>`,
+    'booking-charges': ({ T }) => `<div class="stage"><div class="pv-card pv-doc"><div class="pv-doc-body"><p class="pv-sub">${T('chargesTitle')}</p></div></div>${searchBtnPv(T)}</div>`,
+    'booking-invoices': ({ T }) => `<div class="stage"><div class="pv-card pv-doc"><div class="pv-doc-head"><strong>${T('billingText')}: <span class="ref">784034158-1</span></strong></div></div>${searchBtnPv(T)}</div>`,
+    'booking-damages': ({ T }) => `<div class="stage"><div class="pv-card pv-doc"><div class="pv-doc-head"><strong>${T('damagesText')}: <span class="ref">784034158-1</span></strong></div></div>${searchBtnPv(T)}</div>`,
+    'booking-annexes': ({ T }) => `<div class="stage"><div class="pv-card pv-doc"><div class="pv-doc-head"><strong>${T('title')}: <span class="ref">784034158-1</span></strong></div></div>${searchBtnPv(T)}</div>`
+  };
+
+  function renderPreview(pageId, ctx) {
+    const T = (k, pid = pageId) => {
+      const m = pid === pageId ? ctx.values : ctx.all[pid];
+      return esc(m?.[k]?.[ctx.previewLang] ?? '');
+    };
+    const V = (k) => ctx.values[k];
+    const fn = PREVIEWS[pageId];
+    return fn ? `<div class="pv">${fn({ T, V, ctx })}</div>` : '';
+  }
+
+  const SECTION_TABS = {
+    login: [
+      { href: '/login/personalizar/visual', label: 'Visual Login', pages: ['login-visual'] },
+      { href: '/login/personalizar/recuperacion', label: 'Modal recuperación contraseña', pages: ['login-recovery'] }
+    ],
+    reservas: [
+      { href: '/reservas/personalizar/buscador', label: 'Modal buscador de reserva', pages: ['booking-search'] },
+      { href: '/reservas/personalizar/resultados', label: 'Página lista de resultados', pages: ['booking-results'] },
+      { href: '/reservas/personalizar/ver-reserva/detalle', label: 'Página “ver reserva”', pages: BOOKING_SUBS.map(x => x.page) }
+    ]
+  };
+
+  async function renderCustomizer(main, pageId) {
+    const wrap = document.createElement('div');
+    main.replaceChildren(wrap);
+    const page = PAGES[pageId];
+    wrap.innerHTML = `<div class="page-head"><h1>${esc(page.title)}</h1></div><div class="page-body"><div class="skeleton" style="height:420px"></div></div>`;
+    if (!appState.config) {
+      try { appState.config = await api.config(); }
+      catch (ex) { wrap.querySelector('.page-body').innerHTML = `<div class="card">${esc(ex.message)}</div>`; return; }
+    }
+    if (!wrap.isConnected) return;
+    const ctx = {
+      pageId,
+      page,
+      saved: structuredClone(appState.config.pages[pageId]),
+      values: structuredClone(appState.config.pages[pageId]),
+      langs: {},
+      previewLang: 'es',
+      pv: {},
+      all: appState.config.pages
+    };
+    const allCards = [...page.cards, ...(page.after ? page.after.cards : [])];
+    allCards.forEach(c => { ctx.langs[c.id] = 'es'; });
+    const isDirty = () => JSON.stringify(ctx.values) !== JSON.stringify(ctx.saved);
+    const guard = () => !isDirty() || confirm('Tienes cambios sin guardar. ¿Quieres salir y descartarlos?');
+    guard.dirty = isDirty;
+    appState.leaveGuard = guard;
+
+    const renderAll = () => {
+      const pTabs = SECTION_TABS[page.section].map(t => {
+        const act = t.pages.includes(pageId);
+        return `<a class="pill-tab ${act ? 'active' : ''}" href="${t.href}" data-link>${esc(t.label)}</a>`;
+      }).join('');
+      const sTabs = page.sub
+        ? `<nav class="line-tabs">${BOOKING_SUBS.map(s => `<a class="line-tab ${s.page === pageId ? 'active' : ''}" href="/reservas/personalizar/ver-reserva/${s.sub}" data-link>${esc(s.label)}</a>`).join('')}</nav>`
+        : '';
+      const cardsHtml = page.cards.map(renderCard).join('');
+      const pvHtml = `<section class="card preview-card"><div class="preview-head"><h2>Vista previa en vivo</h2>${ICONS.eye}</div><div data-preview></div></section>`;
+      const mainGrid = page.layout === 'side' ? `<div class="side-layout"><div class="stack">${cardsHtml}</div>${pvHtml}</div>` : `<div class="stack">${cardsHtml}${pvHtml}</div>`;
+      const afterHtml = page.after
+        ? `<section class="card" style="margin-top:40px"><h2 class="card-title">${esc(page.after.title)}</h2><div class="stack">${page.after.cards.map(renderCard).join('')}</div></section>`
+        : '';
+      wrap.innerHTML = `
+        <div class="page-head"><h1>${esc(page.title)}</h1></div>
+        <div class="page-body">
+          <nav class="pill-tabs">${pTabs}</nav>
+          ${sTabs}
+          ${mainGrid}
+          ${afterHtml}
+          <div class="page-actions ${page.after ? 'center' : ''}">
+            <button class="btn btn-outline btn-wide" type="button" data-cancel>Cancelar</button>
+            <button class="btn btn-primary btn-wide" type="button" data-save>Guardar cambios</button>
+          </div>
+        </div>
+        <input type="file" hidden data-file>`;
+      updatePreview();
+    };
+
+    const renderCard = (card) => {
+      const lang = ctx.langs[card.id];
+      let hasLangBar = false;
+      const items = [];
+      const needsLang = (f) => f.i18n || (f.type === 'group' && f.fields.some(x => x.i18n));
+      for (const f of card.fields) {
+        if (f.type === 'toggle') continue;
+        if (!hasLangBar && needsLang(f)) {
+          items.push(`<div class="lang-toggle">${['es', 'en'].map(l => `<button type="button" class="lang-btn ${l === lang ? 'active' : ''}" data-lang="${l}" data-card-id="${card.id}">${l === 'es' ? ICONS.flagES : ICONS.flagEN}${l.toUpperCase()}</button>`).join('')}</div>`);
+          hasLangBar = true;
+        }
+        items.push(renderField(f, lang, card));
+      }
+      const tk = card.toggleKey;
+      const on = tk ? !!ctx.values[tk] : true;
+      const tBtn = tk ? `<button class="active-toggle" type="button" aria-pressed="${on}" data-toggle="${tk}"><span class="tick">${on ? ICONS.check : ''}</span>${on ? 'Activo' : 'Inactivo'}</button>` : '';
+      return `<section class="card ${card.variant === 'sub' ? 'sub' : ''} ${on ? '' : 'off'}" data-card="${card.id}"><h${card.variant === 'sub' ? 3 : 2} class="card-title">${esc(card.title)}${tBtn}</h${card.variant === 'sub' ? 3 : 2}><div class="fields" style="--cols:${card.cols || 3}">${items.join('')}</div></section>`;
+    };
+
+    const renderField = (f, lang, card) => {
+      if (f.type === 'heading') return `<h3 class="field-heading">${esc(f.label)}</h3>`;
+      if (f.type === 'divider') return '<hr class="field-divider">';
+      if (f.type === 'group') return `<div class="box-group"><span class="field-label">${esc(f.label)}</span><div class="box" style="--gcols:${f.cols}">${f.fields.map(x => renderField(x, lang, card)).join('')}</div></div>`;
+      const id = `f-${card.id}-${f.key}`;
+      const sp = f.span ? `span-${f.span === (card.cols || 3) ? 'all' : f.span}` : '';
+      if (f.type === 'image') {
+        const val = ctx.values[f.key];
+        return `<div class="field ${sp}"><span class="field-label">${esc(f.label)}</span><button type="button" class="upload" data-upload="${f.key}" data-kind="image">${val ? `<img src="${esc(val)}" alt=""><span class="upload-over">Cambiar imagen</span>` : `${ICONS.cloud}<span>Subir (.jpg/.png)</span>`}</button>${val ? `<div class="upload-actions"><button class="link-btn" type="button" data-reset="${f.key}">Quitar imagen</button></div>` : ''}</div>`;
+      }
+      if (f.type === 'svg') {
+        const val = ctx.values[f.key];
+        return `<div class="field span-all"><div class="svg-row ${f.light ? 'light' : ''}"><span class="field-label">${esc(f.label)}</span>${val ? `<img class="svg-preview" src="${esc(val)}" alt="">` : ''}<button type="button" class="svg-chip" data-upload="${f.key}" data-kind="svg">Subir .svg</button><button type="button" class="link-btn" data-reset="${f.key}">restablecer</button></div></div>`;
+      }
+      const val = ctx.values[f.key]?.[lang] ?? '';
+      const lbl = f.label ? `<label for="${id}">${esc(f.label)}</label>` : '';
+      const inp = f.type === 'textarea'
+        ? `<textarea class="textarea control" id="${id}" rows="${f.rows || 3}" data-key="${f.key}">${esc(val)}</textarea>`
+        : `<input class="input control" id="${id}" data-key="${f.key}" value="${esc(val)}">`;
+      return `<div class="field ${sp} ${f.half ? 'half' : ''}">${lbl}${f.dot ? `<div class="with-dot">${inp}<span class="dot dot-${f.dot}"></span></div>` : inp}</div>`;
+    };
+
+    const updatePreview = () => {
+      const slot = wrap.querySelector('[data-preview]');
+      if (slot) slot.innerHTML = renderPreview(pageId, ctx);
+    };
+
+    const refreshCard = (cid) => {
+      const c = allCards.find(x => x.id === cid);
+      const el = wrap.querySelector(`[data-card="${cid}"]`);
+      if (c && el) el.outerHTML = renderCard(c);
+    };
+
+    wrap.addEventListener('input', (e) => {
+      const k = e.target.dataset?.key;
+      if (!k) return;
+      const cid = e.target.closest('[data-card]').dataset.card;
+      const l = ctx.langs[cid];
+      ctx.values[k] = { ...ctx.values[k], [l]: e.target.value };
+      ctx.previewLang = l;
+      updatePreview();
+    });
+
+    let pendingUpload = null;
+    wrap.addEventListener('click', async (e) => {
+      const btn = e.target.closest('button');
+      if (!btn || !wrap.contains(btn)) return;
+      if (btn.dataset.lang) {
+        ctx.langs[btn.dataset.cardId] = btn.dataset.lang;
+        ctx.previewLang = btn.dataset.lang;
+        refreshCard(btn.dataset.cardId);
+        updatePreview();
+      } else if (btn.dataset.toggle) {
+        ctx.values[btn.dataset.toggle] = !ctx.values[btn.dataset.toggle];
+        refreshCard(btn.closest('[data-card]').dataset.card);
+        updatePreview();
+      } else if (btn.dataset.upload) {
+        pendingUpload = { key: btn.dataset.upload, kind: btn.dataset.kind };
+        const inp = wrap.querySelector('[data-file]');
+        inp.accept = btn.dataset.kind === 'svg' ? '.svg,image/svg+xml' : '.jpg,.jpeg,.png,image/png,image/jpeg';
+        inp.value = '';
+        inp.click();
+      } else if (btn.dataset.reset) {
+        ctx.values[btn.dataset.reset] = '';
+        refreshCard(btn.closest('[data-card]').dataset.card);
+        updatePreview();
+      } else if (btn.dataset.pv) {
+        const [k, v] = btn.dataset.pv.split(':');
+        ctx.pv[k] = v === 'toggle' ? !ctx.pv[k] : v;
+        updatePreview();
+      } else if (btn.hasAttribute('data-cancel')) {
+        if (!isDirty()) { toast('No hay cambios que descartar.'); return; }
+        if (confirm('¿Descartar los cambios sin guardar?')) { ctx.values = structuredClone(ctx.saved); renderAll(); }
+      } else if (btn.hasAttribute('data-save')) {
+        btn.disabled = true;
+        btn.textContent = 'Guardando…';
+        try {
+          const { values } = await api.saveConfig(pageId, ctx.values);
+          ctx.saved = structuredClone(values);
+          ctx.values = structuredClone(values);
+          appState.config.pages[pageId] = structuredClone(values);
+          toast('¡Cambios guardados y publicados con éxito!');
+        } catch (ex) {
+          toast(ex.message, 'error');
+        }
+        btn.disabled = false;
+        btn.textContent = 'Guardar cambios';
+      }
+    });
+
+    wrap.addEventListener('change', async (e) => {
+      if (!e.target.matches('[data-file]') || !pendingUpload) return;
+      const file = e.target.files[0];
+      if (!file) return;
+      const { key, kind } = pendingUpload;
+      pendingUpload = null;
+      try {
+        const { url } = await api.upload(await readFileDataUrl(file), kind);
+        ctx.values[key] = url;
+        const cid = wrap.querySelector(`[data-upload="${key}"]`)?.closest('[data-card]')?.dataset.card;
+        if (cid) refreshCard(cid);
+        updatePreview();
+      } catch (ex) {
+        toast(ex.message, 'error');
+      }
+    });
+
+    renderAll();
+  }
+
+  /* ----------------------------------------------------------------
+     MODULE: "Información para partners"
+     Comunicados (con categorías editables) · Oficinas y horarios ·
+     Ficha vehículos (ACRISS) · Términos y condiciones
+     ---------------------------------------------------------------- */
+  const INFO_SUBS = [
+    { sub: 'comunicados', label: 'Comunicados' },
+    { sub: 'oficinas', label: 'Oficinas y horarios' },
+    { sub: 'flota', label: 'Ficha vehículos (ACRISS)' },
+    { sub: 'terminos', label: 'Términos y condiciones' }
+  ];
+
+  const URL_RE = /^(https?:\/\/[^\s.]+\.[^\s]+|\/[^\s]*)$/i;
+  const MONTHS_SHORT = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
+  const todayIso = () => new Date().toISOString().slice(0, 10);
+  const fmtShort = (iso) => {
+    const m = String(iso || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    return m ? `${m[3]} ${MONTHS_SHORT[Number(m[2]) - 1]} ${m[1]}` : esc(iso || '—');
+  };
+  const flagFor = (key) => ({ es: ICONS.flagES, pt: ICONS.flagPT, gr: ICONS.flagGR, it: ICONS.flagIT }[key]
+    || '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7.5" fill="#e6e6e6"/><path d="M1 8h14M8 1c2.4 2.2 2.4 11.8 0 14M8 1c-2.4 2.2-2.4 11.8 0 14" stroke="#999" fill="none"/></svg>');
+
+  const catBadge = (cat, lang = 'es') => cat
+    ? `<span class="cat-badge cat-${esc(cat.color)}">${(CAT_ICONS[cat.icon] || CAT_ICONS.info).svg}${esc(cat.nombre[lang] || cat.nombre.es)}</span>`
+    : '<span class="cat-badge cat-grey">Sin categoría</span>';
+
+  const switchHtml = (on, attrs, label) =>
+    `<button type="button" class="switch" role="switch" aria-checked="${on ? 'true' : 'false'}" aria-label="${esc(label)}" ${attrs}><span></span></button>`;
+
+  const linkChip = (url, newTab = true) => url
+    ? `<a class="link-chip" href="${esc(url)}" ${newTab ? 'target="_blank" rel="noopener"' : ''} title="${esc(url)}">${ICONS.link}<span>${esc(url.replace(/^https?:\/\//, ''))}</span></a>`
+    : '<span class="warn-chip">Sin enlace</span>';
+
+  const pdfChip = (name) => `<span class="svg-chip">${ICONS.pdf}${esc(name)}</span>`;
+
+  let infoUiState = {
+    branchCountry: 'es',
+    commFilter: 'all'
+  };
+
+  /* Modal genérico: cabecera, formulario, pie; Escape y clic fuera cierran; foco al primer campo. */
+  function openInfoModal({ title, formId, body, submitLabel, onMount, onSubmit, wide = false }) {
+    const modalRoot = document.getElementById('modal-root');
+    const opener = document.activeElement;
+    modalRoot.innerHTML = `
+      <div class="bo-modal-backdrop" data-close-bg>
+        <div class="bo-modal ${wide ? 'wide' : ''}" role="dialog" aria-modal="true" aria-labelledby="${formId}-title">
+          <div class="bo-modal-head">
+            <h2 id="${formId}-title">${title}</h2>
+            <button type="button" class="bo-modal-close" data-close aria-label="Cerrar">${ICONS.close}</button>
+          </div>
+          <form class="bo-modal-body" id="${formId}" novalidate>${body}</form>
+          <div class="bo-modal-foot">
+            <button type="button" class="btn btn-outline" data-close>Cancelar</button>
+            <button type="submit" form="${formId}" class="btn btn-primary">${esc(submitLabel)}</button>
+          </div>
+        </div>
+      </div>`;
+    const close = () => {
+      document.removeEventListener('keydown', onKey);
+      closeBoModal();
+      if (opener && opener.isConnected) opener.focus();
+    };
+    const onKey = (ev) => { if (ev.key === 'Escape') close(); };
+    document.addEventListener('keydown', onKey);
+    modalRoot.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', close));
+    modalRoot.querySelector('[data-close-bg]').addEventListener('mousedown', (ev) => { if (ev.target.hasAttribute('data-close-bg')) close(); });
+    const form = modalRoot.querySelector(`#${formId}`);
+    // Validación de URLs al salir del campo; el error se limpia al corregir
+    form.querySelectorAll('[data-url]').forEach(inp => {
+      const check = () => {
+        const v = inp.value.trim();
+        const bad = v && !URL_RE.test(v);
+        inp.classList.toggle('invalid', !!bad);
+        const err = inp.parentElement.querySelector('.err');
+        if (err) err.textContent = bad ? 'Escribe una dirección completa (https://…) o una ruta interna que empiece por /.' : '';
+        return !bad;
+      };
+      inp.addEventListener('blur', check);
+      inp.addEventListener('input', () => { if (inp.classList.contains('invalid')) check(); });
+      inp._check = check;
+    });
+    form.addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      let ok = true;
+      form.querySelectorAll('[data-url]').forEach(inp => { if (!inp.closest('[hidden]') && !inp._check()) ok = false; });
+      form.querySelectorAll('[required]').forEach(inp => {
+        const empty = !inp.value.trim() && !inp.closest('[hidden]');
+        inp.classList.toggle('invalid', empty);
+        const err = inp.parentElement.querySelector('.err');
+        if (err && empty) err.textContent = 'Este campo es obligatorio.';
+        if (empty) ok = false;
+      });
+      if (!ok) { form.querySelector('.invalid')?.focus(); return; }
+      const done = await onSubmit(new FormData(form), form);
+      if (done !== false) close();
+    });
+    form.querySelectorAll('[required]').forEach(inp => inp.addEventListener('input', () => {
+      if (inp.value.trim()) { inp.classList.remove('invalid'); const err = inp.parentElement.querySelector('.err'); if (err) err.textContent = ''; }
+    }));
+    onMount?.(form, modalRoot);
+    form.querySelector('input:not([type=hidden]):not([type=checkbox]):not([type=radio]), select, textarea')?.focus();
+  }
+
+  /* Bloque reutilizable para subir un PDF dentro de un modal. */
+  function pdfBoxHtml(state, hint) {
+    return `
+      <div class="pdf-upload-box ${state.pdfName ? 'has-file' : ''}" data-pdf-box>
+        <div class="pdf-file-meta">
+          <div class="pdf-badge-ico">PDF</div>
+          <div class="pdf-file-info">
+            <strong>${state.pdfName ? esc(state.pdfName) : 'Ningún PDF adjunto'}</strong>
+            <span>${state.pdfName ? `Tamaño: ${esc(state.pdfSize || '—')}` : esc(hint)}</span>
+          </div>
+        </div>
+        <div class="pdf-actions">
+          <button type="button" class="btn btn-outline-red" data-pick-pdf>${state.pdfName ? 'Sustituir PDF' : 'Subir PDF'}</button>
+          ${state.pdfName ? '<button type="button" class="link-btn" data-remove-pdf>Quitar PDF</button>' : ''}
+        </div>
+        <input type="file" accept=".pdf,application/pdf" hidden data-pdf-input>
+      </div>`;
+  }
+  function bindPdfBox(container, state, hint, onChange) {
+    const mount = () => {
+      const box = container.querySelector('[data-pdf-box]');
+      const inp = box.querySelector('[data-pdf-input]');
+      box.querySelector('[data-pick-pdf]').addEventListener('click', () => inp.click());
+      box.querySelector('[data-remove-pdf]')?.addEventListener('click', () => {
+        state.pdfName = ''; state.pdfSize = ''; state.pdfData = '';
+        box.outerHTML = pdfBoxHtml(state, hint); mount(); onChange?.();
+      });
+      inp.addEventListener('change', async (ev) => {
+        const f = ev.target.files[0];
+        if (!f) return;
+        try {
+          const dataUrl = await readFileDataUrl(f);
+          const res = await api.uploadPdf(dataUrl, f.name, formatBytes(f.size));
+          state.pdfName = res.fileName; state.pdfSize = res.fileSize; state.pdfData = res.url;
+          toast(`PDF "${f.name}" cargado.`);
+          container.querySelector('[data-pdf-box]').outerHTML = pdfBoxHtml(state, hint); mount(); onChange?.();
+        } catch (ex) { toast(ex.message, 'error'); }
+      });
+    };
+    mount();
+  }
+
+  const fieldText = (name, label, value, opts = {}) => `
+    <div class="field ${opts.span ? 'span-all' : ''}">
+      <label for="f-${name}">${esc(label)}${opts.required ? '' : opts.optional ? ' <span class="opt">(opcional)</span>' : ''}</label>
+      <input class="input" id="f-${name}" name="${name}" ${opts.required ? 'required' : ''} ${opts.url ? 'data-url inputmode="url" autocomplete="off"' : ''} ${opts.type ? `type="${opts.type}"` : ''} ${opts.maxlength ? `maxlength="${opts.maxlength}"` : ''} placeholder="${esc(opts.placeholder || '')}" value="${esc(value ?? '')}">
+      ${opts.hint ? `<span class="hint">${esc(opts.hint)}</span>` : ''}
+      <span class="err" aria-live="polite"></span>
+    </div>`;
+  const fieldArea = (name, label, value, opts = {}) => `
+    <div class="field span-all">
+      <label for="f-${name}">${esc(label)}${opts.optional ? ' <span class="opt">(opcional)</span>' : ''}</label>
+      <textarea class="textarea" id="f-${name}" name="${name}" rows="${opts.rows || 3}" ${opts.required ? 'required' : ''}>${esc(value ?? '')}</textarea>
+      <span class="err" aria-live="polite"></span>
+    </div>`;
+  const fieldCheck = (name, label, checked, hint = '') => `
+    <label class="check-field">
+      <input type="checkbox" name="${name}" ${checked ? 'checked' : ''}>
+      <span><strong>${esc(label)}</strong>${hint ? `<small>${esc(hint)}</small>` : ''}</span>
+    </label>`;
+
+  async function renderInfoSection(main, sub = 'comunicados') {
+    const wrap = document.createElement('div');
+    main.replaceChildren(wrap);
+    wrap.innerHTML = `<div class="page-head"><h1>Información para partners</h1></div><div class="page-body"><div class="skeleton" style="height:400px"></div></div>`;
+
+    if (!appState.info) {
+      try { appState.info = (await api.getInfo()).info; }
+      catch (ex) { wrap.querySelector('.page-body').innerHTML = `<div class="card">${esc(ex.message)}</div>`; return; }
+    }
+    if (!wrap.isConnected) return;
+
+    const info = appState.info;
+    const rerender = () => renderInfoSection(main, sub);
+
+    const persistInfo = async (msg = 'Cambios guardados y publicados en la microsite.') => {
+      try {
+        const res = await api.saveInfo(info);
+        appState.info = res.info;
+        toast(msg);
+        return true;
+      } catch (ex) {
+        toast(ex.message, 'error');
+        return false;
+      }
+    };
+
+    const navHtml = `<nav class="pill-tabs" aria-label="Información para partners">${INFO_SUBS.map(s =>
+      `<a class="pill-tab ${s.sub === sub ? 'active' : ''}" href="/informacion/${s.sub}" data-link>${esc(s.label)}</a>`
+    ).join('')}</nav>`;
+
+    /* Cabecera de la sección tal como se ve en la microsite (título + descripción ES/EN) */
+    const hdr = info.headers[sub] || (info.headers[sub] = structuredClone(DEFAULT_SECTION_HEADERS[sub]));
+    const headerCardHtml = `
+      <section class="card" style="margin-top:32px">
+        <h2 class="card-title red">Cabecera de la sección en la microsite</h2>
+        <p class="card-hint">Título y texto que aparecen sobre el listado en la pestaña «${esc(INFO_SUBS.find(s => s.sub === sub).label)}».</p>
+        <form data-header-form>
+          <div class="fields" style="--cols:2">
+            ${fieldText('hTitleEs', 'Título (ES)', hdr.title.es, { required: true })}
+            ${fieldText('hTitleEn', 'Título (EN)', hdr.title.en)}
+            ${fieldText('hSubEs', 'Descripción (ES)', hdr.subtitle.es, { optional: true })}
+            ${fieldText('hSubEn', 'Descripción (EN)', hdr.subtitle.en, { optional: true })}
+          </div>
+          <div class="page-actions" style="margin-top:24px"><button type="submit" class="btn btn-primary">Guardar cabecera</button></div>
+        </form>
+      </section>`;
+    const bindHeaderForm = () => {
+      wrap.querySelector('[data-header-form]').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const titleEs = fd.get('hTitleEs').trim();
+        if (!titleEs) { e.target.hTitleEs.classList.add('invalid'); e.target.hTitleEs.focus(); return; }
+        hdr.title = { es: titleEs, en: fd.get('hTitleEn').trim() || titleEs };
+        hdr.subtitle = { es: fd.get('hSubEs').trim(), en: fd.get('hSubEn').trim() || fd.get('hSubEs').trim() };
+        await persistInfo('Cabecera de la sección guardada.');
+      });
+    };
+
+    /* ================================================================
+       TAB 1: COMUNICADOS + CATEGORÍAS
+       ================================================================ */
+    if (sub === 'comunicados') {
+      const cats = info.categorias;
+      const catById = (id) => cats.find(c => c.id === id);
+      const countFor = (id) => info.comunicados.filter(c => c.categoriaId === id).length;
+      const filter = infoUiState.commFilter;
+      const visibleComms = [...info.comunicados]
+        .filter(c => filter === 'all' || c.categoriaId === Number(filter))
+        .sort((a, b) => (b.fecha || '').localeCompare(a.fecha || '') || b.id - a.id);
+
+      wrap.innerHTML = `
+        <div class="page-head">
+          <h1>Información para partners</h1>
+          <button type="button" class="btn btn-primary" data-new-comm>Nuevo comunicado</button>
+        </div>
+        <div class="page-body">
+          ${navHtml}
+          <section class="card">
+            <div class="card-head-row">
+              <h2 class="card-title red">Comunicados y avisos operativos (${info.comunicados.length})</h2>
+            </div>
+            <div class="country-pills-bo" role="group" aria-label="Filtrar por categoría">
+              <button type="button" class="country-pill-bo ${filter === 'all' ? 'active' : ''}" data-filter-cat="all"><span>Todas</span><span class="cnt">${info.comunicados.length}</span></button>
+              ${cats.map(c => `<button type="button" class="country-pill-bo ${String(c.id) === String(filter) ? 'active' : ''}" data-filter-cat="${c.id}"><span class="dot cat-dot-${esc(c.color)}"></span><span>${esc(c.nombre.es)}</span><span class="cnt">${countFor(c.id)}</span></button>`).join('')}
+            </div>
+            <div class="table-wrap">
+              <table class="table">
+                <thead><tr>
+                  <th>Publicado</th><th>Categoría</th><th>Fecha</th><th>Título (ES)</th><th>Enlace / PDF</th><th>Acciones</th>
+                </tr></thead>
+                <tbody>
+                  ${visibleComms.length ? visibleComms.map(c => {
+                    const cat = catById(c.categoriaId);
+                    return `
+                    <tr class="${c.active ? '' : 'row-off'}">
+                      <td>${switchHtml(c.active, `data-toggle-comm="${c.id}"`, `Publicar «${c.titulo.es}»`)}</td>
+                      <td>${catBadge(cat)}${cat && !cat.active ? '<br><small class="muted">Categoría oculta</small>' : ''}</td>
+                      <td>${fmtShort(c.fecha)}</td>
+                      <td class="wrap-cell"><strong>${esc(c.titulo.es)}</strong>${c.urgent ? '<br><span class="badge-urgent sm">Destacado</span>' : ''}</td>
+                      <td><div class="stack-xs">${c.linkUrl ? linkChip(c.linkUrl) : ''}${c.pdfName ? pdfChip(c.pdfName) : ''}${!c.linkUrl && !c.pdfName ? '<span class="muted">—</span>' : ''}</div></td>
+                      <td><div class="actions">
+                        <button type="button" class="chip chip-blue" data-edit-comm="${c.id}">Editar</button>
+                        <button type="button" class="chip chip-red" data-del-comm="${c.id}">Borrar</button>
+                      </div></td>
+                    </tr>`;
+                  }).join('') : `<tr class="empty"><td colspan="6">${filter === 'all'
+                    ? 'Todavía no hay comunicados. <button type="button" class="link-btn strong" data-new-comm>Crear el primero</button>'
+                    : 'No hay comunicados en esta categoría. <button type="button" class="link-btn strong" data-filter-cat="all">Ver todos</button>'}</td></tr>`}
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="card" style="margin-top:32px">
+            <div class="card-head-row">
+              <h2 class="card-title red">Categorías (${cats.length})</h2>
+              <button type="button" class="btn btn-outline-red" data-new-cat>Nueva categoría</button>
+            </div>
+            <p class="card-hint">Son las etiquetas de color que aparecen sobre cada comunicado. Si ocultas una categoría, sus comunicados dejan de verse en la microsite.</p>
+            <div class="table-wrap">
+              <table class="table">
+                <thead><tr><th>Visible</th><th>Etiqueta (ES)</th><th>Nombre (EN)</th><th>Comunicados</th><th>Acciones</th></tr></thead>
+                <tbody>
+                  ${cats.length ? cats.map(c => `
+                    <tr class="${c.active ? '' : 'row-off'}">
+                      <td>${switchHtml(c.active, `data-toggle-cat="${c.id}"`, `Mostrar categoría ${c.nombre.es}`)}</td>
+                      <td>${catBadge(c)}</td>
+                      <td>${esc(c.nombre.en)}</td>
+                      <td>${countFor(c.id)}</td>
+                      <td><div class="actions">
+                        <button type="button" class="chip chip-blue" data-edit-cat="${c.id}">Editar</button>
+                        <button type="button" class="chip chip-red" data-del-cat="${c.id}">Borrar</button>
+                      </div></td>
+                    </tr>`).join('') : '<tr class="empty"><td colspan="5">No hay categorías. Crea al menos una para poder publicar comunicados.</td></tr>'}
+                </tbody>
+              </table>
+            </div>
+          </section>
+          ${headerCardHtml}
+        </div>`;
+
+      bindHeaderForm();
+
+      wrap.addEventListener('click', async (e) => {
+        const t = (sel) => e.target.closest(sel);
+        if (t('[data-new-comm]')) return openCommModal(null);
+        if (t('[data-new-cat]')) return openCatModal(null);
+        if (t('[data-filter-cat]')) { infoUiState.commFilter = t('[data-filter-cat]').dataset.filterCat; return rerender(); }
+        if (t('[data-edit-comm]')) return openCommModal(info.comunicados.find(x => x.id === Number(t('[data-edit-comm]').dataset.editComm)));
+        if (t('[data-edit-cat]')) return openCatModal(catById(Number(t('[data-edit-cat]').dataset.editCat)));
+        if (t('[data-toggle-comm]')) {
+          const c = info.comunicados.find(x => x.id === Number(t('[data-toggle-comm]').dataset.toggleComm));
+          c.active = !c.active;
+          if (await persistInfo(c.active ? 'Comunicado publicado.' : 'Comunicado ocultado.')) rerender();
+          return;
+        }
+        if (t('[data-toggle-cat]')) {
+          const c = catById(Number(t('[data-toggle-cat]').dataset.toggleCat));
+          c.active = !c.active;
+          if (await persistInfo(c.active ? `Categoría «${c.nombre.es}» visible.` : `Categoría «${c.nombre.es}» oculta.`)) rerender();
+          return;
+        }
+        if (t('[data-del-comm]')) {
+          const c = info.comunicados.find(x => x.id === Number(t('[data-del-comm]').dataset.delComm));
+          if (confirm(`¿Borrar el comunicado «${c.titulo.es}»? Dejará de verse en la microsite y no se puede deshacer.`)) {
+            info.comunicados = info.comunicados.filter(x => x.id !== c.id);
+            if (await persistInfo('Comunicado borrado.')) rerender();
+          }
+          return;
+        }
+        if (t('[data-del-cat]')) {
+          const c = catById(Number(t('[data-del-cat]').dataset.delCat));
+          const n = countFor(c.id);
+          if (n) { toast(`No se puede borrar «${c.nombre.es}»: tiene ${n} comunicado${n > 1 ? 's' : ''}. Cámbialos de categoría o desactívala.`, 'error'); return; }
+          if (confirm(`¿Borrar la categoría «${c.nombre.es}»?`)) {
+            info.categorias = cats.filter(x => x.id !== c.id);
+            if (infoUiState.commFilter === String(c.id)) infoUiState.commFilter = 'all';
+            if (await persistInfo('Categoría borrada.')) rerender();
+          }
+        }
+      });
+
+      /* ---- Modal categoría ---- */
+      function openCatModal(cat) {
+        const isEdit = !!cat;
+        const cur = { color: cat?.color || 'red', icon: cat?.icon || 'info' };
+        openInfoModal({
+          title: isEdit ? `Editar categoría · ${esc(cat.nombre.es)}` : 'Nueva categoría',
+          formId: 'cat-form',
+          submitLabel: isEdit ? 'Guardar categoría' : 'Crear categoría',
+          body: `
+            <div class="fields" style="--cols:2">
+              ${fieldText('nombreEs', 'Nombre de la etiqueta (ES)', cat?.nombre.es, { required: true, maxlength: 40, placeholder: 'Ej: Información oficinas' })}
+              ${fieldText('nombreEn', 'Nombre de la etiqueta (EN)', cat?.nombre.en, { maxlength: 40, placeholder: 'Ej: Branch information', hint: 'Si lo dejas vacío se usa el nombre en español.' })}
+              <fieldset class="field span-all swatch-set">
+                <legend>Color</legend>
+                <div class="swatches">${CAT_COLORS.map(c => `
+                  <label class="swatch"><input type="radio" name="color" value="${c.key}" ${c.key === cur.color ? 'checked' : ''}><span class="cat-badge cat-${c.key}">${esc(c.label)}</span></label>`).join('')}
+                </div>
+              </fieldset>
+              <fieldset class="field span-all swatch-set">
+                <legend>Icono</legend>
+                <div class="swatches">${Object.entries(CAT_ICONS).map(([k, v]) => `
+                  <label class="swatch icon-swatch" title="${esc(v.label)}"><input type="radio" name="icon" value="${k}" ${k === cur.icon ? 'checked' : ''}><span>${v.svg}<em>${esc(v.label)}</em></span></label>`).join('')}
+                </div>
+              </fieldset>
+              <div class="field span-all">${fieldCheck('active', 'Visible en la microsite', cat ? cat.active : true)}</div>
+              <div class="field span-all">
+                <label>Vista previa</label>
+                <div class="preview-strip" data-cat-preview></div>
+              </div>
+            </div>`,
+          onMount(form) {
+            const upd = () => {
+              const fd = new FormData(form);
+              form.querySelector('[data-cat-preview]').innerHTML = catBadge({
+                color: fd.get('color'), icon: fd.get('icon'),
+                nombre: { es: (fd.get('nombreEs') || '').trim() || 'Nombre de la categoría' }
+              });
+            };
+            form.addEventListener('input', upd); form.addEventListener('change', upd); upd();
+          },
+          async onSubmit(fd) {
+            const es = fd.get('nombreEs').trim();
+            const dup = cats.find(c => c.nombre.es.toLowerCase() === es.toLowerCase() && c.id !== cat?.id);
+            if (dup) { toast(`Ya existe una categoría llamada «${dup.nombre.es}».`, 'error'); return false; }
+            const payload = {
+              id: isEdit ? cat.id : info.nextCatId++,
+              nombre: { es, en: fd.get('nombreEn').trim() || es },
+              color: fd.get('color'), icon: fd.get('icon'), active: fd.get('active') === 'on'
+            };
+            if (isEdit) info.categorias[info.categorias.findIndex(x => x.id === cat.id)] = payload;
+            else info.categorias.push(payload);
+            if (await persistInfo(isEdit ? 'Categoría actualizada.' : 'Categoría creada.')) rerender();
+          }
+        });
+      }
+
+      /* ---- Modal comunicado (con vista previa de la tarjeta de la microsite) ---- */
+      function openCommModal(item) {
+        if (!cats.length) { toast('Crea primero una categoría para el comunicado.', 'error'); return openCatModal(null); }
+        const isEdit = !!item;
+        const pdf = { pdfName: item?.pdfName || '', pdfSize: item?.pdfSize || '', pdfData: item?.pdfData || '' };
+        const defCat = item?.categoriaId ?? (filter !== 'all' ? Number(filter) : cats[0].id);
+        openInfoModal({
+          title: isEdit ? 'Editar comunicado' : 'Nuevo comunicado',
+          formId: 'comm-form',
+          wide: true,
+          submitLabel: isEdit ? 'Guardar comunicado' : 'Crear comunicado',
+          body: `
+            <div class="modal-split">
+              <div class="fields" style="--cols:2">
+                <div class="field">
+                  <label for="f-categoriaId">Categoría</label>
+                  <select class="select" id="f-categoriaId" name="categoriaId">
+                    ${cats.map(c => `<option value="${c.id}" ${c.id === defCat ? 'selected' : ''}>${esc(c.nombre.es)}${c.active ? '' : ' (oculta)'}</option>`).join('')}
+                  </select>
+                  <span class="hint"><button type="button" class="link-btn" data-goto-cats>Gestionar categorías</button></span>
+                </div>
+                ${fieldText('fecha', 'Fecha de publicación', item?.fecha || todayIso(), { required: true, type: 'date' })}
+                <h3 class="field-heading">Contenido</h3>
+                ${fieldText('tituloEs', 'Título (ES)', item?.titulo.es, { required: true, span: true, maxlength: 140 })}
+                ${fieldText('tituloEn', 'Título (EN)', item?.titulo.en, { span: true, maxlength: 140, hint: 'Si lo dejas vacío se muestra el texto en español.' })}
+                ${fieldArea('resumenEs', 'Texto (ES)', item?.resumen.es, { required: true, rows: 4 })}
+                ${fieldArea('resumenEn', 'Texto (EN)', item?.resumen.en, { rows: 4 })}
+                <h3 class="field-heading">Enlace y documento</h3>
+                ${fieldText('linkUrl', 'Enlace «Más información»', item?.linkUrl, { optional: true, url: true, span: true, placeholder: 'https://… o /ruta-interna' })}
+                ${fieldText('linkTextEs', 'Texto del enlace (ES)', item?.linkText?.es || 'Más información')}
+                ${fieldText('linkTextEn', 'Texto del enlace (EN)', item?.linkText?.en || 'More information')}
+                <div class="field span-all">
+                  <label>Documento PDF <span class="opt">(opcional)</span></label>
+                  <div data-pdf-mount>${pdfBoxHtml(pdf, 'Nota operativa o circular en .pdf')}</div>
+                </div>
+                <h3 class="field-heading">Publicación</h3>
+                <div class="field span-all check-row">
+                  ${fieldCheck('urgent', 'Destacado', item ? item.urgent : true, 'Borde rojo a la izquierda de la tarjeta')}
+                  ${fieldCheck('active', 'Publicado', item ? item.active : true, 'Desmárcalo para guardarlo como borrador')}
+                </div>
+              </div>
+              <aside class="modal-preview">
+                <span class="label">Vista previa en microsite (ES)</span>
+                <div data-comm-preview></div>
+              </aside>
+            </div>`,
+          onMount(form, root) {
+            root.querySelector('[data-goto-cats]').addEventListener('click', () => {
+              closeBoModal();
+              wrap.querySelector('[data-new-cat]').scrollIntoView({ behavior: 'smooth', block: 'center' });
+            });
+            const upd = () => {
+              const fd = new FormData(form);
+              const cat = catById(Number(fd.get('categoriaId')));
+              const url = (fd.get('linkUrl') || '').trim();
+              form.querySelector('[data-comm-preview]').innerHTML = `
+                <article class="ms-card ${fd.get('urgent') === 'on' ? 'urgent' : ''} ${fd.get('active') === 'on' ? '' : 'draft'}">
+                  <div class="ms-meta">${catBadge(cat)}<span>${fmtShort(fd.get('fecha'))}</span></div>
+                  <h4>${esc((fd.get('tituloEs') || '').trim() || 'Título del comunicado')}</h4>
+                  <p>${esc((fd.get('resumenEs') || '').trim() || 'Texto del comunicado…')}</p>
+                  ${url || pdf.pdfName ? `<div class="ms-links">${url ? `<span class="ms-link">${esc(fd.get('linkTextEs') || 'Más información')} →</span>` : ''}${pdf.pdfName ? `<span class="ms-link">${ICONS.pdf}Descargar PDF</span>` : ''}</div>` : ''}
+                  ${fd.get('active') === 'on' ? '' : '<span class="ms-draft">Borrador · no visible</span>'}
+                </article>`;
+            };
+            form.addEventListener('input', upd); form.addEventListener('change', upd);
+            bindPdfBox(form.querySelector('[data-pdf-mount]'), pdf, 'Nota operativa o circular en .pdf', upd);
+            upd();
+          },
+          async onSubmit(fd) {
+            const tEs = fd.get('tituloEs').trim(), rEs = fd.get('resumenEs').trim();
+            const payload = {
+              id: isEdit ? item.id : info.nextCommId++,
+              categoriaId: Number(fd.get('categoriaId')),
+              fecha: fd.get('fecha'),
+              urgent: fd.get('urgent') === 'on',
+              active: fd.get('active') === 'on',
+              titulo: { es: tEs, en: fd.get('tituloEn').trim() || tEs },
+              resumen: { es: rEs, en: fd.get('resumenEn').trim() || rEs },
+              linkUrl: fd.get('linkUrl').trim(),
+              linkText: { es: fd.get('linkTextEs').trim() || 'Más información', en: fd.get('linkTextEn').trim() || 'More information' },
+              ...pdf
+            };
+            if (isEdit) info.comunicados[info.comunicados.findIndex(x => x.id === item.id)] = payload;
+            else info.comunicados.unshift(payload);
+            if (await persistInfo(isEdit ? 'Comunicado actualizado.' : payload.active ? 'Comunicado publicado.' : 'Comunicado guardado como borrador.')) rerender();
+          }
+        });
+      }
+      return;
+    }
+
+    /* ================================================================
+       TAB 2: OFICINAS Y HORARIOS
+       ================================================================ */
+    if (sub === 'oficinas') {
+      if (!info.paises.find(p => p.code === infoUiState.branchCountry)) infoUiState.branchCountry = info.paises[0]?.code;
+      const country = info.paises.find(p => p.code === infoUiState.branchCountry);
+      const list = country ? (info.delegaciones[country.code] ||= []) : [];
+      const missing = list.filter(b => b.active && !b.linkUrl).length;
+
+      wrap.innerHTML = `
+        <div class="page-head">
+          <h1>Información para partners</h1>
+          <button type="button" class="btn btn-primary" data-new-branch ${country ? '' : 'disabled'}>Nueva oficina</button>
+        </div>
+        <div class="page-body">
+          ${navHtml}
+          <section class="card">
+            <div class="card-head-row">
+              <h2 class="card-title red">Oficinas por país</h2>
+              <button type="button" class="btn btn-outline-red" data-new-country>Añadir país</button>
+            </div>
+            <div class="country-pills-bo" role="group" aria-label="País">
+              ${info.paises.map(p => {
+                const l = info.delegaciones[p.code] || [];
+                return `<button type="button" class="country-pill-bo ${p.code === country?.code ? 'active' : ''} ${p.active ? '' : 'off'}" data-country="${esc(p.code)}">
+                  ${flagFor(p.flag)}<span>${esc(p.label.es)}</span><span class="cnt" title="Activas / total">${l.filter(b => b.active).length}/${l.length}</span>
+                </button>`;
+              }).join('')}
+            </div>
+            ${country ? `
+            <div class="country-bar">
+              <div class="country-bar-l">
+                ${switchHtml(country.active, `data-toggle-country="${esc(country.code)}"`, `Mostrar ${country.label.es} en la microsite`)}
+                <span><strong>${esc(country.label.es)} visible en la microsite</strong><small>${country.active ? 'Los partners ven la pestaña de este país.' : 'El país está oculto: no se muestran sus oficinas.'}</small></span>
+              </div>
+              <div class="actions">
+                <button type="button" class="chip chip-blue" data-edit-country>Editar país</button>
+                <button type="button" class="chip chip-red" data-del-country>Borrar país</button>
+              </div>
+            </div>
+            ${missing ? `<div class="notice">${ICONS.alert}<span>${missing} oficina${missing > 1 ? 's' : ''} activa${missing > 1 ? 's' : ''} sin enlace a la info de recogida y devolución: el botón no se mostrará en su tarjeta.</span></div>` : ''}
+            <div class="table-wrap">
+              <table class="table">
+                <thead><tr><th>Activa</th><th>IATA</th><th>Oficina</th><th>Horario</th><th>Info recogida y devolución</th><th>Acciones</th></tr></thead>
+                <tbody>
+                  ${list.length ? list.map((b, idx) => `
+                    <tr class="${b.active ? '' : 'row-off'}">
+                      <td>${switchHtml(b.active, `data-toggle-branch="${b.id}"`, `Activar oficina ${b.name}`)}</td>
+                      <td><span class="badge-iata">${esc(b.iata)}</span></td>
+                      <td class="wrap-cell"><strong>${esc(b.name)}</strong><br><small class="muted">${esc(b.address)}</small></td>
+                      <td>${esc(b.hours)}</td>
+                      <td>${linkChip(b.linkUrl, b.newTab)}</td>
+                      <td><div class="actions">
+                        <button type="button" class="icon-mini" data-move-branch="${idx}:-1" ${idx === 0 ? 'disabled' : ''} aria-label="Subir ${esc(b.name)}" title="Subir">↑</button>
+                        <button type="button" class="icon-mini" data-move-branch="${idx}:1" ${idx === list.length - 1 ? 'disabled' : ''} aria-label="Bajar ${esc(b.name)}" title="Bajar">↓</button>
+                        <button type="button" class="chip chip-blue" data-edit-branch="${b.id}">Editar</button>
+                        <button type="button" class="chip chip-red" data-del-branch="${b.id}">Borrar</button>
+                      </div></td>
+                    </tr>`).join('') : `<tr class="empty"><td colspan="6">No hay oficinas en ${esc(country.label.es)}. <button type="button" class="link-btn strong" data-new-branch>Añadir la primera</button></td></tr>`}
+                </tbody>
+              </table>
+            </div>` : '<p class="card-hint">No hay países configurados. Añade uno para empezar a crear oficinas.</p>'}
+          </section>
+          ${headerCardHtml}
+        </div>`;
+
+      bindHeaderForm();
+
+      wrap.addEventListener('click', async (e) => {
+        const t = (sel) => e.target.closest(sel);
+        if (t('[data-country]')) { infoUiState.branchCountry = t('[data-country]').dataset.country; return rerender(); }
+        if (t('[data-new-branch]')) return openBranchModal(null);
+        if (t('[data-new-country]')) return openCountryModal(null);
+        if (t('[data-edit-country]')) return openCountryModal(country);
+        if (t('[data-edit-branch]')) return openBranchModal(list.find(b => b.id === Number(t('[data-edit-branch]').dataset.editBranch)));
+        if (t('[data-toggle-country]')) {
+          country.active = !country.active;
+          if (await persistInfo(country.active ? `${country.label.es} visible en la microsite.` : `${country.label.es} oculto en la microsite.`)) rerender();
+          return;
+        }
+        if (t('[data-toggle-branch]')) {
+          const b = list.find(x => x.id === Number(t('[data-toggle-branch]').dataset.toggleBranch));
+          b.active = !b.active;
+          if (await persistInfo(b.active ? `Oficina ${b.name} activada.` : `Oficina ${b.name} desactivada.`)) rerender();
+          return;
+        }
+        if (t('[data-move-branch]')) {
+          const [i, d] = t('[data-move-branch]').dataset.moveBranch.split(':').map(Number);
+          [list[i], list[i + d]] = [list[i + d], list[i]];
+          if (await persistInfo('Orden actualizado.')) rerender();
+          return;
+        }
+        if (t('[data-del-branch]')) {
+          const b = list.find(x => x.id === Number(t('[data-del-branch]').dataset.delBranch));
+          if (confirm(`¿Borrar la oficina ${b.name} (${b.iata})? Si solo quieres ocultarla, desactívala.`)) {
+            list.splice(list.indexOf(b), 1);
+            if (await persistInfo('Oficina borrada.')) rerender();
+          }
+          return;
+        }
+        if (t('[data-del-country]')) {
+          if (list.length) { toast(`No se puede borrar ${country.label.es}: tiene ${list.length} oficina${list.length > 1 ? 's' : ''}. Bórralas o oculta el país.`, 'error'); return; }
+          if (confirm(`¿Borrar el país ${country.label.es}?`)) {
+            info.paises = info.paises.filter(p => p.code !== country.code);
+            delete info.delegaciones[country.code];
+            infoUiState.branchCountry = info.paises[0]?.code;
+            if (await persistInfo('País borrado.')) rerender();
+          }
+        }
+      });
+
+      function openCountryModal(p) {
+        const isEdit = !!p;
+        openInfoModal({
+          title: isEdit ? `Editar país · ${esc(p.label.es)}` : 'Añadir país',
+          formId: 'country-form',
+          submitLabel: isEdit ? 'Guardar país' : 'Añadir país',
+          body: `
+            <div class="fields" style="--cols:2">
+              ${fieldText('labelEs', 'Nombre (ES)', p?.label.es, { required: true })}
+              ${fieldText('labelEn', 'Nombre (EN)', p?.label.en)}
+              <div class="field">
+                <label for="f-flag">Bandera</label>
+                <select class="select" id="f-flag" name="flag">
+                  ${FLAG_OPTIONS.map(f => `<option value="${f.key}" ${f.key === (p?.flag || 'es') ? 'selected' : ''}>${esc(f.label)}</option>`).join('')}
+                  <option value="none" ${p?.flag === 'none' ? 'selected' : ''}>Genérica (sin bandera)</option>
+                </select>
+              </div>
+              <div class="field" style="align-self:end">${fieldCheck('active', 'Visible en la microsite', p ? p.active : true)}</div>
+            </div>`,
+          async onSubmit(fd) {
+            const es = fd.get('labelEs').trim();
+            const data = { label: { es, en: fd.get('labelEn').trim() || es }, flag: fd.get('flag'), active: fd.get('active') === 'on' };
+            if (isEdit) Object.assign(p, data);
+            else {
+              let code = es.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z]/g, '').slice(0, 6) || 'pais';
+              while (info.paises.some(x => x.code === code)) code += 'x';
+              info.paises.push({ code, ...data });
+              info.delegaciones[code] = [];
+              infoUiState.branchCountry = code;
+            }
+            if (await persistInfo(isEdit ? 'País actualizado.' : `País ${es} añadido.`)) rerender();
+          }
+        });
+      }
+
+      function openBranchModal(b) {
+        const isEdit = !!b;
+        openInfoModal({
+          title: isEdit ? `Editar oficina · ${esc(b.name)}` : `Nueva oficina · ${esc(country.label.es)}`,
+          formId: 'branch-form',
+          wide: true,
+          submitLabel: isEdit ? 'Guardar oficina' : 'Crear oficina',
+          body: `
+            <div class="modal-split">
+              <div class="fields" style="--cols:2">
+                ${fieldText('name', 'Nombre de la oficina', b?.name, { required: true, placeholder: 'Ej: Lisboa' })}
+                ${fieldText('iata', 'Código IATA', b?.iata, { required: true, maxlength: 4, placeholder: 'Ej: LIS' })}
+                ${fieldText('hours', 'Horario', b?.hours, { required: true, placeholder: 'Ej: L-D: 07:00 – 23:00' })}
+                <div class="field">
+                  <label for="f-country">País</label>
+                  <select class="select" id="f-country" name="country">
+                    ${info.paises.map(p => `<option value="${esc(p.code)}" ${p.code === country.code ? 'selected' : ''}>${esc(p.label.es)}</option>`).join('')}
+                  </select>
+                </div>
+                ${fieldText('address', 'Dirección', b?.address, { required: true, span: true })}
+                <h3 class="field-heading">Botón «Info recogida y devolución»</h3>
+                ${fieldText('linkUrl', 'Enlace a la información de recogida y devolución', b?.linkUrl, { url: true, span: true, placeholder: 'https://www.recordrentacar.com/oficinas/…', hint: 'Sin enlace, la tarjeta se muestra sin botón.' })}
+                ${fieldText('linkTextEs', 'Texto del botón (ES)', b?.linkText?.es || 'Info recogida y devolución')}
+                ${fieldText('linkTextEn', 'Texto del botón (EN)', b?.linkText?.en || 'Pick-up & drop-off info')}
+                <div class="field span-all check-row">
+                  ${fieldCheck('newTab', 'Abrir en una pestaña nueva', b ? b.newTab !== false : true)}
+                  ${fieldCheck('active', 'Oficina activa', b ? b.active : true, 'Desactivada no aparece en la microsite')}
+                </div>
+              </div>
+              <aside class="modal-preview">
+                <span class="label">Vista previa en microsite (ES)</span>
+                <div data-branch-preview></div>
+              </aside>
+            </div>`,
+          onMount(form) {
+            const upd = () => {
+              const fd = new FormData(form);
+              const url = (fd.get('linkUrl') || '').trim();
+              form.querySelector('[data-branch-preview]').innerHTML = `
+                <article class="ms-office ${fd.get('active') === 'on' ? '' : 'draft'}">
+                  <div class="ms-office-top"><strong>${esc(fd.get('name').trim() || 'Oficina')}</strong><span class="ms-iata">${esc(fd.get('iata').trim().toUpperCase() || 'IATA')}</span></div>
+                  <p>🕘 ${esc(fd.get('hours').trim() || 'Horario')}</p>
+                  <p>📍 ${esc(fd.get('address').trim() || 'Dirección')}</p>
+                  ${url ? `<span class="ms-ghost">${esc(fd.get('linkTextEs').trim() || 'Info recogida y devolución')}</span>` : '<span class="muted small">Sin botón (no hay enlace)</span>'}
+                  ${fd.get('active') === 'on' ? '' : '<span class="ms-draft">Desactivada · no visible</span>'}
+                </article>`;
+            };
+            form.addEventListener('input', upd); form.addEventListener('change', upd); upd();
+          },
+          async onSubmit(fd) {
+            const iata = fd.get('iata').trim().toUpperCase();
+            const target = fd.get('country');
+            const all = Object.values(info.delegaciones).flat();
+            const dup = all.find(x => x.iata === iata && x.id !== b?.id);
+            if (dup && !confirm(`Ya existe otra oficina con el código ${iata} (${dup.name}). ¿Guardar de todos modos?`)) return false;
+            const item = {
+              id: isEdit ? b.id : info.nextBranchId++,
+              iata, name: fd.get('name').trim(), hours: fd.get('hours').trim(), address: fd.get('address').trim(),
+              active: fd.get('active') === 'on', newTab: fd.get('newTab') === 'on',
+              linkUrl: fd.get('linkUrl').trim(),
+              linkText: { es: fd.get('linkTextEs').trim() || 'Info recogida y devolución', en: fd.get('linkTextEn').trim() || 'Pick-up & drop-off info' }
+            };
+            if (isEdit) list.splice(list.indexOf(b), 1, item);
+            if (!isEdit || target !== country.code) {
+              if (isEdit) list.splice(list.indexOf(item), 1);
+              (info.delegaciones[target] ||= []).push(item);
+              infoUiState.branchCountry = target;
+            }
+            if (await persistInfo(isEdit ? 'Oficina actualizada.' : 'Oficina creada.')) rerender();
+          }
+        });
+      }
+      return;
+    }
+
+    /* ================================================================
+       TAB 3 y 4: FICHA VEHÍCULOS (ACRISS) / TÉRMINOS Y CONDICIONES
+       Mismo esquema: territorios con botón «Ver» que abre un enlace o un PDF
+       ================================================================ */
+    if (sub === 'flota' || sub === 'terminos') {
+      const list = info[sub];
+      const noun = sub === 'flota' ? 'ficha de vehículos' : 'términos y condiciones';
+      const missing = list.filter(t => t.active && !(t.linkType === 'pdf' ? t.pdfData : t.url)).length;
+      const resourceCell = (t) => t.linkType === 'pdf'
+        ? (t.pdfName ? pdfChip(t.pdfName) : '<span class="warn-chip">Sin PDF</span>')
+        : linkChip(t.url, t.newTab);
+
+      wrap.innerHTML = `
+        <div class="page-head">
+          <h1>Información para partners</h1>
+          <button type="button" class="btn btn-primary" data-new-terr>Añadir territorio</button>
+        </div>
+        <div class="page-body">
+          ${navHtml}
+          <section class="card">
+            <h2 class="card-title red">Territorios · ${esc(noun)} (${list.length})</h2>
+            <p class="card-hint">Cada territorio es una tarjeta en la microsite. Su botón «Ver» abre el enlace o el PDF que indiques aquí. El orden de la tabla es el de la microsite.</p>
+            ${missing ? `<div class="notice">${ICONS.alert}<span>${missing} territorio${missing > 1 ? 's' : ''} activo${missing > 1 ? 's' : ''} sin enlace ni PDF: su botón «Ver» no funcionará.</span></div>` : ''}
+            <div class="table-wrap">
+              <table class="table">
+                <thead><tr><th>Visible</th><th>Territorio</th><th>Botón «Ver» abre</th><th>Actualizado</th><th>Acciones</th></tr></thead>
+                <tbody>
+                  ${list.length ? list.map((t, idx) => `
+                    <tr class="${t.active ? '' : 'row-off'}">
+                      <td>${switchHtml(t.active, `data-toggle-terr="${t.id}"`, `Mostrar ${t.label.es}`)}</td>
+                      <td><span class="terr-name">${flagFor(t.flag)}<strong>${esc(t.label.es)}</strong></span></td>
+                      <td>${resourceCell(t)}</td>
+                      <td>${fmtShort(t.updatedAt)}</td>
+                      <td><div class="actions">
+                        <button type="button" class="icon-mini" data-move-terr="${idx}:-1" ${idx === 0 ? 'disabled' : ''} aria-label="Subir ${esc(t.label.es)}" title="Subir">↑</button>
+                        <button type="button" class="icon-mini" data-move-terr="${idx}:1" ${idx === list.length - 1 ? 'disabled' : ''} aria-label="Bajar ${esc(t.label.es)}" title="Bajar">↓</button>
+                        <button type="button" class="chip chip-blue" data-edit-terr="${t.id}">Editar</button>
+                        <button type="button" class="chip chip-red" data-del-terr="${t.id}">Borrar</button>
+                      </div></td>
+                    </tr>`).join('') : '<tr class="empty"><td colspan="5">No hay territorios. <button type="button" class="link-btn strong" data-new-terr>Añadir el primero</button></td></tr>'}
+                </tbody>
+              </table>
+            </div>
+          </section>
+          ${headerCardHtml}
+        </div>`;
+
+      bindHeaderForm();
+
+      wrap.addEventListener('click', async (e) => {
+        const t = (sel) => e.target.closest(sel);
+        const byId = (v) => list.find(x => x.id === Number(v));
+        if (t('[data-new-terr]')) return openTerrModal(null);
+        if (t('[data-edit-terr]')) return openTerrModal(byId(t('[data-edit-terr]').dataset.editTerr));
+        if (t('[data-toggle-terr]')) {
+          const x = byId(t('[data-toggle-terr]').dataset.toggleTerr);
+          x.active = !x.active;
+          if (await persistInfo(x.active ? `${x.label.es} visible.` : `${x.label.es} oculto.`)) rerender();
+          return;
+        }
+        if (t('[data-move-terr]')) {
+          const [i, d] = t('[data-move-terr]').dataset.moveTerr.split(':').map(Number);
+          [list[i], list[i + d]] = [list[i + d], list[i]];
+          if (await persistInfo('Orden actualizado.')) rerender();
+          return;
+        }
+        if (t('[data-del-terr]')) {
+          const x = byId(t('[data-del-terr]').dataset.delTerr);
+          if (confirm(`¿Borrar el territorio ${x.label.es} de ${noun}? Si solo quieres ocultarlo, desactívalo.`)) {
+            list.splice(list.indexOf(x), 1);
+            if (await persistInfo('Territorio borrado.')) rerender();
+          }
+        }
+      });
+
+      function openTerrModal(x) {
+        const isEdit = !!x;
+        const pdf = { pdfName: x?.pdfName || '', pdfSize: x?.pdfSize || '', pdfData: x?.pdfData || '' };
+        const type = x?.linkType || 'url';
+        openInfoModal({
+          title: isEdit ? `Editar territorio · ${esc(x.label.es)}` : `Añadir territorio · ${esc(noun)}`,
+          formId: 'terr-form',
+          submitLabel: isEdit ? 'Guardar territorio' : 'Añadir territorio',
+          body: `
+            <div class="fields" style="--cols:2">
+              ${fieldText('labelEs', 'Nombre del territorio (ES)', x?.label.es, { required: true, placeholder: 'Ej: España (Península y Baleares)' })}
+              ${fieldText('labelEn', 'Nombre del territorio (EN)', x?.label.en, { placeholder: 'Ej: Spain (Mainland & Balearic Islands)' })}
+              <div class="field">
+                <label for="f-flag">Bandera</label>
+                <select class="select" id="f-flag" name="flag">
+                  ${FLAG_OPTIONS.map(f => `<option value="${f.key}" ${f.key === (x?.flag || 'es') ? 'selected' : ''}>${esc(f.label)}</option>`).join('')}
+                  <option value="none" ${x?.flag === 'none' ? 'selected' : ''}>Genérica (sin bandera)</option>
+                </select>
+              </div>
+              <div class="field"></div>
+              <h3 class="field-heading">Botón «Ver»</h3>
+              <fieldset class="field span-all swatch-set">
+                <legend>¿Qué abre el botón?</legend>
+                <div class="seg">
+                  <label><input type="radio" name="linkType" value="url" ${type === 'url' ? 'checked' : ''}><span>Un enlace</span></label>
+                  <label><input type="radio" name="linkType" value="pdf" ${type === 'pdf' ? 'checked' : ''}><span>Un PDF subido</span></label>
+                </div>
+              </fieldset>
+              <div class="field span-all" data-when="url" ${type === 'url' ? '' : 'hidden'}>
+                <label for="f-url">Enlace</label>
+                <input class="input" id="f-url" name="url" data-url required inputmode="url" autocomplete="off" placeholder="https://… o /ruta-interna" value="${esc(x?.url || '')}">
+                <span class="err" aria-live="polite"></span>
+              </div>
+              <div class="field span-all" data-when="pdf" ${type === 'pdf' ? '' : 'hidden'}>
+                <label>Documento PDF</label>
+                <div data-pdf-mount>${pdfBoxHtml(pdf, `PDF de ${noun} para este territorio`)}</div>
+              </div>
+              ${fieldText('btnEs', 'Texto del botón (ES)', x?.buttonText?.es || 'Ver')}
+              ${fieldText('btnEn', 'Texto del botón (EN)', x?.buttonText?.en || 'View')}
+              <div class="field span-all check-row">
+                ${fieldCheck('newTab', 'Abrir en una pestaña nueva', x ? x.newTab !== false : true)}
+                ${fieldCheck('active', 'Visible en la microsite', x ? x.active : true)}
+              </div>
+            </div>`,
+          onMount(form) {
+            const sync = () => {
+              const v = form.querySelector('[name=linkType]:checked').value;
+              form.querySelectorAll('[data-when]').forEach(el => { el.hidden = el.dataset.when !== v; });
+            };
+            form.querySelectorAll('[name=linkType]').forEach(r => r.addEventListener('change', sync));
+            bindPdfBox(form.querySelector('[data-pdf-mount]'), pdf, `PDF de ${noun} para este territorio`);
+          },
+          async onSubmit(fd) {
+            const linkType = fd.get('linkType');
+            if (linkType === 'pdf' && !pdf.pdfData) { toast('Sube el PDF o elige «Un enlace».', 'error'); return false; }
+            const es = fd.get('labelEs').trim();
+            const item = {
+              id: isEdit ? x.id : info.nextTerritoryId++,
+              key: x?.key || es.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z]/g, '').slice(0, 8),
+              flag: fd.get('flag'),
+              label: { es, en: fd.get('labelEn').trim() || es },
+              active: fd.get('active') === 'on',
+              newTab: fd.get('newTab') === 'on',
+              linkType,
+              url: (fd.get('url') || '').trim(),
+              buttonText: { es: fd.get('btnEs').trim() || 'Ver', en: fd.get('btnEn').trim() || 'View' },
+              ...pdf,
+              updatedAt: todayIso()
+            };
+            if (isEdit) list.splice(list.indexOf(x), 1, item);
+            else list.push(item);
+            if (await persistInfo(isEdit ? 'Territorio actualizado.' : 'Territorio añadido.')) rerender();
+          }
+        });
+      }
+    }
+  }
+
+  /* ----------------------------------------------------------------
+     App Shell & Router
+     ---------------------------------------------------------------- */
+  const appEl = document.getElementById('app');
+  const appState = { user: null, config: null, info: null, leaveGuard: null, currentPath: '/' };
+  const isStandalone = !!window.BO_STANDALONE;
+  const getPath = () => (isStandalone ? location.hash.slice(1) : location.pathname) || '/';
+
+  const pushPath = (p, replace = false) => {
+    if (isStandalone) {
+      const h = `#${p}`;
+      if (replace) history.replaceState({}, '', h);
+      else history.pushState({}, '', h);
+    } else {
+      history[replace ? 'replaceState' : 'pushState']({}, '', p);
+    }
+  };
+
+  const canAccess = (perm) => !!appState.user && PERMS[perm].includes(appState.user.role);
+
+  const ROUTES = [
+    [/^\/$/, () => { document.getElementById('main').innerHTML = `<div class="watermark">${ICONS.watermark}</div>`; }],
+    [/^\/login\/usuarios$/, () => guardSection('users', renderUsersList)],
+    [/^\/login\/usuarios\/nuevo$/, () => guardSection('users', m => renderUserForm(m, null))],
+    [/^\/login\/usuarios\/(\d+)$/, (m) => guardSection('users', el => renderUserForm(el, m[1]))],
+    [/^\/login\/personalizar$/, () => redirect('/login/personalizar/visual')],
+    [/^\/login\/personalizar\/(visual|recuperacion)$/, (m) => guardSection('customize', el => renderCustomizer(el, m[1] === 'visual' ? 'login-visual' : 'login-recovery'))],
+    [/^\/reservas\/personalizar$/, () => redirect('/reservas/personalizar/buscador')],
+    [/^\/reservas\/personalizar\/(buscador|resultados)$/, (m) => guardSection('customize', el => renderCustomizer(el, m[1] === 'buscador' ? 'booking-search' : 'booking-results'))],
+    [/^\/reservas\/personalizar\/ver-reserva$/, () => redirect('/reservas/personalizar/ver-reserva/detalle')],
+    [/^\/reservas\/personalizar\/ver-reserva\/(detalle|contrato|cargos|facturas|danos|anexos)$/, (m) => guardSection('customize', el => renderCustomizer(el, {
+      detalle: 'booking-detail',
+      contrato: 'booking-contract',
+      cargos: 'booking-charges',
+      facturas: 'booking-invoices',
+      danos: 'booking-damages',
+      anexos: 'booking-annexes'
+    }[m[1]]))],
+    [/^\/informacion$/, () => redirect('/informacion/comunicados')],
+    [/^\/informacion\/(comunicados|oficinas|flota|terminos)$/, (m) => guardSection('info', el => renderInfoSection(el, m[1]))]
+  ];
+
+  function navigate(path, { replace = false } = {}) {
+    if (path === getPath()) return;
+    if (appState.leaveGuard && !appState.leaveGuard()) return;
+    pushPath(path, replace);
+    route();
+  }
+
+  function redirect(path) {
+    pushPath(path, true);
+    route();
+  }
+
+  window.addEventListener('popstate', () => {
+    if (appState.leaveGuard && !appState.leaveGuard()) {
+      pushPath(appState.currentPath, false);
+      return;
+    }
+    route();
+  });
+
+  window.addEventListener('beforeunload', (e) => {
+    if (appState.leaveGuard && appState.leaveGuard.dirty?.()) e.preventDefault();
+  });
+
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[data-link]');
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+    e.preventDefault();
+    document.body.classList.remove('nav-open');
+    navigate(a.getAttribute('href'));
+  });
+
+  function ensureShell() {
+    if (document.querySelector('.topbar')) return;
+    appEl.innerHTML = `
+      <header class="topbar">
+        <div style="display:flex;align-items:center">
+          <button class="menu-btn" type="button" aria-label="Abrir menú" data-menu>${ICONS.menu}</button>
+          <a class="brand" href="/" data-link>${ICONS.logo}<span>BackOffice Microsite</span></a>
+        </div>
+        <div class="user-menu">
+          <button class="user-btn" type="button" aria-haspopup="true" aria-expanded="false" data-user-btn></button>
+          <div class="user-dropdown" role="menu" hidden data-user-dd>
+            <div class="who"><small>Sesión activa</small><strong data-user-email></strong></div>
+            <button class="logout" type="button" role="menuitem" data-logout>${ICONS.logout}Cerrar sesión</button>
+          </div>
+        </div>
+      </header>
+      <nav class="sidebar" aria-label="Navegación principal" data-sidebar></nav>
+      <main class="main" id="main" tabindex="-1"></main>`;
+
+    const uBtn = appEl.querySelector('[data-user-btn]');
+    const uDd = appEl.querySelector('[data-user-dd]');
+    const toggleDd = (open) => { uDd.hidden = !open; uBtn.setAttribute('aria-expanded', String(open)); };
+    uBtn.addEventListener('click', (e) => { e.stopPropagation(); toggleDd(uDd.hidden); });
+    document.addEventListener('click', (e) => { if (!e.target.closest('.user-menu')) toggleDd(false); });
+    appEl.querySelector('[data-logout]').addEventListener('click', async () => {
+      if (appState.leaveGuard && !appState.leaveGuard()) return;
+      await api.logout().catch(() => {});
+      appState.user = null;
+      appState.config = null;
+      appState.info = null;
+      appState.leaveGuard = null;
+      pushPath('/', true);
+      route();
+    });
+    appEl.querySelector('[data-menu]').addEventListener('click', () => document.body.classList.toggle('nav-open'));
+  }
+
+  function renderSidebar(path) {
+    const inLogin = path.startsWith('/login');
+    const inRes = path.startsWith('/reservas');
+    const inInfo = path.startsWith('/informacion');
+    const subLink = (href, label, active) => `<a href="${href}" data-link class="${active ? 'active' : ''}">${label}</a>`;
+    const loginHref = canAccess('users') ? '/login/usuarios' : '/login/personalizar';
+    return `
+      <a class="nav-item ${inLogin ? 'active' : ''}" href="${loginHref}" data-link>${ICONS.user}<span>Login</span></a>
+      ${inLogin ? `<div class="nav-sub">
+        ${canAccess('users') ? subLink('/login/usuarios', 'Usuarios', path.startsWith('/login/usuarios')) : ''}
+        ${subLink('/login/personalizar', 'Personalizar', path.startsWith('/login/personalizar'))}
+      </div>` : ''}
+      <a class="nav-item ${inRes ? 'active' : ''}" href="/reservas/personalizar" data-link>${ICONS.car}<span>Reservas</span></a>
+      ${inRes ? `<div class="nav-sub">${subLink('/reservas/personalizar', 'Personalizar', true)}</div>` : ''}
+      <a class="nav-item ${inInfo ? 'active' : ''}" href="/informacion/comunicados" data-link>${ICONS.infoNav}<span>Información</span></a>
+      ${inInfo ? `<div class="nav-sub">
+        ${subLink('/informacion/comunicados', 'Comunicados', path === '/informacion/comunicados')}
+        ${subLink('/informacion/oficinas', 'Oficinas', path === '/informacion/oficinas')}
+        ${subLink('/informacion/flota', 'Ficha ACRISS', path === '/informacion/flota')}
+        ${subLink('/informacion/terminos', 'Términos', path === '/informacion/terminos')}
+      </div>` : ''}`;
+  }
+
+  function guardSection(perm, fn) {
+    const main = document.getElementById('main');
+    if (!canAccess(perm)) {
+      main.innerHTML = `<div class="page-head"><h1>Sin acceso</h1></div><div class="page-body"><div class="card">Tu perfil (${esc(appState.user.role)}) no tiene acceso a esta sección.</div></div>`;
+      return;
+    }
+    fn(main);
+  }
+
+  async function route() {
+    appState.leaveGuard = null;
+    if (!appState.user) {
+      try { appState.user = (await api.me()).user; }
+      catch { appState.user = null; }
+    }
+    if (!appState.user) {
+      renderBoLogin(appEl, (u) => { appState.user = u; appEl.innerHTML = ''; route(); });
+      return;
+    }
+    ensureShell();
+    const path = getPath().replace(/\/+$/, '') || '/';
+    appState.currentPath = path;
+    appEl.querySelector('[data-user-btn]').textContent = appState.user.email;
+    appEl.querySelector('[data-user-email]').textContent = appState.user.email;
+    appEl.querySelector('[data-sidebar]').innerHTML = renderSidebar(path);
+
+    for (const [re, handler] of ROUTES) {
+      const m = path.match(re);
+      if (m) {
+        handler(m);
+        window.scrollTo(0, 0);
+        return;
+      }
+    }
+    redirect('/');
+  }
+
+  route();
+})();
+  </script>
+</body>
+</html>
